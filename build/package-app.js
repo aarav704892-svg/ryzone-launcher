@@ -86,6 +86,22 @@ function patchMain(file) {
   // - allow Chromium to throttle the renderer while the launcher is minimized during gameplay
   src = src.replace('backgroundColor: "#000000"', 'backgroundColor: "#FFE9EA"');
   src = src.replace('backgroundThrottling: false', 'backgroundThrottling: true');
+  // Avoid blocking modal popups when Chromium automatically restarts a recoverable
+  // GPU or Utility child process (common on older Intel iGPUs / virtual display drivers).
+  const childCrashAnchor = "app.on('child-process-gone', (event, details) => {";
+  if (src.includes(childCrashAnchor) && !src.includes('GPU process restarted')) {
+    src = src.replace(
+      childCrashAnchor,
+      childCrashAnchor + "\n  if (details.reason === 'clean-exit' || details.reason === 'killed') return;\n  if (details.type === 'GPU' || details.type === 'Utility') {\n    console.warn('[RyZone] ' + details.type + ' process restarted:', details.reason, details.exitCode);\n    return;\n  }"
+    );
+  }
+  const renderCrashAnchor = "app.on('render-process-gone', (event, webContents, details) => {";
+  if (src.includes(renderCrashAnchor) && !src.includes("details.reason === 'clean-exit'")) {
+    src = src.replace(
+      renderCrashAnchor,
+      renderCrashAnchor + "\n  if (details.reason === 'clean-exit' || details.reason === 'killed') return;"
+    );
+  }
   fs.writeFileSync(file, src);
 }
 

@@ -75,7 +75,7 @@
           <div class="hero-meta">
             <span>Portable ZIP · No installer · No admin rights</span>
             <button type="button" class="hash-chip mono js-copy-hash" title="Copy SHA-256 checksum">
-              SHA-256: <span class="js-hash-short">2b2c4222...ea74b23</span>
+              SHA-256: <span class="js-hash-short">56d86ebe...5752eb5</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
@@ -240,8 +240,8 @@
             <h3>options.txt Profile <span class="perf-badge">Auto-Applied</span></h3>
             <div class="fix-list">
               <div class="fix-row"><code>chunkSectionFadeInTime</code><span>Set to <strong>0.0</strong> so chunks pop in immediately instead of fading for 0.75s.</span></div>
-              <div class="fix-row"><code>renderClouds / cloudRange</code><span>Clouds turned <strong>off</strong> (range 0) to free fillrate on weak iGPUs.</span></div>
-              <div class="fix-row"><code>maxAnisotropyBit / filter</code><span>Both set to <strong>0</strong> to eliminate expensive texture filtering overhead.</span></div>
+              <div class="fix-row"><code>renderClouds / cloudRange</code><span>Clouds turned <strong>off</strong> (min range 2) to free fillrate on weak iGPUs.</span></div>
+              <div class="fix-row"><code>maxAnisotropyBit / filter</code><span>Set to <strong>1 / 0</strong> (minimum valid) to cut texture filtering overhead.</span></div>
               <div class="fix-row"><code>graphicsPreset / Mode</code><span>Locked to <strong>Fast</strong> with minimal particles, AO off, vignette off.</span></div>
               <div class="fix-row"><code>fullscreen / resolution</code><span><strong>1280×720</strong> windowed (44% of 1080p pixels). Press F11 anytime.</span></div>
               <div class="fix-row"><code>prioritizeChunkUpdates</code><span>Set to <strong>0</strong> (Threaded) to stop block updates stalling frames.</span></div>
@@ -375,7 +375,7 @@
               <button type="button" class="btn btn-secondary js-copy-hash">Copy SHA-256</button>
             </div>
             <p style="margin:14px 0 0;font-size:12px;color:var(--muted);word-break:break-all;" class="mono">
-              SHA-256: <span class="js-hash-full">2b2c4222e3b9857a4d597eb63f57c33d4254af296f9e7a18f43025e15ea74b23</span>
+              SHA-256: <span class="js-hash-full">56d86ebe3879e6d74807867d9c2ca27670c6de6aa1dd71efe8303f7115752eb5</span>
             </p>
           </div>
 

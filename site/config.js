@@ -8,8 +8,8 @@ window.RYZONE_SITE = {
   platform: 'Windows 10 / 11 (64-bit)',
   fileName: 'RyZone-Launcher-2.1.1-win64.zip',
   sizeMb: '94.95 MB',
-  sizeBytes: 99562745,
-  sha256: '2b2c4222e3b9857a4d597eb63f57c33d4254af296f9e7a18f43025e15ea74b23',
+  sizeBytes: 99563017,
+  sha256: '56d86ebe3879e6d74807867d9c2ca27670c6de6aa1dd71efe8303f7115752eb5',
   downloadUrl: 'https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.1.1/RyZone-Launcher-2.1.1-win64.zip',
   repoUrl: 'https://github.com/aarav704892-svg/ryzone-launcher',
   releaseDate: 'December 23, 2026'

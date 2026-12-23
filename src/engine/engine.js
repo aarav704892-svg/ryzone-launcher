@@ -58,12 +58,12 @@ const LOWEND_WINDOW = { width: 1280, height: 720 };
 const LOWEND_OPTIONS = [
   ['renderDistance', '6'], ['simulationDistance', '5'], ['maxFps', '260'], ['enableVsync', 'false'],
   ['particles', '2'], ['entityShadows', 'false'], ['biomeBlendRadius', '0'], ['mipmapLevels', '0'],
-  ['ao', 'false'], ['entityDistanceScaling', '0.5'], ['renderClouds', '"false"'], ['cloudRange', '0'],
+  ['ao', 'false'], ['entityDistanceScaling', '0.5'], ['renderClouds', '"false"'], ['cloudRange', '2'],
   ['syncChunkWrites', 'false'], ['fullscreen', 'false'], ['exclusiveFullscreen', 'false'],
   ['vignette', 'false'], ['graphicsMode', '0'], ['graphicsPreset', '"fast"'],
   ['cutoutLeaves', 'false'], ['improvedTransparency', 'false'],
   ['chunkSectionFadeInTime', '0.0'], ['prioritizeChunkUpdates', '0'],
-  ['maxAnisotropyBit', '0'], ['textureFiltering', '0'],
+  ['maxAnisotropyBit', '1'], ['textureFiltering', '0'],
   ['menuBackgroundBlurriness', '0'], ['weatherRadius', '3'],
   ['inactivityFpsLimit', '"minimized"'], ['autosaveIndicator', 'false']
 ];

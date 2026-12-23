@@ -84,6 +84,14 @@ function install(electron) {
   const shell = electron.shell;
   const nativeImage = electron.nativeImage || electronAll.nativeImage;
   const dialog = electron.dialog || electronAll.dialog;
+
+  // Prevent GPU child-process crashes on older Intel iGPUs (e.g. HD 520) and virtual
+  // display adapters (e.g. USB Mobile Monitor) without disabling WebGL acceleration.
+  try {
+    app.commandLine.appendSwitch('disable-gpu-sandbox');
+    app.commandLine.appendSwitch('disable-features', 'Vulkan');
+  } catch (e) { /* ignore if called after ready */ }
+
   const THEME_ASSETS_DIR = path.join(__dirname, '..', 'assets', 'themes');
   let engine = null;
   let autoMinimized = false;
