@@ -1,0 +1,16 @@
+# Vendored tools & packaged binaries (release zips go to GitHub Releases)
+.tools/
+dist/
+
+# Build outputs, caches, generated assets & test screenshots
+build/node_modules/
+build/out/
+build/assets/
+build/preview*/
+build/tmp-*
+build/*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.log

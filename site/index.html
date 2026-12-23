@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RyZone Launcher — Made by Aarav | Low-End Optimized Minecraft Launcher</title>
+  <meta name="description" content="RyZone Launcher 2.1.1 — a low-end-optimized Minecraft: Java Edition launcher for Windows, made and owned by Aarav. Scratch 3 UI, 15-mod Turbo FPS stack, auto-Java, Modrinth mods & resource packs with pictures, and 6 live themes.">
+  <meta name="author" content="Aarav">
+  <link id="favicon" rel="icon" type="image/png" href="./assets/icons/red.png">
+  <link rel="stylesheet" href="./styles.css?v=2.1.1">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="nav" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="RyZone Launcher home">
+        <img class="brand-icon" id="nav-icon" src="./assets/icons/red.png" alt="RyZone Launcher icon">
+        <div class="brand-text">
+          <strong>RyZone Launcher</strong>
+          <span class="mono">BY AARAV // v2.1.1</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#turbo">Turbo FPS</a>
+        <a href="#themes">Themes</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="theme-dots" role="group" aria-label="Switch site color theme">
+          <button class="theme-dot active" data-set-theme="red" title="Red & White" style="background:linear-gradient(135deg,#FF6B7A,#D90429)"></button>
+          <button class="theme-dot" data-set-theme="ocean" title="Ocean Blue" style="background:linear-gradient(135deg,#60A5FA,#1D4ED8)"></button>
+          <button class="theme-dot" data-set-theme="emerald" title="Emerald" style="background:linear-gradient(135deg,#34D399,#047857)"></button>
+          <button class="theme-dot" data-set-theme="violet" title="Royal Purple" style="background:linear-gradient(135deg,#A78BFA,#6D28D9)"></button>
+          <button class="theme-dot" data-set-theme="sunset" title="Sunset Orange" style="background:linear-gradient(135deg,#FB923C,#C2410C)"></button>
+          <button class="theme-dot" data-set-theme="candy" title="Bubblegum" style="background:linear-gradient(135deg,#F472B6,#BE185D)"></button>
+        </div>
+        <a class="btn btn-primary btn-sm js-download" href="./downloads/RyZone-Launcher-2.1.1-win64.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-row">
+            <span class="pill pill-solid">Turbo v2.1.1</span>
+            <span class="pill"><span class="pill-dot"></span>Windows 10 / 11</span>
+            <span class="pill pill-owner">Made by <b>Aarav</b> · Owner</span>
+          </div>
+
+          <h1>Minecraft, built to <span class="accent">fly</span> on any PC.</h1>
+
+          <p class="hero-lead">
+            <strong>RyZone Launcher</strong> is a portable, low-end-optimized Minecraft: Java Edition launcher created and owned by <strong>Aarav</strong>. It ships with a custom <strong>Scratch 3</strong> interface, automatic Java runtimes, one-click Modrinth mods &amp; resource packs with pictures, and automatic culling + FPS tuning on every launch.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg js-download" href="./downloads/RyZone-Launcher-2.1.1-win64.zip" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download for Windows (<span class="js-size">94.95 MB</span>)</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#gallery">Explore Screenshots</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Portable ZIP · No installer · No admin rights</span>
+            <button type="button" class="hash-chip mono js-copy-hash" title="Copy SHA-256 checksum">
+              SHA-256: <span class="js-hash-short">2b2c4222...ea74b23</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-frame">
+            <div class="app-topbar">
+              <i></i><i></i><i></i>
+              <span class="mono">RyZone Launcher — Red &amp; White Turbo v2.1.1</span>
+            </div>
+            <div class="app-screen-wrap js-lightbox" data-src="./assets/screens/home.png" data-alt="RyZone Launcher Home Screen">
+              <img id="hero-img" class="themed-preview" src="./assets/screens/home.png" alt="RyZone Launcher Home Screen">
+            </div>
+          </div>
+          <div class="hero-mini-tabs" role="tablist" aria-label="Quick preview screens">
+            <button class="mini-tab active" data-hero-src="./assets/screens/home.png" data-hero-label="Home">Home</button>
+            <button class="mini-tab" data-hero-src="./assets/screens/mods.png" data-hero-label="Mods & FPS">Mods &amp; FPS</button>
+            <button class="mini-tab" data-hero-src="./assets/screens/packs.png" data-hero-label="Resource Packs">Resource Packs</button>
+            <button class="mini-tab" data-hero-src="./assets/screens/appearance.png" data-hero-label="Appearance">Appearance</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container stats-strip reveal">
+        <div class="stat-card">
+          <strong>15 Mods</strong>
+          <span>Turbo FPS &amp; chunk stack</span>
+        </div>
+        <div class="stat-card">
+          <strong>930+</strong>
+          <span>Releases, snapshots, beta &amp; alpha</span>
+        </div>
+        <div class="stat-card">
+          <strong>6 Themes</strong>
+          <span>Live UI &amp; desktop icon swap</span>
+        </div>
+        <div class="stat-card">
+          <strong>0 Setup</strong>
+          <span>Auto-Java 8 / 17 / 21 / 25</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="band band-alt" id="features">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// What Makes RyZone Different</div>
+          <h2>Everything a low-end PC needs, nothing it doesn’t.</h2>
+          <p>Engineered to cut avoidable CPU, GPU, and RAM overhead while staying simple enough to launch in seconds.</p>
+        </div>
+
+        <div class="bento">
+          <article class="fcard fcard-wide fcard-accent reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Automatic Turbo FPS &amp; Culling Tuning</h3>
+            <p>On every launch with the low-end preset ON, RyZone applies fast video options (720p windowed, render 6, clouds off, instant chunk pop-in, no anisotropic filtering) and automatically tunes Sodium, Sodium Extra, MoreCulling, EntityCulling, and ImmediatelyFast configs — fixing broken culling flags in milliseconds.</p>
+          </article>
+
+          <article class="fcard reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>Modrinth Mods + Pictures</h3>
+            <p>Search Fabric mods right inside the launcher, see real thumbnails before clicking <strong>+ ADD</strong>, and auto-install required dependencies per version.</p>
+          </article>
+
+          <article class="fcard reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </div>
+            <h3>Resource Packs</h3>
+            <p>Browse top or searched Modrinth resource packs with thumbnails, download the <code>.zip</code>, and automatically enable it inside <code>options.txt</code>.</p>
+          </article>
+
+          <article class="fcard reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            </div>
+            <h3>Offline &amp; Microsoft</h3>
+            <p>Play offline with just a username (3–16 chars, standard OfflinePlayer UUID) or sign in officially using Microsoft device-code OAuth.</p>
+          </article>
+
+          <article class="fcard reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+            </div>
+            <h3>Built on Scratch 3 + Node</h3>
+            <p>The entire interface is a real 1,295-block Scratch 3 project with 673 vector glyph costumes and 9 backdrops, powered by a clean Node.js engine.</p>
+          </article>
+
+          <article class="fcard fcard-wide reveal">
+            <div class="ficon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Custom Backgrounds, Custom Icons &amp; On-Device Scan</h3>
+            <p>Pick your own background photo (with adjustable 10–60% strength) and custom launcher icon. Every picture is scanned locally — PNG/JPG magic bytes only, 15 MB cap, real decode, blank-image rejection, and metadata stripping — nothing is ever uploaded.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="band" id="gallery">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// Real Packaged App Screenshots</div>
+          <h2>Every screen of RyZone Launcher 2.1.1.</h2>
+          <p>Captured directly from the packaged Windows executable. Click any screenshot to view it full-size.</p>
+        </div>
+
+        <div class="gallery-tabs reveal" role="tablist" aria-label="Launcher screens">
+          <button class="gtab active" data-screen="home">Home</button>
+          <button class="gtab" data-screen="versions">Versions</button>
+          <button class="gtab" data-screen="mods">Mods &amp; FPS</button>
+          <button class="gtab" data-screen="packs">Resource Packs</button>
+          <button class="gtab" data-screen="settings">Settings</button>
+          <button class="gtab" data-screen="appearance">Appearance</button>
+          <button class="gtab" data-screen="accounts">Accounts</button>
+          <button class="gtab" data-screen="loading">Loading Screen</button>
+        </div>
+
+        <div class="gallery-stage reveal">
+          <div class="app-frame">
+            <div class="app-topbar">
+              <i></i><i></i><i></i>
+              <span class="mono" id="gallery-title">RyZone Launcher — Home</span>
+            </div>
+            <div class="app-screen-wrap js-lightbox" id="gallery-lightbox" data-src="./assets/screens/home.png" data-alt="RyZone Launcher Home">
+              <img id="gallery-img" src="./assets/screens/home.png" alt="RyZone Launcher Home">
+            </div>
+          </div>
+
+          <div class="gallery-info">
+            <div class="sec-kicker" id="gallery-kicker">// 01 — Command Deck</div>
+            <h3 id="gallery-heading">Launch in one click</h3>
+            <p id="gallery-desc">See your selected version, active account, mod status, Java runtime, and Turbo preset state right on the home screen.</p>
+            <ul class="gallery-bullets" id="gallery-bullets">
+              <li>Big tactile PLAY button with live progress bar</li>
+              <li>Minimizes itself automatically while Minecraft runs</li>
+              <li>Quick-jump cards straight to Versions, Accounts &amp; Settings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Turbo FPS -->
+    <section class="band band-alt" id="turbo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// Turbo Optimization Engine</div>
+          <h2>Fast chunks. Real culling. Zero fluff.</h2>
+          <p>Why RyZone v2.1.1 renders smoother on integrated GPUs and low-RAM laptops — and exactly what gets tuned on every launch.</p>
+        </div>
+
+        <div class="perf-grid reveal">
+          <div class="perf-panel">
+            <h3>options.txt Profile <span class="perf-badge">Auto-Applied</span></h3>
+            <div class="fix-list">
+              <div class="fix-row"><code>chunkSectionFadeInTime</code><span>Set to <strong>0.0</strong> so chunks pop in immediately instead of fading for 0.75s.</span></div>
+              <div class="fix-row"><code>renderClouds / cloudRange</code><span>Clouds turned <strong>off</strong> (range 0) to free fillrate on weak iGPUs.</span></div>
+              <div class="fix-row"><code>maxAnisotropyBit / filter</code><span>Both set to <strong>0</strong> to eliminate expensive texture filtering overhead.</span></div>
+              <div class="fix-row"><code>graphicsPreset / Mode</code><span>Locked to <strong>Fast</strong> with minimal particles, AO off, vignette off.</span></div>
+              <div class="fix-row"><code>fullscreen / resolution</code><span><strong>1280×720</strong> windowed (44% of 1080p pixels). Press F11 anytime.</span></div>
+              <div class="fix-row"><code>prioritizeChunkUpdates</code><span>Set to <strong>0</strong> (Threaded) to stop block updates stalling frames.</span></div>
+            </div>
+          </div>
+
+          <div class="perf-panel">
+            <h3>Mod Config Tuning <span class="perf-badge">Runs in &lt;5ms</span></h3>
+            <div class="fix-list">
+              <div class="fix-row"><code>sodium-options.json</code><span>Forces <strong>block-face, entity &amp; fog culling ON</strong> + optimal builder threads.</span></div>
+              <div class="fix-row"><code>sodium-extra-options</code><span>Trims heavy animations &amp; rain splashes; caps beacon beam height.</span></div>
+              <div class="fix-row"><code>moreculling.toml</code><span>Switches leaves culling to <strong>FAST</strong> + gateway, sign &amp; LOD culling.</span></div>
+              <div class="fix-row"><code>entityculling.json</code><span>Matches raytrace distance to <strong>64 blocks</strong> and keeps tick culling on.</span></div>
+              <div class="fix-row"><code>immediatelyfast.json</code><span>Keeps batching, font/map atlases &amp; fast framebuffer swaps enabled.</span></div>
+              <div class="fix-row"><code>Launcher UI (Scratch)</code><span>Zero live FX clones, 30 FPS VM cap, memoized overlays, no repaint loops.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="honest-note reveal">
+          <strong>Honest hardware note:</strong> On weak integrated graphics (such as Intel HD Graphics 520), RyZone removes huge avoidable rendering overhead — but no launcher can guarantee a locked 120 FPS on every scene or GPU. Keep render distance at 6–8 chunks and GPU drivers updated for best results.
+        </div>
+
+        <div style="margin-top: 34px;" class="reveal">
+          <div class="mod-filters" role="group" aria-label="Filter Turbo FPS stack">
+            <button class="gtab active" data-mod-cat="all">All 15 Mods</button>
+            <button class="gtab" data-mod-cat="rendering">Rendering</button>
+            <button class="gtab" data-mod-cat="chunks">Chunks &amp; Light</button>
+            <button class="gtab" data-mod-cat="culling">Culling</button>
+            <button class="gtab" data-mod-cat="memory">Memory &amp; Tick</button>
+          </div>
+          <div class="mod-grid" id="mod-grid">
+            <div class="mod-card" data-cat="rendering"><div class="mod-top"><strong>Sodium</strong><span class="mod-cat">Rendering</span></div><span>High-performance replacement rendering engine.</span></div>
+            <div class="mod-card" data-cat="rendering"><div class="mod-top"><strong>ImmediatelyFast</strong><span class="mod-cat">Rendering</span></div><span>Batches HUD, GUI, text &amp; entity draw calls.</span></div>
+            <div class="mod-card" data-cat="rendering"><div class="mod-top"><strong>Sodium Extra</strong><span class="mod-cat">Rendering</span></div><span>Extra animation, particle &amp; effect controls.</span></div>
+            <div class="mod-card" data-cat="rendering"><div class="mod-top"><strong>BadOptimizations</strong><span class="mod-cat">Rendering</span></div><span>Caches lightmap, sky &amp; redundant render calls.</span></div>
+            <div class="mod-card" data-cat="rendering"><div class="mod-top"><strong>EBE</strong><span class="mod-cat">Rendering</span></div><span>Renders chests/signs as faster baked block models.</span></div>
+            <div class="mod-card" data-cat="chunks"><div class="mod-top"><strong>C2ME</strong><span class="mod-cat">Chunks</span></div><span>Multi-threaded chunk generation, loading &amp; I/O.</span></div>
+            <div class="mod-card" data-cat="chunks"><div class="mod-top"><strong>ScalableLux</strong><span class="mod-cat">Chunks</span></div><span>Fast scalable lighting engine rewrite.</span></div>
+            <div class="mod-card" data-cat="chunks"><div class="mod-top"><strong>Noisium</strong><span class="mod-cat">Chunks</span></div><span>Speeds up world-generation noise math.</span></div>
+            <div class="mod-card" data-cat="culling"><div class="mod-top"><strong>EntityCulling</strong><span class="mod-cat">Culling</span></div><span>Skips hidden entities &amp; block entities behind walls.</span></div>
+            <div class="mod-card" data-cat="culling"><div class="mod-top"><strong>MoreCulling</strong><span class="mod-cat">Culling</span></div><span>Fast leaf, sign, painting, rain &amp; LOD culling.</span></div>
+            <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>Lithium</strong><span class="mod-cat">Tick</span></div><span>General game physics, AI &amp; tick optimizations.</span></div>
+            <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>FerriteCore</strong><span class="mod-cat">Memory</span></div><span>Slashes blockstate &amp; model RAM usage.</span></div>
+            <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>ModernFix</strong><span class="mod-cat">Memory</span></div><span>Faster launch times &amp; lower heap footprint.</span></div>
+            <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>MemoryLeakFix</strong><span class="mod-cat">Memory</span></div><span>Patches known vanilla &amp; client memory leaks.</span></div>
+            <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>Krypton</strong><span class="mod-cat">Network</span></div><span>Optimized Netty networking stack.</span></div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">Mods without a Fabric build for your chosen Minecraft version are skipped automatically, and dependencies auto-install.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes -->
+    <section class="band" id="themes">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// Live Theme Preview</div>
+          <h2>Six color themes. Matching desktop icons.</h2>
+          <p>Click any theme below to recolor this entire website — just like RyZone Launcher recolors its Scratch interface, loading screen, window icon, and desktop shortcut.</p>
+        </div>
+
+        <div class="themes-layout reveal">
+          <div class="theme-grid">
+            <button class="theme-tile active" data-set-theme="red">
+              <img src="./assets/icons/red.png" alt="Red & White icon">
+              <strong>Red &amp; White</strong>
+              <span>Default</span>
+            </button>
+            <button class="theme-tile" data-set-theme="ocean">
+              <img src="./assets/icons/ocean.png" alt="Ocean Blue icon">
+              <strong>Ocean Blue</strong>
+              <span>Cool</span>
+            </button>
+            <button class="theme-tile" data-set-theme="emerald">
+              <img src="./assets/icons/emerald.png" alt="Emerald icon">
+              <strong>Emerald</strong>
+              <span>Fresh</span>
+            </button>
+            <button class="theme-tile" data-set-theme="violet">
+              <img src="./assets/icons/violet.png" alt="Royal Purple icon">
+              <strong>Royal Purple</strong>
+              <span>Bold</span>
+            </button>
+            <button class="theme-tile" data-set-theme="sunset">
+              <img src="./assets/icons/sunset.png" alt="Sunset Orange icon">
+              <strong>Sunset Orange</strong>
+              <span>Warm</span>
+            </button>
+            <button class="theme-tile" data-set-theme="candy">
+              <img src="./assets/icons/candy.png" alt="Bubblegum icon">
+              <strong>Bubblegum</strong>
+              <span>Playful</span>
+            </button>
+          </div>
+
+          <div class="app-frame">
+            <div class="app-topbar">
+              <i></i><i></i><i></i>
+              <span class="mono" id="theme-preview-label">Preview — Red &amp; White Theme</span>
+            </div>
+            <div class="app-screen-wrap js-lightbox" id="theme-lightbox" data-src="./assets/screens/home.png" data-alt="RyZone Launcher Theme Preview">
+              <img id="theme-preview-img" class="themed-preview" src="./assets/screens/home.png" alt="RyZone Launcher live theme preview">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Hub -->
+    <section class="band band-alt" id="download">
+      <div class="container">
+        <div class="dl-card reveal">
+          <div>
+            <span class="pill pill-solid">Official Release · v2.1.1</span>
+            <h2>Download RyZone Launcher</h2>
+            <p style="margin:0;color:var(--muted);font-size:15.5px;">
+              Free, portable Windows build created and owned by <strong>Aarav</strong>. Extract the folder anywhere and launch <code>RyZoneLauncher.exe</code> — no installer, no admin prompt.
+            </p>
+            <div class="dl-specs">
+              <span class="dl-spec">Windows 10 / 11 (64-bit)</span>
+              <span class="dl-spec js-size">94.95 MB</span>
+              <span class="dl-spec">Portable ZIP</span>
+              <span class="dl-spec">Unsigned Indie Build</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg js-download" href="./downloads/RyZone-Launcher-2.1.1-win64.zip" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download <span class="js-filename">RyZone-Launcher-2.1.1-win64.zip</span></span>
+              </a>
+              <button type="button" class="btn btn-secondary js-copy-hash">Copy SHA-256</button>
+            </div>
+            <p style="margin:14px 0 0;font-size:12px;color:var(--muted);word-break:break-all;" class="mono">
+              SHA-256: <span class="js-hash-full">2b2c4222e3b9857a4d597eb63f57c33d4254af296f9e7a18f43025e15ea74b23</span>
+            </p>
+          </div>
+
+          <div class="dl-steps">
+            <h3>Quick Start (3 Steps)</h3>
+            <div class="step"><div class="step-num">1</div><p><strong>Extract the ZIP</strong> and keep the whole <code>RyZone Launcher</code> folder together (the exe needs <code>resources\</code> and the DLLs next to it).</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Run <code>RyZoneLauncher.exe</code>.</strong> If Windows SmartScreen warns about an unknown publisher, click <em>More info → Run anyway</em>.</p></div>
+            <div class="step"><div class="step-num">3</div><p>Add an <strong>Offline</strong> or <strong>Microsoft</strong> account, pick a version, and hit <strong>PLAY</strong> — Java and optimization mods set themselves up automatically.</p></div>
+          </div>
+        </div>
+
+        <div class="owner-banner reveal">
+          <div class="owner-id">
+            <div class="owner-avatar" aria-hidden="true">A</div>
+            <div>
+              <strong>Made by Aarav</strong>
+              <span>Creator &amp; Project Owner of RyZone Launcher</span>
+            </div>
+          </div>
+          <div class="mono" style="font-size:12px;color:var(--muted);">
+            © 2026 Aarav · All rights reserved for RyZone Launcher branding &amp; code
+          </div>
+        </div>
+
+        <div class="req-grid reveal">
+          <div class="table-card">
+            <h3>System Requirements</h3>
+            <div class="kv"><span>OS</span><strong>Windows 10 / 11 (64-bit)</strong></div>
+            <div class="kv"><span>RAM</span><strong>4 GB works (8 GB comfortable)</strong></div>
+            <div class="kv"><span>GPU</span><strong>Any OpenGL / DirectX GPU (iGPU OK)</strong></div>
+            <div class="kv"><span>Disk</span><strong>~1 GB / version + ~170 MB / Java</strong></div>
+            <div class="kv"><span>Java</span><strong>Auto-downloaded (8 / 17 / 21 / 25)</strong></div>
+            <div class="kv"><span>Admin Rights</span><strong>Not required</strong></div>
+          </div>
+
+          <div class="table-card">
+            <h3>Release Changelog</h3>
+            <div class="changelog-item">
+              <strong>v2.1.1</strong><span style="font-size:12px;color:var(--muted);">Dec 23, 2026</span>
+              <p>Auto-tunes Sodium (forces block-face, entity &amp; fog culling ON + builder threads), MoreCulling FAST leaves, EntityCulling 64-block range, ImmediatelyFast batching, instant chunk fade-in (0.0), clouds off, no anisotropic filtering. Removed 19 idle Scratch FX clones and loading repaint loops.</p>
+            </div>
+            <div class="changelog-item">
+              <strong>v2.1.0</strong>
+              <p>Added Resource Packs browser with thumbnails &amp; auto-enable, Appearance panel with 6 color themes, matching desktop icons, custom background/icon with on-device image scan, and pixel-art startup loading screen.</p>
+            </div>
+            <div class="changelog-item">
+              <strong>v2.0.0</strong>
+              <p>Rebranded to RyZone Launcher with Red &amp; White Turbo UI, 15-mod FPS pack, Modrinth thumbnails, and automatic AY Launcher data migration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button">Who made and owns RyZone Launcher?<span class="faq-plus">+</span></button>
+            <div class="faq-a">RyZone Launcher is created and owned by <strong>Aarav</strong>. It is an independent Windows launcher project built for fast, low-end Minecraft: Java Edition setups.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Does RyZone Launcher work with offline accounts and Microsoft accounts?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Yes. You can create an offline account with just a username (3–16 characters, standard OfflinePlayer UUID for single-player and offline-mode servers), or sign in with an official Microsoft account via OAuth device-code sign-in. No password ever touches the launcher.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Why does Windows SmartScreen show a warning?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Because this indie release is not code-signed with a paid certificate. You can verify the file integrity using the SHA-256 checksum on this page before running it.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Where are my worlds, mods, and settings stored?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Launcher settings live in <code>%APPDATA%\RyZoneLauncher\</code> and Minecraft files (saves, mods, resource packs, options) live in <code>%APPDATA%\.ryzone\</code>. Existing AY Launcher folders are migrated automatically on first launch.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Does it work offline after the first launch?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Yes. The version manifest is cached locally and downloaded Java runtimes, libraries, assets, and mods are reused. You only need internet for the first launch of a version, Modrinth browsing/thumbnails, and Microsoft sign-in.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Can I turn off the Turbo / low-end preset?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Yes. Toggle <strong>LOW-END PRESET</strong> off in the <strong>Settings</strong> screen for completely vanilla, untuned launches.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div class="foot-brand">
+        <strong>RyZone Launcher · Made by Aarav</strong>
+        <p>Project Owner: <strong>Aarav</strong> · © 2026 Aarav. Not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft. "Minecraft" is a trademark of Mojang Synergies AB.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#features">Features</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#turbo">Turbo FPS</a>
+        <a href="#themes">Themes</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/aarav704892-svg/ryzone-launcher" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js?v=2.1.1"></script>
+  <script src="./app.js?v=2.1.1"></script>
+</body>
+</html>

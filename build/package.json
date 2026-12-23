@@ -1,0 +1,20 @@
+{
+  "name": "build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node package-app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@turbowarp/packager": "^3.14.0",
+    "adm-zip": "^0.6.1",
+    "opentype.js": "^2.0.2",
+    "resedit": "^3.1.1"
+  }
+}
