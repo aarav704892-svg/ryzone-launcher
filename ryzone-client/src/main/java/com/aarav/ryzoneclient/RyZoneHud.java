@@ -23,7 +23,7 @@ public final class RyZoneHud {
     private RyZoneHud() {}
 
     public static void tickClicks(Minecraft mc) {
-        if (mc.player == null || mc.screen != null) {
+        if (mc.player == null || mc.gui.screen() != null) {
             prevAttack = false;
             prevUse = false;
             return;
@@ -42,7 +42,7 @@ public final class RyZoneHud {
     public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        if (mc.screen instanceof RyZoneSettingsScreen) return;
+        if (mc.gui.screen() instanceof RyZoneSettingsScreen) return;
         RyZoneConfig cfg = RyZoneConfig.get();
         Font font = mc.font;
         int sw = g.guiWidth();
@@ -137,7 +137,7 @@ public final class RyZoneHud {
     /** Crisp minimal Feather-style crosshair (replaces vanilla when enabled). */
     public static void renderCrosshair(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) return;
+        if (mc.player == null || mc.gui.screen() != null) return;
         int cx = g.guiWidth() / 2;
         int cy = g.guiHeight() / 2;
         int c = 0xE6FFFFFF;

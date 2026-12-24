@@ -32,14 +32,14 @@ public class RyZonePauseScreen extends Screen {
         int y = py + 44;
 
         buttons.add(new RyZoneUi.UiButton(bx, y, bw, 22, "BACK TO GAME", true,
-            () -> { if (mc != null) mc.setScreen(null); }));
+            () -> { if (mc != null) mc.gui.setScreen(null); }));
         buttons.add(new RyZoneUi.UiButton(bx, y + 27, bw, 22, "RYZONE HUD SETTINGS", false,
-            () -> { if (mc != null) mc.setScreen(new RyZoneSettingsScreen(this)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new RyZoneSettingsScreen(this)); }));
         buttons.add(new RyZoneUi.UiButton(bx, y + 54, bw, 22, "OPTIONS", false,
-            () -> { if (mc != null) mc.setScreen(new OptionsScreen(this, mc.options)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new OptionsScreen(this, mc.options)); }));
         buttons.add(new RyZoneUi.UiButton(bx, y + 81, bw, 20, "VANILLA PAUSE MENU", false, () -> {
             RyZoneClientMod.skipNextPauseRedirect = true;
-            if (mc != null) mc.setScreen(new PauseScreen(true));
+            if (mc != null) mc.gui.setScreen(new PauseScreen(true));
         }));
         boolean local = mc != null && mc.isLocalServer();
         buttons.add(new RyZoneUi.UiButton(bx, y + 106, bw, 22, local ? "SAVE & QUIT" : "DISCONNECT", false, () -> {
@@ -87,7 +87,7 @@ public class RyZonePauseScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (event.key() == 256) {
-            if (this.minecraft != null) this.minecraft.setScreen(null);
+            if (this.minecraft != null) this.minecraft.gui.setScreen(null);
             return true;
         }
         return super.keyPressed(event);

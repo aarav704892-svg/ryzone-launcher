@@ -154,7 +154,7 @@ public class RyZoneSettingsScreen extends Screen {
     @Override
     public void onClose() {
         RyZoneConfig.get().save();
-        if (this.minecraft != null) this.minecraft.setScreen(parent);
+        if (this.minecraft != null) this.minecraft.gui.setScreen(parent);
     }
 
     @Override

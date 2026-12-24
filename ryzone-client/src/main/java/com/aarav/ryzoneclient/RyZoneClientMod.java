@@ -52,8 +52,8 @@ public class RyZoneClientMod implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             RyZoneHud.tickClicks(client);
             while (openMenuKey.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new RyZoneSettingsScreen(null));
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new RyZoneSettingsScreen(null));
                 }
             }
         });
@@ -67,8 +67,8 @@ public class RyZoneClientMod implements ClientModInitializer {
                     return;
                 }
                 client.execute(() -> {
-                    if (client.screen instanceof TitleScreen) {
-                        client.setScreen(new RyZoneTitleScreen());
+                    if (client.gui.screen() instanceof TitleScreen) {
+                        client.gui.setScreen(new RyZoneTitleScreen());
                     }
                 });
             } else if (screen instanceof PauseScreen && cfg.customPauseScreen) {
@@ -77,8 +77,8 @@ public class RyZoneClientMod implements ClientModInitializer {
                     return;
                 }
                 client.execute(() -> {
-                    if (client.screen instanceof PauseScreen) {
-                        client.setScreen(new RyZonePauseScreen());
+                    if (client.gui.screen() instanceof PauseScreen) {
+                        client.gui.setScreen(new RyZonePauseScreen());
                     }
                 });
             }

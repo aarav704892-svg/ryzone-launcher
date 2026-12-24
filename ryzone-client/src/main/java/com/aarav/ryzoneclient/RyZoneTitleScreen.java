@@ -31,20 +31,20 @@ public class RyZoneTitleScreen extends Screen {
         int startY = this.height / 2 - 12;
 
         buttons.add(new RyZoneUi.UiButton(cx - bw / 2, startY, bw, bh, "SINGLEPLAYER", true,
-            () -> { if (mc != null) mc.setScreen(new SelectWorldScreen(this)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new SelectWorldScreen(this)); }));
         buttons.add(new RyZoneUi.UiButton(cx - bw / 2, startY + 29, bw, bh, "MULTIPLAYER", false,
-            () -> { if (mc != null) mc.setScreen(new JoinMultiplayerScreen(this)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new JoinMultiplayerScreen(this)); }));
         buttons.add(new RyZoneUi.UiButton(cx - bw / 2, startY + 58, bw, bh, "RYZONE SETTINGS", false,
-            () -> { if (mc != null) mc.setScreen(new RyZoneSettingsScreen(this)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new RyZoneSettingsScreen(this)); }));
         int hw = (bw - 6) / 2;
         buttons.add(new RyZoneUi.UiButton(cx - bw / 2, startY + 87, hw, 22, "OPTIONS", false,
-            () -> { if (mc != null) mc.setScreen(new OptionsScreen(this, mc.options)); }));
+            () -> { if (mc != null) mc.gui.setScreen(new OptionsScreen(this, mc.options)); }));
         buttons.add(new RyZoneUi.UiButton(cx - bw / 2 + hw + 6, startY + 87, hw, 22, "QUIT", false,
             () -> { if (mc != null) mc.stop(); }));
         // Subtle toggle back to vanilla title screen if ever wanted
         buttons.add(new RyZoneUi.UiButton(this.width - 84, this.height - 24, 76, 17, "VANILLA", false, () -> {
             RyZoneClientMod.skipNextTitleRedirect = true;
-            if (mc != null) mc.setScreen(new TitleScreen());
+            if (mc != null) mc.gui.setScreen(new TitleScreen());
         }));
     }
 
