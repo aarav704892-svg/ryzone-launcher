@@ -22,7 +22,7 @@ const { writeSb3 } = require('./build-project.js');
 function log(...a) { console.log('[build]', ...a); }
 
 const DIST_README = [
-  'RyZone Launcher 2.4.0 (Red & White Turbo Edition)',
+  'RyZone Launcher 2.5.0 (Red & White Turbo Edition)',
   'Made by Aarav · Project Owner: Aarav',
   '=================================================',
   '1) Keep this whole folder together: RyZoneLauncher.exe needs resources\\ and the DLLs next to it.',
@@ -373,9 +373,9 @@ function patchLoading(file) {
     '        <div class="rz-load-logo">RZ</div>',
     '        <div>',
     '          <div class="rz-load-title">RyZone <span>Launcher</span></div>',
-    '          <div class="rz-load-sub" id="rz-load-sub">RED &amp; WHITE // TURBO 2.4.0</div>',
+    '          <div class="rz-load-sub" id="rz-load-sub">RED &amp; WHITE // TURBO 2.5.0</div>',
     '        </div>',
-    '        <div class="rz-load-pills"><span>TURBO</span><span>v2.4.0</span></div>',
+    '        <div class="rz-load-pills"><span>TURBO</span><span>v2.5.0</span></div>',
     '      </div>',
     '      <div class="rz-load-status">',
     '        <div class="rz-load-status-row"><span class="rz-spinner"></span><span id="rz-load-state">' + LOAD_STATES[0] + '</span></div>',
@@ -458,8 +458,8 @@ async function patchExe(exePath, icoBuf) {
         LegalCopyright: '© 2026 Aarav'
       });
     }
-    vi.setFileVersion(2, 4, 0, 0, 1033);
-    vi.setProductVersion(2, 4, 0, 0, 1033);
+    vi.setFileVersion(2, 5, 0, 0, 1033);
+    vi.setProductVersion(2, 5, 0, 0, 1033);
   }
   if (viList.length) viList.forEach(vi => vi.outputToResourceEntries(res.entries));
   res.outputResource(exe);
@@ -487,6 +487,9 @@ function copyEngine(appDir) {
   // Bundled RyZone Client Fabric mod (Feather-style in-game UI for MC 26.3+).
   const clientSrc = path.join(ROOT, 'src', 'assets', 'client');
   if (fs.existsSync(clientSrc)) copyDir(clientSrc, path.join(appDir, 'assets', 'client'));
+  // Bundled RyZone VIP Discord Cape.
+  const capesSrc = path.join(ROOT, 'src', 'assets', 'capes');
+  if (fs.existsSync(capesSrc)) copyDir(capesSrc, path.join(appDir, 'assets', 'capes'));
 }
 
 (async () => {
@@ -548,7 +551,7 @@ function copyEngine(appDir) {
     o.app.packageName = 'RyZoneLauncher';
     o.app.icon = new Packager.Image('image/png', iconBuf);
     o.app.windowTitle = 'RyZone Launcher';
-    o.app.version = '2.4.0';
+    o.app.version = '2.5.0';
     o.app.escapeBehavior = 'unfullscreen-only';
     o.app.backgroundThrottling = true;
     o.appearance.background = '#FFE9EA';

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RyZone Launcher — Made by Aarav | Low-End Optimized Minecraft Launcher</title>
-  <meta name="description" content="RyZone Launcher 2.4.0 — a low-end-optimized Minecraft: Java Edition launcher for Windows, made and owned by Aarav. Includes the custom RyZone Client in-game UI mod (Title Screen, Pause Menu, FPS/Coords/Keystrokes/CPS/Armor HUD, Right-Shift menu), Skins Studio with 30 skins + custom PNG, 25-item scrollable Modrinth browsers, and auto-updates.">
+  <title>RyZone Launcher — Made by Aarav | PC &amp; Mobile Minecraft Launcher</title>
+  <meta name="description" content="RyZone Launcher 2.5.0 &amp; RyZone Mobile 1.1.0 — created and owned by Aarav. Low-end-optimized Minecraft: Java Edition launcher for Windows PC &amp; Android with Skins Studio (30 skins + custom PNG + VIP Discord Cape), custom RyZone Client in-game UI mod, free local/offline accounts, and Modrinth browsing.">
   <meta name="author" content="Aarav">
   <link id="favicon" rel="icon" type="image/png" href="./assets/icons/red.png">
-  <link rel="stylesheet" href="./styles.css?v=2.4.0">
+  <link rel="stylesheet" href="./styles.css?v=2.5.0">
 </head>
 <body>
   <!-- Sticky Navbar -->
@@ -17,29 +17,29 @@
         <img class="brand-icon" id="nav-icon" src="./assets/icons/red.png" alt="RyZone Launcher icon">
         <div class="brand-text">
           <strong>RyZone Launcher</strong>
-          <span class="mono">BY AARAV // v2.4.0</span>
+          <span class="mono">BY AARAV // v2.5.0</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
+        <a href="#skins">Skin Studio</a>
+        <a href="#mobile">Mobile</a>
         <a href="#gallery">Screenshots</a>
-        <a href="#turbo">Turbo FPS</a>
-        <a href="#themes">Themes</a>
         <a href="#download">Download</a>
-        <a href="#faq">FAQ</a>
+        <a href="#privacy">Trust &amp; Privacy</a>
       </nav>
 
       <div class="nav-right">
         <div class="theme-dots" role="group" aria-label="Switch site color theme">
-          <button class="theme-dot active" data-set-theme="red" title="Red & White" style="background:linear-gradient(135deg,#FF6B7A,#D90429)"></button>
+          <button class="theme-dot active" data-set-theme="red" title="Red &amp; White" style="background:linear-gradient(135deg,#FF6B7A,#D90429)"></button>
           <button class="theme-dot" data-set-theme="ocean" title="Ocean Blue" style="background:linear-gradient(135deg,#60A5FA,#1D4ED8)"></button>
           <button class="theme-dot" data-set-theme="emerald" title="Emerald" style="background:linear-gradient(135deg,#34D399,#047857)"></button>
           <button class="theme-dot" data-set-theme="violet" title="Royal Purple" style="background:linear-gradient(135deg,#A78BFA,#6D28D9)"></button>
           <button class="theme-dot" data-set-theme="sunset" title="Sunset Orange" style="background:linear-gradient(135deg,#FB923C,#C2410C)"></button>
           <button class="theme-dot" data-set-theme="candy" title="Bubblegum" style="background:linear-gradient(135deg,#F472B6,#BE185D)"></button>
         </div>
-        <a class="btn btn-primary btn-sm js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.4.0/RyZone-Launcher-2.4.0-win64.zip" download>
+        <a class="btn btn-primary btn-sm js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.5.0/RyZone-Launcher-2.5.0-win64.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download
         </a>
@@ -48,12 +48,13 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Cinematic Hero -->
     <section class="hero">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-row">
-            <span class="pill pill-solid">Turbo v2.4.0</span>
+            <span class="pill pill-solid">PC v2.5.0 · Mobile v1.1.0</span>
             <span class="pill"><span class="pill-dot"></span>Windows PC &amp; Android APK</span>
             <span class="pill pill-owner">Made by <b>Aarav</b> · Owner</span>
           </div>
@@ -61,24 +62,27 @@
           <h1>Minecraft, built to <span class="accent">fly</span> on PC &amp; Mobile.</h1>
 
           <p class="hero-lead">
-            <strong>RyZone Launcher</strong> is a portable, low-end-optimized Minecraft: Java Edition launcher created and owned by <strong>Aarav</strong>. It ships with a custom <strong>Scratch 3</strong> interface, automatic Java runtimes, one-click Modrinth mods &amp; resource packs with pictures, and automatic culling + FPS tuning on every launch.
+            <strong>RyZone Launcher</strong> is a portable, low-end-optimized Minecraft: Java Edition launcher created and owned by <strong>Aarav</strong>. Play free with offline accounts or sign in with Microsoft, customize your look in <strong>Skin Studio</strong>, unlock the <strong>VIP Discord Cape</strong>, and launch with automatic Turbo FPS tuning.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.4.0/RyZone-Launcher-2.4.0-win64.zip" download>
+            <a class="btn btn-primary btn-lg js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.5.0/RyZone-Launcher-2.5.0-win64.zip" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Windows PC (<span class="js-size">95.13 MB</span>)</span>
+              <span>Windows PC (<span class="js-size">95.14 MB</span>)</span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/aarav704892-svg/ryzone-mobile/releases/download/v1.0.0/RyZone-Mobile-1.0.0-android.apk" download>
+            <a class="btn btn-secondary btn-lg js-mobile-download" href="https://github.com/aarav704892-svg/ryzone-mobile/releases/download/v1.1.0/RyZone-Mobile-1.1.0-android.apk" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              <span>Android APK (160.73 MB)</span>
+              <span>Android APK (<span class="js-mobile-size">149.38 MB</span>)</span>
+            </a>
+            <a class="btn btn-discord btn-lg js-discord" href="https://discord.gg/TCbmJw6cKc" target="_blank" rel="noopener">
+              <span>Discord · VIP Cape</span>
             </a>
           </div>
 
           <div class="hero-meta">
-            <span>Portable ZIP · No installer · No admin rights</span>
-            <button type="button" class="hash-chip mono js-copy-hash" title="Copy SHA-256 checksum">
-              SHA-256: <span class="js-hash-short">383b0089...97e6b30</span>
+            <span>Portable ZIP · Release-signed APK · Auto-updates built in</span>
+            <button type="button" class="hash-chip mono js-copy-hash" title="Copy PC SHA-256 checksum">
+              SHA-256: <span class="js-hash-short">a720629a...3b9932b</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
@@ -88,7 +92,7 @@
           <div class="app-frame">
             <div class="app-topbar">
               <i></i><i></i><i></i>
-              <span class="mono">RyZone Launcher — Red &amp; White Turbo v2.4.0</span>
+              <span class="mono">RyZone Launcher — Red &amp; White Turbo v2.5.0</span>
             </div>
             <div class="app-screen-wrap js-lightbox" data-src="./assets/screens/home.png" data-alt="RyZone Launcher Home Screen">
               <img id="hero-img" class="themed-preview" src="./assets/screens/home.png" alt="RyZone Launcher Home Screen">
@@ -97,7 +101,7 @@
           <div class="hero-mini-tabs" role="tablist" aria-label="Quick preview screens">
             <button class="mini-tab active" data-hero-src="./assets/screens/home.png" data-hero-label="Home">Home</button>
             <button class="mini-tab" data-hero-src="./assets/screens/skins.png" data-hero-label="Skins Studio">Skins</button>
-            <button class="mini-tab" data-hero-src="./assets/screens/mods.png" data-hero-label="Mods & FPS">Mods &amp; FPS</button>
+            <button class="mini-tab" data-hero-src="./assets/screens/mods.png" data-hero-label="Mods &amp; FPS">Mods &amp; FPS</button>
             <button class="mini-tab" data-hero-src="./assets/screens/packs.png" data-hero-label="Resource Packs">Resource Packs</button>
             <button class="mini-tab" data-hero-src="./assets/screens/appearance.png" data-hero-label="Appearance">Appearance</button>
           </div>
@@ -106,20 +110,20 @@
 
       <div class="container stats-strip reveal">
         <div class="stat-card">
+          <strong>30+ Skins</strong>
+          <span>Skin Studio + Custom PNG + VIP Cape</span>
+        </div>
+        <div class="stat-card">
           <strong>15 Mods</strong>
-          <span>Turbo FPS &amp; chunk stack</span>
+          <span>Auto-tuned Turbo FPS &amp; culling stack</span>
         </div>
         <div class="stat-card">
-          <strong>930+</strong>
-          <span>Releases, snapshots, beta &amp; alpha</span>
-        </div>
-        <div class="stat-card">
-          <strong>6 Themes</strong>
-          <span>Live UI &amp; desktop icon swap</span>
+          <strong>PC + Mobile</strong>
+          <span>Windows ZIP &amp; release-signed APK</span>
         </div>
         <div class="stat-card">
           <strong>0 Setup</strong>
-          <span>Auto-Java 8 / 17 / 21 / 25</span>
+          <span>Auto-Java 8 / 17 / 21 / 25 &amp; updates</span>
         </div>
       </div>
     </section>
@@ -138,8 +142,8 @@
             <div class="ficon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <h3>Automatic Turbo FPS &amp; Culling Tuning</h3>
-            <p>On every launch with the low-end preset ON, RyZone applies fast video options (720p windowed, render 6, clouds off, instant chunk pop-in, no anisotropic filtering) and automatically tunes Sodium, Sodium Extra, MoreCulling, EntityCulling, and ImmediatelyFast configs — fixing broken culling flags in milliseconds.</p>
+            <h3>Automatic Turbo FPS &amp; RyZone Client In-Game UI</h3>
+            <p>On every launch with the low-end preset ON, RyZone applies fast video options (720p windowed, render 6, clouds off, instant chunk pop-in, no anisotropic filtering) and tunes Sodium, Sodium Extra, MoreCulling, EntityCulling, and ImmediatelyFast — plus bundles our original <strong>RyZone Client</strong> mod (MC 26.3+ Fabric) with a custom Title Screen, Pause Menu, FPS/Coords/Keystrokes/CPS/Armor HUD, and Right-Shift mod menu.</p>
           </article>
 
           <article class="fcard reveal">
@@ -163,15 +167,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             </div>
             <h3>Offline &amp; Microsoft</h3>
-            <p>Play offline with just a username (3–16 chars, standard OfflinePlayer UUID) or sign in officially using Microsoft device-code OAuth.</p>
+            <p>Play free with offline/local accounts on both <strong>Windows PC</strong> and <strong>Android Mobile</strong>, or sign in officially using Microsoft device-code OAuth.</p>
           </article>
 
           <article class="fcard reveal">
             <div class="ficon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
             </div>
-            <h3>Built on Scratch 3 + Node</h3>
-            <p>The entire interface is a real 1,295-block Scratch 3 project with 673 vector glyph costumes and 9 backdrops, powered by a clean Node.js engine.</p>
+            <h3>Built-in Update Notifier</h3>
+            <p>Checks GitHub Releases automatically and pops an in-app update banner whenever Aarav publishes a newer version — no silent auto-installs.</p>
           </article>
 
           <article class="fcard fcard-wide reveal">
@@ -179,8 +183,188 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <h3>Custom Backgrounds, Custom Icons &amp; On-Device Scan</h3>
-            <p>Pick your own background photo (with adjustable 10–60% strength) and custom launcher icon. Every picture is scanned locally — PNG/JPG magic bytes only, 15 MB cap, real decode, blank-image rejection, and metadata stripping — nothing is ever uploaded.</p>
+            <p>Pick your own background photo (10–60% strength) and custom launcher icon. Every picture and custom skin PNG is scanned locally — PNG/JPG magic bytes only, size cap, real decode, blank-image rejection, and metadata stripping — nothing is ever uploaded.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Skin Studio & VIP Cape Section -->
+    <section class="band" id="skins">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">// Dedicated Feature · Skin Studio</div>
+          <h2>30 cool skins, custom PNGs &amp; the VIP Discord Cape.</h2>
+          <p>Open <strong>SKINS</strong> right from the top bar on any screen. Browse 30 original shaded Minecraft skins by category, flip Front/Back preview, toggle Classic/Slim arms, or import your own 64×64 PNG.</p>
+        </div>
+
+        <div class="skins-grid-layout reveal">
+          <div class="skin-showcase-col">
+            <div class="app-frame">
+              <div class="app-topbar">
+                <i></i><i></i><i></i>
+                <span class="mono">RyZone Launcher — Skins Studio (30 Built-in + Custom PNG)</span>
+              </div>
+              <div class="app-screen-wrap js-lightbox" data-src="./assets/screens/skins.png" data-alt="RyZone Launcher Skins Studio">
+                <img src="./assets/screens/skins.png" alt="RyZone Launcher Skins Studio showing 30 built-in skins and VIP Cape button">
+              </div>
+            </div>
+
+            <div class="skin-strip" aria-label="Sample built-in skins from RyZone Launcher">
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/crimson-ninja.png"></canvas>
+                <strong>Crimson Ninja</strong><span>PRO</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/ender-knight.png"></canvas>
+                <strong>Ender Knight</strong><span>HERO</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/diamond-guard.png"></canvas>
+                <strong>Diamond Guard</strong><span>HERO</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/galaxy-mage.png"></canvas>
+                <strong>Galaxy Mage</strong><span>MAGIC</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/emerald-ranger.png"></canvas>
+                <strong>Emerald Ranger</strong><span>WILD</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/frost-mage.png"></canvas>
+                <strong>Frost Mage</strong><span>MAGIC</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/arctic-wolf.png"></canvas>
+                <strong>Arctic Wolf</strong><span>WILD</span>
+              </div>
+              <div class="skin-chip">
+                <canvas class="skin-head-canvas" width="8" height="8" data-skin="./assets/skins/cherry-gamer.png"></canvas>
+                <strong>Cherry Gamer</strong><span>CYBER</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="vip-card">
+            <div>
+              <span class="vip-badge">Community Reward · v2.5.0</span>
+              <h3 style="margin-top:14px;">Unlock the RyZone VIP Cape</h3>
+              <p>Join Aarav’s official RyZone Discord community straight from the launcher’s top bar (<code>DISCORD · VIP CAPE</code>) to unlock and equip our exclusive obsidian-crimson cape with a pixel crown, bold white <strong>RZ</strong> mark, and cyan diamond.</p>
+            </div>
+
+            <div class="vip-cape-stage">
+              <canvas class="vip-cape-canvas" id="vip-cape-canvas" width="10" height="16" data-cape="./assets/skins/ryzone-vip-cape.png" aria-label="RyZone VIP Discord Cape preview"></canvas>
+              <div>
+                <strong style="display:block;font-size:15px;margin-bottom:6px;">64×32 Official Cape UV</strong>
+                <span style="font-size:12.5px;color:rgba(255,255,255,0.75);display:block;line-height:1.5;">Automatically synced into<br><code>CustomSkinLoader/LocalSkin/capes/</code><br>for offline &amp; mod-compatible display.</span>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:10px;">
+              <a class="btn btn-discord btn-lg js-discord" href="https://discord.gg/TCbmJw6cKc" target="_blank" rel="noopener" style="width:100%;">
+                Join RyZone Discord &amp; Claim
+              </a>
+              <div class="vip-note">
+                <strong>Transparency note:</strong> Because RyZone has no paid verification server or bot backend yet, clicking the Discord button in the launcher opens the invite and unlocks the local VIP Cape toggle directly on your PC.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Smartphone UI Mockup Section -->
+    <section class="band band-alt" id="mobile">
+      <div class="container">
+        <div class="mobile-layout reveal">
+          <div class="phone-stage">
+            <div class="phone-frame" aria-label="RyZone Mobile UI preview mockup">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div>
+                  <div class="ph-top">
+                    <div class="ph-brand">
+                      <div class="ph-logo">RZ</div>
+                      <div>
+                        <strong>RyZone Mobile</strong>
+                        <span>v1.1.0 · ANDROID</span>
+                      </div>
+                    </div>
+                    <span class="ph-disc">Discord</span>
+                  </div>
+
+                  <div class="ph-card">
+                    <div class="ph-acct-row">
+                      <span><strong>Local Player</strong> · Offline</span>
+                      <span class="ph-pill-green">FREE</span>
+                    </div>
+                    <div class="ph-ver">
+                      <span>Minecraft Java 1.20.4</span>
+                      <span style="color:#FF6B7A;">JRE 8</span>
+                    </div>
+                    <div class="ph-play">PLAY</div>
+                  </div>
+
+                  <div class="ph-touch-preview">
+                    <div class="ph-touch-lbl">Customizable Touch Controls</div>
+                    <div class="ph-touch-controls">
+                      <div class="ph-dpad">
+                        <div class="ph-key-empty"></div><div class="ph-key">▲</div><div class="ph-key-empty"></div>
+                        <div class="ph-key">◄</div><div class="ph-key">●</div><div class="ph-key">►</div>
+                        <div class="ph-key-empty"></div><div class="ph-key">▼</div><div class="ph-key-empty"></div>
+                      </div>
+                      <div class="ph-actions">
+                        <div class="ph-act red">HIT</div>
+                        <div class="ph-act">USE</div>
+                        <div class="ph-act">JMP</div>
+                        <div class="ph-act">INV</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ph-nav">
+                  <b>Home</b>
+                  <span>Versions</span>
+                  <span>Controls</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+            </div>
+            <span class="mockup-caption">UI Preview Mockup · Actual Android UI built on Amethyst-Android (LGPL-3.0)</span>
+          </div>
+
+          <div>
+            <div class="sec-kicker">// RyZone Mobile v1.1.0</div>
+            <h2 style="margin:0 0 12px;font-size:clamp(28px,3.6vw,40px);letter-spacing:-1px;line-height:1.1;font-weight:900;">Minecraft Java on your Android phone — now with free local accounts.</h2>
+            <p style="margin:0;color:var(--muted);font-size:15.5px;line-height:1.6;">
+              In <strong>v1.1.0</strong> we removed the Microsoft login gate so anyone can play with a <strong>free local/offline username</strong>, replaced the upstream Discord link with Aarav’s official server, and switched to a <strong>release-signed APK</strong>.
+            </p>
+
+            <div class="mobile-bullets">
+              <div class="mb-item">
+                <div class="mb-dot">1</div>
+                <div><strong>Local / Offline Accounts Unlocked</strong><span>No longer asks for a Microsoft account first to enter Local Login, install JARs, or open the game folder.</span></div>
+              </div>
+              <div class="mb-item">
+                <div class="mb-dot">2</div>
+                <div><strong>Customizable On-Screen Touch Controls</strong><span>Move, resize, and remap D-pad, Jump, Attack, Use, Inventory &amp; hotbar buttons right inside the app.</span></div>
+              </div>
+              <div class="mb-item">
+                <div class="mb-dot">3</div>
+                <div><strong>Release-Signed APK &amp; Bundled Java 8</strong><span>Built cleanly on GitHub Actions (<code>com.aarav.ryzonemobile</code>). Uninstall v1.0.0 first if upgrading from the old debug build.</span></div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg js-mobile-download" href="https://github.com/aarav704892-svg/ryzone-mobile/releases/download/v1.1.0/RyZone-Mobile-1.1.0-android.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>Download APK v1.1.0 (<span class="js-mobile-size">149.38 MB</span>)</span>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/aarav704892-svg/ryzone-mobile" target="_blank" rel="noopener">Source (LGPL-3.0)</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -190,7 +374,7 @@
       <div class="container">
         <div class="sec-head reveal">
           <div class="sec-kicker">// Real Packaged App Screenshots</div>
-          <h2>Every screen of RyZone Launcher 2.4.0.</h2>
+          <h2>Every screen of RyZone Launcher.</h2>
           <p>Captured directly from the packaged Windows executable. Click any screenshot to view it full-size.</p>
         </div>
 
@@ -224,7 +408,7 @@
             <ul class="gallery-bullets" id="gallery-bullets">
               <li>Big tactile PLAY button with live progress bar</li>
               <li>Minimizes itself automatically while Minecraft runs</li>
-              <li>Quick-jump cards straight to Versions, Accounts &amp; Settings</li>
+              <li>Top-bar Skins Studio &amp; Discord VIP Cape buttons</li>
             </ul>
           </div>
         </div>
@@ -237,7 +421,7 @@
         <div class="sec-head reveal">
           <div class="sec-kicker">// Turbo Optimization Engine</div>
           <h2>Fast chunks. Real culling. Zero fluff.</h2>
-          <p>Why RyZone v2.4.0 renders smoother on integrated GPUs and low-RAM laptops — and exactly what gets tuned on every launch.</p>
+          <p>Why RyZone renders smoother on integrated GPUs and low-RAM laptops — and exactly what gets tuned on every launch.</p>
         </div>
 
         <div class="perf-grid reveal">
@@ -267,7 +451,7 @@
         </div>
 
         <div class="honest-note reveal">
-          <strong>Honest hardware note:</strong> On weak integrated graphics (such as Intel HD Graphics 520), RyZone removes huge avoidable rendering overhead — but no launcher can guarantee a locked 120 FPS on every scene or GPU. Keep render distance at 6–8 chunks and GPU drivers updated for best results.
+          <strong>Honest hardware note:</strong> On weak integrated graphics (such as Intel HD Graphics 520), RyZone removes huge avoidable rendering overhead — but no launcher can guarantee a locked FPS number on every scene or GPU. Keep render distance at 6–8 chunks and GPU drivers updated for best results.
         </div>
 
         <div style="margin-top: 34px;" class="reveal">
@@ -295,7 +479,6 @@
             <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>MemoryLeakFix</strong><span class="mod-cat">Memory</span></div><span>Patches known vanilla &amp; client memory leaks.</span></div>
             <div class="mod-card" data-cat="memory"><div class="mod-top"><strong>Krypton</strong><span class="mod-cat">Network</span></div><span>Optimized Netty networking stack.</span></div>
           </div>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">Mods without a Fabric build for your chosen Minecraft version are skipped automatically, and dependencies auto-install.</p>
         </div>
       </div>
     </section>
@@ -312,7 +495,7 @@
         <div class="themes-layout reveal">
           <div class="theme-grid">
             <button class="theme-tile active" data-set-theme="red">
-              <img src="./assets/icons/red.png" alt="Red & White icon">
+              <img src="./assets/icons/red.png" alt="Red &amp; White icon">
               <strong>Red &amp; White</strong>
               <span>Default</span>
             </button>
@@ -361,59 +544,59 @@
       <div class="container">
         <div class="dl-card reveal">
           <div>
-            <span class="pill pill-solid">Official Release · v2.4.0</span>
+            <span class="pill pill-solid">Official PC Release · v2.5.0</span>
             <h2>Download RyZone Launcher</h2>
             <p style="margin:0;color:var(--muted);font-size:15.5px;">
               Free, portable Windows build created and owned by <strong>Aarav</strong>. Extract the folder anywhere and launch <code>RyZoneLauncher.exe</code> — no installer, no admin prompt.
             </p>
             <div class="dl-specs">
               <span class="dl-spec">Windows 10 / 11 (64-bit)</span>
-              <span class="dl-spec js-size">95.13 MB</span>
+              <span class="dl-spec js-size">95.14 MB</span>
               <span class="dl-spec">Portable ZIP</span>
               <span class="dl-spec">Unsigned Indie Build</span>
             </div>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-lg js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.4.0/RyZone-Launcher-2.4.0-win64.zip" download>
+              <a class="btn btn-primary btn-lg js-download" href="https://github.com/aarav704892-svg/ryzone-launcher/releases/download/v2.5.0/RyZone-Launcher-2.5.0-win64.zip" download>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download <span class="js-filename">RyZone-Launcher-2.4.0-win64.zip</span></span>
+                <span>Download <span class="js-filename">RyZone-Launcher-2.5.0-win64.zip</span></span>
               </a>
               <button type="button" class="btn btn-secondary js-copy-hash">Copy SHA-256</button>
             </div>
             <p style="margin:14px 0 0;font-size:12px;color:var(--muted);word-break:break-all;" class="mono">
-              SHA-256: <span class="js-hash-full">383b0089372e24ec5cabc99a3e7b1973de6ef10bf7133c001f87fb7fe97e6b30</span>
+              SHA-256: <span class="js-hash-full">a720629a1dd430a28ebf0a52db0437c001dd9073f6ce20a611acd189c3b9932b</span>
             </p>
           </div>
 
           <div class="dl-steps">
-            <h3>Quick Start (3 Steps)</h3>
+            <h3>Windows Quick Start (3 Steps)</h3>
             <div class="step"><div class="step-num">1</div><p><strong>Extract the ZIP</strong> and keep the whole <code>RyZone Launcher</code> folder together (the exe needs <code>resources\</code> and the DLLs next to it).</p></div>
-            <div class="step"><div class="step-num">2</div><p><strong>Run <code>RyZoneLauncher.exe</code>.</strong> If Windows SmartScreen warns about an unknown publisher, click <em>More info → Run anyway</em>.</p></div>
-            <div class="step"><div class="step-num">3</div><p>Add an <strong>Offline</strong> or <strong>Microsoft</strong> account, pick a version, and hit <strong>PLAY</strong> — Java and optimization mods set themselves up automatically.</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Run <code>RyZoneLauncher.exe</code>.</strong> If Windows SmartScreen warns about an unknown publisher, verify the SHA-256 hash above and click <em>More info → Run anyway</em>.</p></div>
+            <div class="step"><div class="step-num">3</div><p>Add an <strong>Offline</strong> or <strong>Microsoft</strong> account, pick a skin &amp; version, click <strong>Discord · VIP Cape</strong> to join the community, and hit <strong>PLAY</strong>.</p></div>
           </div>
         </div>
 
         <div class="dl-card reveal" style="margin-top:24px;">
           <div>
-            <span class="pill pill-solid">Android Edition · v1.0.0</span>
+            <span class="pill pill-solid">Android Edition · v1.1.0</span>
             <h2>Download RyZone Mobile (Android APK)</h2>
             <p style="margin:0;color:var(--muted);font-size:15.5px;">
-              Play <strong>Minecraft: Java Edition on Android phones</strong> with full customizable <strong>on-screen touch controls</strong>, bundled Java 8 runtime, RyZone Red &amp; White dark theme, and Offline + Microsoft sign-in.
+              Play <strong>Minecraft: Java Edition on Android phones</strong> with free <strong>Local/Offline accounts</strong> (fixed!), Microsoft sign-in, customizable <strong>on-screen touch controls</strong>, bundled Java 8, and Aarav’s official Discord link.
             </p>
             <div class="dl-specs">
               <span class="dl-spec">Android 5.0+</span>
-              <span class="dl-spec">160.73 MB</span>
+              <span class="dl-spec js-mobile-size">149.38 MB</span>
               <span class="dl-spec">Touch Controls</span>
-              <span class="dl-spec">Signed Debug APK</span>
+              <span class="dl-spec">Release-Signed APK</span>
             </div>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" href="https://github.com/aarav704892-svg/ryzone-mobile/releases/download/v1.0.0/RyZone-Mobile-1.0.0-android.apk" download>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <span>Download RyZone-Mobile-1.0.0-android.apk</span>
+              <a class="btn btn-primary btn-lg js-mobile-download" href="https://github.com/aarav704892-svg/ryzone-mobile/releases/download/v1.1.0/RyZone-Mobile-1.1.0-android.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>Download <span class="js-mobile-filename">RyZone-Mobile-1.1.0-android.apk</span></span>
               </a>
               <a class="btn btn-secondary" href="https://github.com/aarav704892-svg/ryzone-mobile" target="_blank" rel="noopener">Source (LGPL-3.0)</a>
             </div>
             <p style="margin:14px 0 0;font-size:12px;color:var(--muted);word-break:break-all;" class="mono">
-              SHA-256: 06ee57de709305ddf20d3fbe8fb4c0fc45b6bff93d98a8a60d228ddbe8aaa1fb
+              SHA-256: <span class="js-mobile-hash-full">3f21ada7582d225b0a4248cc5f5546da8e3fb27831d888fbd9a1ac59c33b34a3</span>
             </p>
             <p style="margin:8px 0 0;font-size:12px;color:var(--muted);">
               Open-source fork of <a href="https://github.com/AngelAuraMC/Amethyst-Android" target="_blank" rel="noopener">Amethyst-Android</a> by AngelAuraMC (based on PojavLauncherTeam/PojavLauncher), licensed under <strong>LGPL-3.0</strong>.
@@ -422,9 +605,9 @@
 
           <div class="dl-steps">
             <h3>Android Quick Start (3 Steps)</h3>
-            <div class="step"><div class="step-num">1</div><p><strong>Download the APK</strong> on your Android phone using the button on the left.</p></div>
-            <div class="step"><div class="step-num">2</div><p><strong>Tap to install</strong> (enable <em>Install unknown apps</em> for your browser if Android asks).</p></div>
-            <div class="step"><div class="step-num">3</div><p>Open <strong>RyZone Mobile</strong>, sign in (Offline or Microsoft), pick a version, and play with <strong>touch controls</strong> (tap the top cogwheel to customize buttons!).</p></div>
+            <div class="step"><div class="step-num">1</div><p><strong>Uninstall v1.0.0 first</strong> (only if you installed the older debug build) so the new release-signed APK installs cleanly.</p></div>
+            <div class="step"><div class="step-num">2</div><p><strong>Download &amp; tap the APK</strong> on your Android phone (enable <em>Install unknown apps</em> if prompted).</p></div>
+            <div class="step"><div class="step-num">3</div><p>Choose <strong>Local Account</strong> (free username!) or <strong>Microsoft</strong>, pick a version, and play with <strong>touch controls</strong>.</p></div>
           </div>
         </div>
 
@@ -444,40 +627,73 @@
         <div class="req-grid reveal">
           <div class="table-card">
             <h3>System Requirements</h3>
-            <div class="kv"><span>OS</span><strong>Windows 10 / 11 (64-bit)</strong></div>
+            <div class="kv"><span>Windows OS</span><strong>Windows 10 / 11 (64-bit)</strong></div>
+            <div class="kv"><span>Android OS</span><strong>Android 5.0+ (arm64/arm/x86)</strong></div>
             <div class="kv"><span>RAM</span><strong>4 GB works (8 GB comfortable)</strong></div>
             <div class="kv"><span>GPU</span><strong>Any OpenGL / DirectX GPU (iGPU OK)</strong></div>
-            <div class="kv"><span>Disk</span><strong>~1 GB / version + ~170 MB / Java</strong></div>
             <div class="kv"><span>Java</span><strong>Auto-downloaded (8 / 17 / 21 / 25)</strong></div>
             <div class="kv"><span>Admin Rights</span><strong>Not required</strong></div>
           </div>
 
           <div class="table-card">
-            <h3>Release Changelog</h3>
+            <h3>Release History</h3>
             <div class="changelog-item">
-              <strong>v2.4.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
-              <p>Bundled our custom <strong>RyZone Client</strong> in-game UI mod (<code>ryzone-client-1.0.0.jar</code>, MC 26.3+ Fabric): sleek Feather-style <strong>Title Screen</strong> &amp; <strong>Pause Menu</strong> branded with the <strong>RZ</strong> logo, live <strong>FPS</strong>, <strong>Coords</strong>, <strong>Keystrokes + CPS</strong>, <strong>Clock</strong>, <strong>Armor HUD</strong>, minimal <strong>Crosshair</strong>, and a <strong>Right-Shift</strong> mod menu with 6 matching accent themes.</p>
+              <strong>PC v2.5.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
+              <p>Added official <strong>Discord button</strong> (<code>DISCORD · VIP CAPE</code>) in the top bar linking to Aarav’s Discord server plus the exclusive <strong>RyZone VIP Cape</strong> (64×32 PNG synced locally via CustomSkinLoader).</p>
             </div>
             <div class="changelog-item">
-              <strong>v2.3.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
-              <p>Added <strong>Skins Studio</strong> accessible from the top bar with a live pixelated head avatar, <strong>30 built-in cool Minecraft skins</strong>, category filters, Front/Back preview, Classic/Slim toggle, and <strong>custom 64×64 PNG import</strong>. Applies offline via <code>RyZoneSkin.zip</code> (+ CustomSkinLoader) or uploads directly to Microsoft accounts. Refreshed all UI labels to <code>v2.3</code>.</p>
+              <strong>Mobile v1.1.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
+              <p>Fixed free <strong>Local/Offline accounts</strong> (removed Microsoft login blocker), updated Discord invite to Aarav’s official server, and shipped a proper <strong>release-signed APK</strong>.</p>
             </div>
             <div class="changelog-item">
-              <strong>v2.2.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
-              <p>Expanded Mods &amp; Resource Packs lists to <strong>25 scrollable items</strong> (plus all installed packs) with lazy-loaded thumbnails, shimmer loading, animated checkmark-burst toasts, and synthesized Web Audio sound FX on add/remove. Added a <strong>built-in GitHub update notification banner</strong> so future releases notify users automatically inside the launcher.</p>
+              <strong>PC v2.4.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
+              <p>Bundled custom <strong>RyZone Client</strong> in-game UI mod (<code>ryzone-client-1.0.0.jar</code>, MC 26.3+ Fabric): Title Screen, Pause Menu, FPS/Coords/Keystrokes/CPS/Armor HUD, and Right-Shift mod menu.</p>
             </div>
             <div class="changelog-item">
-              <strong>v2.1.1</strong><span style="font-size:12px;color:var(--muted);">Dec 23, 2026</span>
-              <p>Auto-tunes Sodium (forces block-face, entity &amp; fog culling ON + builder threads), MoreCulling FAST leaves, EntityCulling 64-block range, ImmediatelyFast batching, instant chunk fade-in (0.0), clouds off, no anisotropic filtering. Removed 19 idle Scratch FX clones and loading repaint loops.</p>
+              <strong>PC v2.3.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
+              <p>Added <strong>Skins Studio</strong> with 30 built-in skins, category filters, Front/Back preview, Classic/Slim toggle, and custom 64×64 PNG import.</p>
             </div>
             <div class="changelog-item">
-              <strong>v2.1.0</strong>
-              <p>Added Resource Packs browser with thumbnails &amp; auto-enable, Appearance panel with 6 color themes, matching desktop icons, custom background/icon with on-device image scan, and pixel-art startup loading screen.</p>
+              <strong>PC v2.2.0</strong><span style="font-size:12px;color:var(--muted);">Dec 24, 2026</span>
+              <p>Expanded Mods &amp; Resource Packs lists to 25 scrollable items with animated toast + SFX feedback and built-in GitHub update notifications.</p>
             </div>
             <div class="changelog-item">
-              <strong>v2.0.0</strong>
-              <p>Rebranded to RyZone Launcher with Red &amp; White Turbo UI, 15-mod FPS pack, Modrinth thumbnails, and automatic AY Launcher data migration.</p>
+              <strong>PC v2.1.1</strong><span style="font-size:12px;color:var(--muted);">Dec 23, 2026</span>
+              <p>Auto-tunes Sodium, MoreCulling, EntityCulling, ImmediatelyFast, instant chunk pop-in, clouds off, and removes idle Scratch FX clones.</p>
             </div>
+          </div>
+        </div>
+
+        <!-- Download Trust, Support & Privacy Policy -->
+        <div class="trust-grid reveal" id="privacy">
+          <div class="trust-card">
+            <h3>Verify &amp; Trust</h3>
+            <p>Both downloads are hosted directly on GitHub Releases from Aarav’s public repositories — no adfly links, no third-party download mirrors.</p>
+            <ul>
+              <li>Check PC ZIP hash in PowerShell: <code>Get-FileHash file.zip</code></li>
+              <li>Source &amp; CI logs stay public on GitHub</li>
+              <li>APK is release-signed via GitHub Actions</li>
+            </ul>
+          </div>
+
+          <div class="trust-card">
+            <h3>Support &amp; Community</h3>
+            <p>Found a bug, want to share a skin, or need help installing Minecraft versions on PC or Android?</p>
+            <ul>
+              <li>Official Discord: <a href="https://discord.gg/TCbmJw6cKc" target="_blank" rel="noopener">discord.gg/TCbmJw6cKc</a></li>
+              <li>PC Issues: <a href="https://github.com/aarav704892-svg/ryzone-launcher/issues" target="_blank" rel="noopener">ryzone-launcher/issues</a></li>
+              <li>Mobile Issues: <a href="https://github.com/aarav704892-svg/ryzone-mobile/issues" target="_blank" rel="noopener">ryzone-mobile/issues</a></li>
+            </ul>
+          </div>
+
+          <div class="trust-card">
+            <h3>Privacy Policy</h3>
+            <p>RyZone Launcher collects <strong>zero analytics, zero telemetry, and zero ads</strong>. Everything stays on your device unless you actively use an online feature:</p>
+            <ul>
+              <li>Custom images &amp; skin PNGs are scanned locally only</li>
+              <li>Microsoft sign-in uses official OAuth device-code (no passwords stored)</li>
+              <li>Online requests only touch Mojang, Modrinth, and GitHub Releases</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -494,27 +710,27 @@
         <div class="faq-list reveal">
           <div class="faq-item">
             <button class="faq-q" type="button">Who made and owns RyZone Launcher?<span class="faq-plus">+</span></button>
-            <div class="faq-a">RyZone Launcher is created and owned by <strong>Aarav</strong>. It is an independent Windows launcher project built for fast, low-end Minecraft: Java Edition setups.</div>
+            <div class="faq-a">RyZone Launcher is created and owned by <strong>Aarav</strong>. The Windows desktop edition is an independent project, and RyZone Mobile is an open-source LGPL-3.0 fork of Amethyst-Android / PojavLauncher.</div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" type="button">Does RyZone Launcher work with offline accounts and Microsoft accounts?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Yes. You can create an offline account with just a username (3–16 characters, standard OfflinePlayer UUID for single-player and offline-mode servers), or sign in with an official Microsoft account via OAuth device-code sign-in. No password ever touches the launcher.</div>
+            <button class="faq-q" type="button">Can I play with a free offline/local account on both PC and Mobile?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Yes! Both <strong>PC v2.5.0</strong> and <strong>Mobile v1.1.0</strong> let you create an offline/local username directly without requiring a Microsoft login, or sign in officially with Microsoft OAuth.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">How do I get the RyZone VIP Cape?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Click <strong>DISCORD · VIP CAPE</strong> in the top bar (or inside Skins Studio) to open Aarav’s Discord server (<a href="https://discord.gg/TCbmJw6cKc" target="_blank" rel="noopener">discord.gg/TCbmJw6cKc</a>). The launcher unlocks and equips the 64×32 cape locally into <code>CustomSkinLoader/LocalSkin/capes/&lt;username&gt;.png</code>. You can toggle it ON or OFF anytime.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" type="button">Why does Windows SmartScreen show a warning?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Because this indie release is not code-signed with a paid certificate. You can verify the file integrity using the SHA-256 checksum on this page before running it.</div>
+            <div class="faq-a">Because this indie Windows release is not code-signed with a paid certificate. You can verify the exact SHA-256 checksum listed on this page before running it.</div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" type="button">Where are my worlds, mods, and settings stored?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Launcher settings live in <code>%APPDATA%\RyZoneLauncher\</code> and Minecraft files (saves, mods, resource packs, options) live in <code>%APPDATA%\.ryzone\</code>. Existing AY Launcher folders are migrated automatically on first launch.</div>
+            <button class="faq-q" type="button">Why did Android say “App not installed / conflicting signature” when updating from v1.0.0?<span class="faq-plus">+</span></button>
+            <div class="faq-a">RyZone Mobile v1.0.0 used a debug signature, while v1.1.0 is properly release-signed. Uninstall v1.0.0 first, then install v1.1.0 cleanly.</div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" type="button">Does it work offline after the first launch?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Yes. The version manifest is cached locally and downloaded Java runtimes, libraries, assets, and mods are reused. You only need internet for the first launch of a version, Modrinth browsing/thumbnails, and Microsoft sign-in.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button">Can I turn off the Turbo / low-end preset?<span class="faq-plus">+</span></button>
-            <div class="faq-a">Yes. Toggle <strong>LOW-END PRESET</strong> off in the <strong>Settings</strong> screen for completely vanilla, untuned launches.</div>
+            <button class="faq-q" type="button">Where are my PC worlds, mods, and settings stored?<span class="faq-plus">+</span></button>
+            <div class="faq-a">Launcher settings live in <code>%APPDATA%\RyZoneLauncher\</code> and Minecraft files (saves, mods, skins, capes, resource packs, options) live in <code>%APPDATA%\.ryzone\</code>.</div>
           </div>
         </div>
       </div>
@@ -525,14 +741,15 @@
     <div class="container foot-inner">
       <div class="foot-brand">
         <strong>RyZone Launcher · Made by Aarav</strong>
-        <p>Project Owner: <strong>Aarav</strong> · © 2026 Aarav. Not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft. "Minecraft" is a trademark of Mojang Synergies AB.</p>
+        <p>Project Owner: <strong>Aarav</strong> · © 2026 Aarav. Not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft. "Minecraft" is a trademark of Mojang Synergies AB. Mobile edition licensed under LGPL-3.0.</p>
       </div>
       <div class="foot-links">
-        <a href="#features">Features</a>
+        <a href="#skins">Skin Studio</a>
+        <a href="#mobile">Mobile</a>
         <a href="#gallery">Screenshots</a>
-        <a href="#turbo">Turbo FPS</a>
-        <a href="#themes">Themes</a>
         <a href="#download">Download</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://discord.gg/TCbmJw6cKc" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/aarav704892-svg/ryzone-launcher" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -547,7 +764,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js?v=2.4.1"></script>
-  <script src="./app.js?v=2.4.1"></script>
+  <script src="./config.js?v=2.5.0"></script>
+  <script src="./app.js?v=2.5.0"></script>
 </body>
 </html>

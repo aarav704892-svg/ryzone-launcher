@@ -64,7 +64,7 @@
       var sub = document.getElementById('rz-load-sub');
       if (sub) {
         var isDefault = b.theme.id === 'red' || b.theme.tag === 'DEFAULT';
-        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.4.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.4.0';
+        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.5.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.5.0';
       }
       var logo = document.querySelector('.rz-load-logo');
       if (logo) {
@@ -540,6 +540,11 @@
     '#rz-skins-btn:hover { transform:translateY(-1px); filter:brightness(1.07); box-shadow:0 8px 20px rgba(127,16,36,0.34); }',
     '#rz-skins-btn:active { transform:translateY(0) scale(0.97); }',
     '#rz-skins-btn canvas { width:22px; height:22px; border-radius:6px; background:rgba(255,255,255,0.18); image-rendering:pixelated; border:1px solid rgba(255,255,255,0.6); }',
+    '#rz-discord-btn { position:fixed; z-index:2147482400; display:none; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1.6px solid rgba(255,255,255,0.85); background:linear-gradient(135deg,#5865F2,#404EED); color:#FFFFFF; box-shadow:0 4px 14px rgba(64,78,237,0.34); cursor:pointer; font:800 10.5px/1 "Segoe UI",Tahoma,sans-serif; letter-spacing:0.6px; transition:transform .14s ease, filter .14s ease; }',
+    '#rz-discord-btn:hover { transform:translateY(-1px); filter:brightness(1.1); }',
+    '.rz-vip-btn { width:100%; margin-top:4px; padding:9px 10px; border-radius:11px; border:1.5px solid #FACC15; background:linear-gradient(135deg,#78350F,#B45309 55%,#E11D48); color:#FFFFFF; font:800 10.5px/1.15 "Segoe UI",sans-serif; letter-spacing:0.4px; cursor:pointer; }',
+    '.rz-vip-btn:hover { filter:brightness(1.12); }',
+    '.rz-vip-btn.eq { border-color:#34D399; background:linear-gradient(135deg,#065F46,#059669); }',
     /* Skins Studio Modal */
     '#rz-skins-modal { position:fixed; inset:0; z-index:2147483500; display:none; align-items:center; justify-content:center; background:rgba(22,6,12,0.72); backdrop-filter:blur(8px); font-family:"Segoe UI",Tahoma,sans-serif; animation:rz-sk-fade .18s ease-out; }',
     '#rz-skins-modal.rz-sk-open { display:flex; }',
@@ -631,13 +636,13 @@
     var now = ctx.currentTime;
     if (kind === 'adding') {
       tone(ctx, 'sine', 520, 880, now, 0.07, 0.12);
-    } else if (kind === 'mod-added' || kind === 'pack-added' || kind === 'skin-applied') {
+    } else if (kind === 'mod-added' || kind === 'pack-added' || kind === 'skin-applied' || kind === 'vip-cape') {
       // Sparkling ascending chime arpeggio (C6 -> E6 -> G6 -> C7)
       tone(ctx, 'triangle', 1046.5, 1046.5, now, 0.18, 0.14);
       tone(ctx, 'triangle', 1318.5, 1318.5, now + 0.07, 0.20, 0.14);
       tone(ctx, 'triangle', 1568.0, 1568.0, now + 0.14, 0.24, 0.15);
       tone(ctx, 'sine', 2093.0, 2093.0, now + 0.21, 0.36, 0.12);
-    } else if (kind === 'fps-added') {
+    } else if (kind === 'fps-added' || kind === 'vip-unlocked') {
       // Epic power-up chord burst
       tone(ctx, 'triangle', 523.25, 523.25, now, 0.48, 0.12);
       tone(ctx, 'triangle', 659.25, 659.25, now + 0.05, 0.48, 0.12);
@@ -661,11 +666,11 @@
       document.body.appendChild(fxToast);
     }
     var kind = ev.kind || 'mod-added';
-    var isOk = kind === 'mod-added' || kind === 'pack-added' || kind === 'fps-added' || kind === 'skin-applied';
+    var isOk = kind === 'mod-added' || kind === 'pack-added' || kind === 'fps-added' || kind === 'skin-applied' || kind === 'vip-unlocked' || kind === 'vip-cape';
     var isErr = kind === 'error';
     var isAdding = kind === 'adding';
     var isRm = kind === 'removed';
-    var heading = isAdding ? 'ADDING...' : (kind === 'fps-added' ? 'FPS PACK READY!' : (kind === 'pack-added' ? 'RESOURCE PACK ADDED!' : (kind === 'mod-added' ? 'MOD ADDED!' : (kind === 'skin-applied' ? 'SKIN APPLIED!' : (isRm ? 'REMOVED' : 'COULD NOT ADD')))));
+    var heading = isAdding ? 'ADDING...' : (kind === 'vip-unlocked' ? 'VIP CAPE UNLOCKED!' : (kind === 'vip-cape' ? 'VIP CAPE EQUIPPED!' : (kind === 'fps-added' ? 'FPS PACK READY!' : (kind === 'pack-added' ? 'RESOURCE PACK ADDED!' : (kind === 'mod-added' ? 'MOD ADDED!' : (kind === 'skin-applied' ? 'SKIN APPLIED!' : (isRm ? 'REMOVED' : 'COULD NOT ADD')))))));
 
     var iconHtml = '';
     if (isOk) {
@@ -871,7 +876,7 @@
   }
 
   // ---- Skins Studio (30 built-in skins + custom PNG import + live preview) ----
-  var skinsBtn = null, skinsBtnCanvas = null, skinsModal = null;
+  var skinsBtn = null, skinsBtnCanvas = null, skinsModal = null, discordBtn = null;
   var skinsData = null, skinsLoadedRev = -1;
   var skinSelId = 'ryzone-pro', skinVariant = 'classic', skinFacing = 'front', skinCat = 'ALL';
   var skinBusy = false, skinStatus = '', skinStatusErr = false;
@@ -982,12 +987,30 @@
       skinsBtnCanvas = document.getElementById('rz-skins-btn-cv');
     }
     var hide = !view || loadingOnScreen();
-    if (hide) { skinsBtn.style.display = 'none'; return; }
+    if (hide) {
+      skinsBtn.style.display = 'none';
+      if (discordBtn) discordBtn.style.display = 'none';
+      return;
+    }
     var r = stageRect();
     var sx = r.width / 1280, sy = r.height / 720;
     skinsBtn.style.left = Math.round(r.left + 392 * sx) + 'px';
     skinsBtn.style.top = Math.round(r.top + 11 * sy) + 'px';
     skinsBtn.style.display = 'flex';
+    if (!discordBtn || !document.body.contains(discordBtn)) {
+      discordBtn = document.createElement('button');
+      discordBtn.id = 'rz-discord-btn';
+      discordBtn.type = 'button';
+      discordBtn.title = 'Join RyZone Discord & unlock the VIP Cape!';
+      discordBtn.innerHTML = '<span>DISCORD · VIP CAPE</span>';
+      discordBtn.addEventListener('click', function () {
+        ipcRenderer.invoke('rz:open-discord').then(function () { loadSkinsData(true); }).catch(function () {});
+      });
+      document.body.appendChild(discordBtn);
+    }
+    discordBtn.style.left = Math.round(r.left + 498 * sx) + 'px';
+    discordBtn.style.top = Math.round(r.top + 15 * sy) + 'px';
+    discordBtn.style.display = 'flex';
     // Lazy-load skins data once so the head avatar shows the equipped skin
     if (skinsData === null || (view.skinRev && String(view.skinRev) !== String(skinsLoadedRev))) {
       loadSkinsData(false);
@@ -1043,6 +1066,7 @@
               '<button type="button" id="rz-sk-slim">SLIM (ALEX)</button>' +
             '</div>' +
             '<button type="button" class="rz-sk-btn rz-sk-apply" id="rz-sk-apply">APPLY SKIN</button>' +
+            '<button type="button" class="rz-vip-btn" id="rz-vip-cape">JOIN DISCORD → VIP CAPE</button>' +
             '<div class="rz-sk-msg" id="rz-sk-msg"></div>' +
           '</div>' +
           '<div class="rz-sk-right">' +
@@ -1103,6 +1127,15 @@
         loadSkinsData(true);
       }).catch(function (e) { skinBusy = false; skinStatus = String(e.message || e); skinStatusErr = true; renderSkinsModal(); });
     });
+    document.getElementById('rz-vip-cape').addEventListener('click', function () {
+      ipcRenderer.invoke('rz:toggle-vip-cape').then(function (r) {
+        if (r && r.vipCapeUnlocked) {
+          skinStatus = r.vipCapeEquipped ? 'VIP Discord Cape equipped!' : 'VIP Cape turned off.';
+          skinStatusErr = false;
+        }
+        loadSkinsData(true);
+      }).catch(function () {});
+    });
   }
 
   function renderSkinsModal() {
@@ -1129,6 +1162,16 @@
     if (sl) sl.className = skinVariant === 'slim' ? 'active' : '';
     var applyBtn = document.getElementById('rz-sk-apply');
     if (applyBtn) { applyBtn.disabled = skinBusy; applyBtn.textContent = skinBusy ? 'APPLYING...' : (sel && sel.id === eqId ? 'RE-APPLY SKIN' : 'APPLY SKIN'); }
+    var vipBtn = document.getElementById('rz-vip-cape');
+    if (vipBtn) {
+      if (skinsData.vipCapeUnlocked) {
+        vipBtn.textContent = skinsData.vipCapeEquipped ? 'VIP CAPE: ON (DISCORD)' : 'VIP CAPE: OFF (EQUIP)';
+        vipBtn.className = 'rz-vip-btn' + (skinsData.vipCapeEquipped ? ' eq' : '');
+      } else {
+        vipBtn.textContent = 'JOIN DISCORD → VIP CAPE';
+        vipBtn.className = 'rz-vip-btn';
+      }
+    }
     var msgEl = document.getElementById('rz-sk-msg');
     if (msgEl) { msgEl.textContent = skinStatus; msgEl.className = 'rz-sk-msg' + (skinStatusErr ? ' err' : ''); }
     var pv = document.getElementById('rz-sk-preview');

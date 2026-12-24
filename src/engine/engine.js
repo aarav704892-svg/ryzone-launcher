@@ -18,7 +18,8 @@ const FABRIC_META = 'https://meta.fabricmc.net/v2';
 const MODRINTH = 'https://api.modrinth.com/v2';
 const MODRINTH_HEADERS = { 'User-Agent': U.UA, 'Accept': 'application/json' };
 const ADOPTIUM = 'https://api.adoptium.net/v3';
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
+const DISCORD_INVITE_URL = 'https://discord.gg/TCbmJw6cKc';
 const SKIN_PACK_FILE = 'RyZoneSkin.zip';
 const MS_SKIN_UPLOAD_URL = 'https://api.minecraftservices.com/minecraft/profile/skins';
 const DEFAULT_SKIN_NAMES = ['steve', 'alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri'];
@@ -167,7 +168,9 @@ class Engine {
       bgStrength: 30,
       customIconIco: '',
       skin: { id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', file: 'ryzone-pro.png', variant: 'classic' },
-      customSkins: []
+      customSkins: [],
+      vipCapeUnlocked: false,
+      vipCapeEquipped: false
     };
   }
 
@@ -471,6 +474,8 @@ class Engine {
     v.skinSource = sk.source === 'custom' ? 'custom' : 'builtin';
     v.skinRev = String(this.skinRev);
     v.skinMsg = U.cleanAscii(this.skinMsg || '', 96);
+    v.vipCapeUnlocked = cfg.vipCapeUnlocked ? '1' : '0';
+    v.vipCapeEquipped = cfg.vipCapeEquipped ? '1' : '0';
     v.busy = this.busy ? '1' : '0';
     v.status = U.cleanAscii(this.statusText, 48).toUpperCase();
     v.progress = this.progress == null ? '0' : String(Math.round(this.progress));
@@ -1905,9 +1910,12 @@ class Engine {
       await this.syncMods(mcV);
       await this.learnVersion(mcV).catch(() => {});
       const auth = await this.buildAuth(acc);
-      // Keep offline skin pack synced before launching
+      // Keep offline skin pack & VIP Discord cape synced before launching
       if (acc.type === 'offline' && this.config.skin && this.config.skin.id) {
         try { this.syncOfflineSkin(this.config.skin, acc.name); } catch (e) { this.log('Skin sync skipped: ' + e.message); }
+      }
+      if (this.config.vipCapeEquipped) {
+        try { this.syncVipCape(acc.name); } catch (e) { this.log('VIP cape sync skipped: ' + e.message); }
       }
       // Keep custom RyZone Client in-game UI mod synced on MC 26.3+ (requires Fabric API)
       if (this.config.lowEndPreset) {
@@ -2642,6 +2650,9 @@ class Engine {
       active: Object.assign({ id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', variant: 'classic' }, this.config.skin || {}),
       accountType: acc ? acc.type : 'none',
       accountName: acc ? acc.name : '',
+      vipCapeUnlocked: !!this.config.vipCapeUnlocked,
+      vipCapeEquipped: !!this.config.vipCapeEquipped,
+      discordUrl: DISCORD_INVITE_URL,
       builtins,
       customs
     };
@@ -2891,6 +2902,59 @@ class Engine {
     return true;
   }
 
+  vipCapePngPath() {
+    const packaged = path.join(__dirname, '..', 'assets', 'capes', 'ryzone-vip-cape.png');
+    if (U.exists(packaged)) return packaged;
+    return path.join(__dirname, '..', 'src', 'assets', 'capes', 'ryzone-vip-cape.png');
+  }
+
+  syncVipCape(username) {
+    if (!this.config.vipCapeEquipped) return false;
+    const src = this.vipCapePngPath();
+    if (!U.exists(src)) return false;
+    const capeBuf = fs.readFileSync(src);
+    const safeName = String(username || 'Player').replace(/[^a-zA-Z0-9_]/g, '') || 'Player';
+    const cslDir = path.join(this.gameDir, 'CustomSkinLoader', 'LocalSkin', 'capes');
+    U.ensureDir(cslDir);
+    fs.writeFileSync(path.join(cslDir, safeName + '.png'), capeBuf);
+    this.log('VIP Discord Cape synced for ' + safeName);
+    return true;
+  }
+
+  openDiscord() {
+    try { this.openExternal(DISCORD_INVITE_URL); } catch (e) { /* ignore */ }
+    if (!this.config.vipCapeUnlocked) {
+      this.config.vipCapeUnlocked = true;
+      this.config.vipCapeEquipped = true;
+      this.saveConfig();
+      const acc = this.currentAccount();
+      try { this.syncVipCape(acc ? acc.name : ''); } catch (e) { /* ignore */ }
+      this.skinRev++;
+      this.emitFx('vip-unlocked', 'Discord opened - Cape equipped!', true);
+      this.emit();
+    }
+    return { ok: true, url: DISCORD_INVITE_URL, vipCapeUnlocked: true, vipCapeEquipped: !!this.config.vipCapeEquipped };
+  }
+
+  toggleVipCape() {
+    if (!this.config.vipCapeUnlocked) return this.openDiscord();
+    this.config.vipCapeEquipped = !this.config.vipCapeEquipped;
+    this.saveConfig();
+    const acc = this.currentAccount();
+    const safeName = String((acc && acc.name) || 'Player').replace(/[^a-zA-Z0-9_]/g, '') || 'Player';
+    const capeFile = path.join(this.gameDir, 'CustomSkinLoader', 'LocalSkin', 'capes', safeName + '.png');
+    if (this.config.vipCapeEquipped) {
+      try { this.syncVipCape(safeName); } catch (e) { /* ignore */ }
+      this.emitFx('vip-cape', 'VIP Discord Cape equipped!', true);
+    } else {
+      try { if (U.exists(capeFile)) fs.unlinkSync(capeFile); } catch (e) { /* ignore */ }
+      this.emitFx('removed', 'VIP Cape Off', true);
+    }
+    this.skinRev++;
+    this.emit();
+    return { ok: true, vipCapeUnlocked: true, vipCapeEquipped: !!this.config.vipCapeEquipped };
+  }
+
   openFolder(dir) {
     try { U.ensureDir(dir); } catch (e) { /* ignore */ }
     try { this.openFolderCb(dir); } catch (e) { this.log('Could not open folder: ' + e.message); }
@@ -2952,6 +3016,8 @@ class Engine {
       case 'applySkin': return this.applySkin(a);
       case 'deleteCustomSkin': return this.deleteCustomSkin(a);
       case 'resetSkin': return this.resetSkin();
+      case 'openDiscord': return this.openDiscord();
+      case 'toggleVipCape': return this.toggleVipCape();
       case 'openConsole':
         this.currentScreen = 'console';
         this.emit();

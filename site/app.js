@@ -1,6 +1,7 @@
-/* RyZone Launcher website interactions (zero dependencies) */
+/* RyZone Launcher website interactions — v2.5.0 (zero dependencies) */
 (function () {
   const CFG = window.RYZONE_SITE || {};
+  const MOB = CFG.mobile || {};
 
   // ---- Toast helper ----
   const toastEl = document.getElementById('toast');
@@ -13,12 +14,12 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
   }
 
-  // ---- Apply config.js values ----
+  // ---- Apply config.js values (PC + Mobile + Discord) ----
   document.querySelectorAll('.js-download').forEach(a => {
     if (CFG.downloadUrl) a.href = CFG.downloadUrl;
     if (CFG.fileName) a.setAttribute('download', CFG.fileName);
     a.addEventListener('click', () => {
-      toast('Starting download: ' + (CFG.fileName || 'RyZone Launcher'));
+      toast('Starting PC download: ' + (CFG.fileName || 'RyZone Launcher'));
     });
   });
   document.querySelectorAll('.js-size').forEach(el => { if (CFG.sizeMb) el.textContent = CFG.sizeMb; });
@@ -27,6 +28,21 @@
   document.querySelectorAll('.js-hash-short').forEach(el => {
     if (CFG.sha256) el.textContent = CFG.sha256.slice(0, 8) + '...' + CFG.sha256.slice(-7);
   });
+
+  document.querySelectorAll('.js-mobile-download').forEach(a => {
+    if (MOB.downloadUrl) a.href = MOB.downloadUrl;
+    if (MOB.fileName) a.setAttribute('download', MOB.fileName);
+    a.addEventListener('click', () => {
+      toast('Starting Android download: ' + (MOB.fileName || 'RyZone Mobile APK'));
+    });
+  });
+  document.querySelectorAll('.js-mobile-size').forEach(el => { if (MOB.sizeMb) el.textContent = MOB.sizeMb; });
+  document.querySelectorAll('.js-mobile-filename').forEach(el => { if (MOB.fileName) el.textContent = MOB.fileName; });
+  document.querySelectorAll('.js-mobile-hash-full').forEach(el => { if (MOB.sha256) el.textContent = MOB.sha256; });
+
+  if (CFG.discordUrl) {
+    document.querySelectorAll('.js-discord').forEach(a => { a.href = CFG.discordUrl; });
+  }
 
   // ---- Copy SHA-256 ----
   document.querySelectorAll('.js-copy-hash').forEach(btn => {
@@ -55,13 +71,14 @@
 
   // ---- Live 6-Theme Switcher ----
   const THEMES = {
-    red: { name: 'Red & White', img: './assets/screens/home.png' },
-    ocean: { name: 'Ocean Blue', img: './assets/screens/theme-ocean.png', raw: true },
-    emerald: { name: 'Emerald', img: './assets/screens/home.png' },
-    violet: { name: 'Royal Purple', img: './assets/screens/theme-violet.png', raw: true },
-    sunset: { name: 'Sunset Orange', img: './assets/screens/home.png' },
-    candy: { name: 'Bubblegum', img: './assets/screens/home.png' }
+    red:     { name: 'Red & White',   img: './assets/screens/home.png',         dot: '#E11D48' },
+    ocean:   { name: 'Ocean Blue',    img: './assets/screens/theme-ocean.png',  raw: true, dot: '#2563EB' },
+    emerald: { name: 'Emerald',       img: './assets/screens/home.png',         dot: '#059669' },
+    violet:  { name: 'Royal Purple',  img: './assets/screens/theme-violet.png', raw: true, dot: '#7C3AED' },
+    sunset:  { name: 'Sunset Orange', img: './assets/screens/home.png',         dot: '#EA580C' },
+    candy:   { name: 'Bubblegum',     img: './assets/screens/home.png',         dot: '#DB2777' }
   };
+  let activeThemeColor = THEMES.red.dot;
   const navIcon = document.getElementById('nav-icon');
   const favicon = document.getElementById('favicon');
   const themeImg = document.getElementById('theme-preview-img');
@@ -70,6 +87,7 @@
 
   function setTheme(id) {
     if (!THEMES[id]) id = 'red';
+    activeThemeColor = THEMES[id].dot;
     document.documentElement.setAttribute('data-theme', id);
     const iconUrl = './assets/icons/' + id + '.png';
     if (navIcon) navIcon.src = iconUrl;
@@ -94,6 +112,103 @@
     if (saved && THEMES[saved]) setTheme(saved);
   } catch (e) { /* ignore */ }
 
+  // ---- Subtle Cinematic Hero Particles Canvas (respects reduced motion) ----
+  const heroCanvas = document.getElementById('hero-canvas');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroCanvas && !reduceMotion) {
+    const ctx = heroCanvas.getContext('2d');
+    const heroSection = heroCanvas.closest('.hero');
+    let w = 0, h = 0, raf = 0;
+    const COUNT = 26;
+    const pts = [];
+    function resize() {
+      const rect = heroSection ? heroSection.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
+      w = heroCanvas.width = Math.max(320, Math.floor(rect.width));
+      h = heroCanvas.height = Math.max(320, Math.floor(rect.height));
+    }
+    function init() {
+      resize();
+      pts.length = 0;
+      for (let i = 0; i < COUNT; i++) {
+        pts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          s: 3 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -0.18 - Math.random() * 0.34,
+          a: 0.08 + Math.random() * 0.16,
+          r: Math.random() * Math.PI
+        });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = activeThemeColor;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += 0.004;
+        if (p.y < -16) { p.y = h + 12; p.x = Math.random() * w; }
+        if (p.x < -16) p.x = w + 12;
+        if (p.x > w + 16) p.x = -12;
+        ctx.save();
+        ctx.globalAlpha = p.a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    init();
+    tick();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(tick);
+    });
+  }
+
+  // ---- Pixel-crisp Skin Head Renderers (64x64 MC skin -> 8x8 face + hat layer) ----
+  document.querySelectorAll('canvas[data-skin]').forEach(canvas => {
+    const src = canvas.getAttribute('data-skin');
+    const img = new Image();
+    img.onload = () => {
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 8, 8);
+      ctx.drawImage(img, 8, 8, 8, 8, 0, 0, 8, 8);   // base face
+      ctx.drawImage(img, 40, 8, 8, 8, 0, 0, 8, 8);  // hat overlay
+    };
+    img.src = src;
+  });
+
+  // ---- Pixel-crisp VIP Cape Renderer (64x32 MC cape UV -> 10x16 back face) ----
+  const capeCanvas = document.getElementById('vip-cape-canvas');
+  if (capeCanvas) {
+    const img = new Image();
+    img.onload = () => {
+      const ctx = capeCanvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 10, 16);
+      ctx.drawImage(img, 1, 1, 10, 16, 0, 0, 10, 16); // cape back face
+    };
+    img.src = capeCanvas.getAttribute('data-cape');
+  }
+
+  // ---- Smooth Screenshot Crossfade Helper ----
+  function swapImg(imgEl, src, alt) {
+    if (!imgEl || !src || imgEl.getAttribute('src') === src) return;
+    imgEl.classList.add('is-swapping');
+    setTimeout(() => {
+      imgEl.src = src;
+      if (alt) imgEl.alt = alt;
+      imgEl.onload = () => imgEl.classList.remove('is-swapping');
+      setTimeout(() => imgEl.classList.remove('is-swapping'), 180);
+    }, 110);
+  }
+
   // ---- Hero mini-tabs ----
   const heroImg = document.getElementById('hero-img');
   const heroWrap = heroImg && heroImg.closest('.js-lightbox');
@@ -103,8 +218,7 @@
       const src = btn.getAttribute('data-hero-src');
       const lbl = btn.getAttribute('data-hero-label');
       if (heroImg && src) {
-        heroImg.src = src;
-        heroImg.alt = 'RyZone Launcher — ' + lbl;
+        swapImg(heroImg, src, 'RyZone Launcher — ' + lbl);
         if (heroWrap) {
           heroWrap.setAttribute('data-src', src);
           heroWrap.setAttribute('data-alt', 'RyZone Launcher — ' + lbl);
@@ -115,18 +229,6 @@
 
   // ---- Interactive Gallery ----
   const SCREENS = {
-    skins: {
-      title: 'RyZone Launcher — Skins Studio',
-      kicker: '// 09 — Skins Studio',
-      heading: '30 cool skins + custom PNG import',
-      desc: 'Open Skins Studio from the top bar on any screen. Browse 30 built-in skins by category, flip Front/Back preview, toggle Classic/Slim, or import your own 64×64 PNG.',
-      src: './assets/screens/skins.png',
-      bullets: [
-        '30 original shaded Minecraft skins across PRO, HERO, CYBER, MAGIC & WILD',
-        'Upload custom 64×64 (or legacy 64×32) PNG with local safety scan',
-        'Applies offline via RyZoneSkin.zip (+ CustomSkinLoader) or uploads directly to Microsoft'
-      ]
-    },
     home: {
       title: 'RyZone Launcher — Home',
       kicker: '// 01 — Command Deck',
@@ -136,12 +238,24 @@
       bullets: [
         'Big tactile PLAY button with live progress bar',
         'Minimizes itself automatically while Minecraft runs',
-        'Quick-jump cards straight to Versions, Accounts & Settings'
+        'Top-bar Skins Studio & Discord VIP Cape buttons'
+      ]
+    },
+    skins: {
+      title: 'RyZone Launcher — Skins Studio',
+      kicker: '// 02 — Skins Studio',
+      heading: '30 cool skins + custom PNG + VIP Cape',
+      desc: 'Open Skins Studio from the top bar on any screen. Browse 30 built-in skins, flip Front/Back preview, toggle Classic/Slim, import a custom 64×64 PNG, or equip your VIP Discord Cape.',
+      src: './assets/screens/skins.png',
+      bullets: [
+        '30 original shaded Minecraft skins across PRO, HERO, CYBER, MAGIC & WILD',
+        'Upload custom 64×64 (or legacy 64×32) PNG with local safety scan',
+        'VIP Discord Cape synced locally via CustomSkinLoader/LocalSkin/capes/'
       ]
     },
     versions: {
       title: 'RyZone Launcher — Versions',
-      kicker: '// 02 — Version Vault',
+      kicker: '// 03 — Version Vault',
       heading: 'Every Minecraft version, cached offline',
       desc: 'Browse the full Mojang version manifest — releases, snapshots, old beta, and alpha — with instant filtering and search.',
       src: './assets/screens/versions.png',
@@ -153,9 +267,9 @@
     },
     mods: {
       title: 'RyZone Launcher — Mods & FPS',
-      kicker: '// 03 — Mod Forge',
+      kicker: '// 04 — Mod Forge',
       heading: 'Modrinth mods with real pictures',
-      desc: 'Scroll through 25 Modrinth mods with real thumbnails, shimmer loading, animated checkmark bursts & sound FX on add. Dependencies resolve automatically per version.',
+      desc: 'Scroll through 25 Modrinth mods with real thumbnails, shimmer loading, animated checkmark bursts & sound FX on add.',
       src: './assets/screens/mods.png',
       bullets: [
         '25-item scrollable list with lazy-loaded icons & INSTALLED badges',
@@ -165,19 +279,19 @@
     },
     packs: {
       title: 'RyZone Launcher — Resource Packs',
-      kicker: '// 04 — Resource Packs',
+      kicker: '// 05 — Resource Packs',
       heading: 'Search, preview, install & auto-enable',
-      desc: 'Scroll through 25 top or searched Modrinth resource packs (and every installed pack) with adding animations & sound FX. RyZone auto-enables every .zip in options.txt.',
+      desc: 'Scroll through 25 top or searched Modrinth resource packs (and every installed pack) with adding animations & sound FX.',
       src: './assets/screens/packs.png',
       bullets: [
         '25-item scrollable browser + full INSTALLED view with REMOVE FX',
         'Works across vanilla and Fabric versions',
-        'Leaves all your other options.txt settings untouched'
+        'Auto-enables every .zip inside options.txt'
       ]
     },
     settings: {
       title: 'RyZone Launcher — Settings',
-      kicker: '// 05 — Control Room',
+      kicker: '// 06 — Control Room',
       heading: 'RAM slider, preset toggle & Java info',
       desc: 'Smart low-RAM default (1024–2048 MB) instead of grabbing 4 GB on weak laptops, adjustable in 256 MB steps.',
       src: './assets/screens/settings.png',
@@ -189,7 +303,7 @@
     },
     appearance: {
       title: 'RyZone Launcher — Appearance',
-      kicker: '// 06 — Look & Feel',
+      kicker: '// 07 — Look & Feel',
       heading: 'Your theme, your background, your icon',
       desc: 'Six themes switch the whole Scratch interface and desktop shortcut icon. Import custom backgrounds and icons with on-device safety checks.',
       src: './assets/screens/appearance.png',
@@ -201,7 +315,7 @@
     },
     accounts: {
       title: 'RyZone Launcher — Accounts',
-      kicker: '// 07 — Identity',
+      kicker: '// 08 — Identity',
       heading: 'Offline or official Microsoft sign-in',
       desc: 'Keep up to 5 accounts and switch in one click. Offline uses standard OfflinePlayer UUIDs; Microsoft uses device-code OAuth.',
       src: './assets/screens/accounts.png',
@@ -213,7 +327,7 @@
     },
     loading: {
       title: 'RyZone Launcher — Startup Loader',
-      kicker: '// 08 — First Impression',
+      kicker: '// 09 — First Impression',
       heading: 'Pixel-art startup loading screen',
       desc: 'No blank window while the Scratch VM boots — enjoy four Minecraft-style pixel-art scenes, rotating facts, and your active theme.',
       src: './assets/screens/loading.png',
@@ -239,7 +353,7 @@
       const s = SCREENS[key];
       if (!s) return;
       document.querySelectorAll('[data-screen]').forEach(b => b.classList.toggle('active', b === btn));
-      if (gImg) { gImg.src = s.src; gImg.alt = s.title; }
+      swapImg(gImg, s.src, s.title);
       if (gTitle) gTitle.textContent = s.title;
       if (gKicker) gKicker.textContent = s.kicker;
       if (gHeading) gHeading.textContent = s.heading;

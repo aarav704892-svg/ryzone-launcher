@@ -5,11 +5,20 @@ A low-end-optimised **Minecraft: Java Edition** launcher for Windows whose entir
 ![RyZone Launcher resource packs screen](build/preview4/packs/p01-packs-browse.png)
 ![RyZone Launcher appearance screen](build/preview4/appearance/a03-theme-ocean.png)
 
-- **Version:** 2.4.0
+- **Version:** 2.5.0 (PC) · 1.1.0 (Android Mobile)
 - **Made by / Project Owner:** Aarav
-- **Official website source:** `site\index.html` (preview with `site\serve.js`)
+- **Official Discord:** https://discord.gg/TCbmJw6cKc
+- **Official website:** https://aarav704892-svg.github.io/ryzone-launcher/ (source: `site\index.html`)
 - **Ready-to-run app:** `dist\RyZone Launcher\RyZoneLauncher.exe`
-- **Scratch project (UI source):** `build\out\ryzone-launcher.sb3` (1,295 blocks, 673 glyph costumes, 9 backdrops)
+- **Mobile repo (LGPL-3.0):** https://github.com/aarav704892-svg/ryzone-mobile
+- **Scratch project (UI source):** `build\out\ryzone-launcher.sb3` (1,080 blocks, 673 glyph costumes, 9 backdrops)
+
+### Latest Updates (v2.5.0 PC & v1.1.0 Mobile)
+- **PC v2.5.0:** Top-bar **`DISCORD · VIP CAPE`** button linking to Aarav's Discord (`https://discord.gg/TCbmJw6cKc`) + exclusive **RyZone VIP Cape** (`src/assets/capes/ryzone-vip-cape.png`, 64×32 UV synced locally into `CustomSkinLoader/LocalSkin/capes/<username>.png`). Toggle ON/OFF cleanly inside Skins Studio.
+- **Mobile v1.1.0:** Unlocked free **Local/Offline accounts** (removed Microsoft login gate from `SelectAuthFragment`, `LocalLoginFragment`, `MainMenuFragment`), updated Discord link to `https://discord.gg/TCbmJw6cKc`, and shipped a proper release-signed APK (`com.aarav.ryzonemobile`).
+- **PC v2.4.0:** Bundled custom **RyZone Client** in-game UI mod (`ryzone-client-1.0.0.jar`, MC 26.3+ Fabric).
+- **PC v2.3.0:** **Skins Studio** with 30 built-in skins, category filters, Front/Back flip, Classic/Slim toggle, and custom 64×64 PNG import.
+- **PC v2.2.0:** 25-item scrollable Modrinth Mods & Resource Packs browsers with adding animations/SFX and built-in GitHub update notifications.
 
 > © 2026 Aarav (Creator & Project Owner). Not affiliated with Mojang Studios or Microsoft. "Minecraft" is a trademark of Mojang Synergies AB.
 

@@ -356,6 +356,14 @@ function install(electron) {
     try { return engine.resetSkin(); }
     catch (e) { return { ok: false, message: String(e.message || e) }; }
   });
+  ipcMain.handle('rz:open-discord', function () {
+    if (!engine) return { ok: false };
+    try { return engine.openDiscord(); } catch (e) { return { ok: false, message: String(e.message || e) }; }
+  });
+  ipcMain.handle('rz:toggle-vip-cape', function () {
+    if (!engine) return { ok: false };
+    try { return engine.toggleVipCape(); } catch (e) { return { ok: false, message: String(e.message || e) }; }
+  });
 
   app.whenReady().then(function () {
     try {
