@@ -64,7 +64,7 @@
       var sub = document.getElementById('rz-load-sub');
       if (sub) {
         var isDefault = b.theme.id === 'red' || b.theme.tag === 'DEFAULT';
-        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.3.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.3.0';
+        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.4.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.4.0';
       }
       var logo = document.querySelector('.rz-load-logo');
       if (logo) {

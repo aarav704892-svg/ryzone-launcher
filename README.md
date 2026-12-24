@@ -5,7 +5,7 @@ A low-end-optimised **Minecraft: Java Edition** launcher for Windows whose entir
 ![RyZone Launcher resource packs screen](build/preview4/packs/p01-packs-browse.png)
 ![RyZone Launcher appearance screen](build/preview4/appearance/a03-theme-ocean.png)
 
-- **Version:** 2.3.0
+- **Version:** 2.4.0
 - **Made by / Project Owner:** Aarav
 - **Official website source:** `site\index.html` (preview with `site\serve.js`)
 - **Ready-to-run app:** `dist\RyZone Launcher\RyZoneLauncher.exe`

@@ -56,7 +56,7 @@ function home() {
   const bx = Math.round(lx + w2 + 14);
   check('home hero title', 'RyZone Launcher', 62, 'bold', 0.5, 730);
   p.push(S.rect(bx, 202, 56, 23, { rx: 11.5, fill: '#FFFFFF', stroke: '#FFD6DA', sw: 1.4 }));
-  p.push(S.text('v2.3', bx + 28, 217.8, 10, { font: 'bold', fill: '#B3061F', tracking: 1.0, anchor: 'middle' }));
+  p.push(S.text('v2.4', bx + 28, 217.8, 10, { font: 'bold', fill: '#B3061F', tracking: 1.0, anchor: 'middle' }));
   const sub = 'SCRATCH-BUILT MINECRAFT LAUNCHER // TURBO CORE FOR LOW-END PCS';
   check('home hero sub', sub, 13, 'semibold', 0.8, 730);
   p.push(S.text(sub, 308, 278, 13, { font: 'semibold', fill: '#FFFFFF', tracking: 0.8, opacity: 0.94 }));

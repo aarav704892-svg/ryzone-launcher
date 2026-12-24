@@ -18,7 +18,7 @@ const FABRIC_META = 'https://meta.fabricmc.net/v2';
 const MODRINTH = 'https://api.modrinth.com/v2';
 const MODRINTH_HEADERS = { 'User-Agent': U.UA, 'Accept': 'application/json' };
 const ADOPTIUM = 'https://api.adoptium.net/v3';
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 const SKIN_PACK_FILE = 'RyZoneSkin.zip';
 const MS_SKIN_UPLOAD_URL = 'https://api.minecraftservices.com/minecraft/profile/skins';
 const DEFAULT_SKIN_NAMES = ['steve', 'alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri'];
@@ -1909,6 +1909,10 @@ class Engine {
       if (acc.type === 'offline' && this.config.skin && this.config.skin.id) {
         try { this.syncOfflineSkin(this.config.skin, acc.name); } catch (e) { this.log('Skin sync skipped: ' + e.message); }
       }
+      // Keep custom RyZone Client in-game UI mod synced on MC 26.3+ (requires Fabric API)
+      if (this.config.lowEndPreset) {
+        try { this.syncRyZoneClientMod(mcV); } catch (e) { this.log('RyZone Client mod sync skipped: ' + e.message); }
+      }
 
       // Automatic Turbo FPS pack when the low-end preset is on:
       // - fresh version with no mods: install the whole pack
@@ -2839,6 +2843,52 @@ class Engine {
     this.emitFx('removed', 'Default Skin', true);
     this.emit();
     return { ok: true, message: this.skinMsg };
+  }
+
+  ryzoneClientJarPath() {
+    const packaged = path.join(__dirname, '..', 'assets', 'client', 'ryzone-client-1.0.0.jar');
+    if (U.exists(packaged)) return packaged;
+    const dev = path.join(__dirname, '..', 'src', 'assets', 'client', 'ryzone-client-1.0.0.jar');
+    if (U.exists(dev)) return dev;
+    return packaged;
+  }
+
+  syncRyZoneClientMod(mcVersion) {
+    if (!mcVersion || !/^26\.([3-9]|\d{2,})(\.|$)/.test(mcVersion)) return false;
+    const srcJar = this.ryzoneClientJarPath();
+    if (!U.exists(srcJar)) return false;
+    const modsDir = path.join(this.gameDir, 'mods');
+    if (!U.exists(modsDir)) return false;
+    const files = fs.readdirSync(modsDir);
+    // Only sync if Fabric API is present (avoids crashing a bare Fabric install)
+    if (!files.some(f => /^fabric-api-.*\.jar$/i.test(f))) return false;
+    const destJar = path.join(modsDir, 'ryzone-client-1.0.0.jar');
+    const srcSize = fs.statSync(srcJar).size;
+    if (!U.exists(destJar) || fs.statSync(destJar).size !== srcSize) {
+      fs.copyFileSync(srcJar, destJar);
+      this.log('Installed RyZone Client in-game UI mod for ' + mcVersion);
+    }
+    // Sync accent color index with active launcher theme if config doesn't exist yet
+    const cfgPath = path.join(this.gameDir, 'config', 'ryzone-client.json');
+    const themeMap = { red: 0, ocean: 1, emerald: 2, violet: 3, sunset: 4, candy: 5 };
+    if (!U.exists(cfgPath)) {
+      U.ensureDir(path.dirname(cfgPath));
+      const idx = themeMap[this.config.theme] != null ? themeMap[this.config.theme] : 0;
+      fs.writeFileSync(cfgPath, JSON.stringify({
+        customTitleScreen: true,
+        customPauseScreen: true,
+        showWatermark: true,
+        showFps: true,
+        showCoords: true,
+        showKeystrokes: true,
+        showClock: true,
+        showArmor: true,
+        showRam: false,
+        cleanCrosshair: true,
+        accentIndex: idx
+      }, null, 2));
+    }
+    return true;
   }
 
   openFolder(dir) {

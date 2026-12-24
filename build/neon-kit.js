@@ -167,12 +167,12 @@ function frame(screen, eyebrow, title, subtitle) {
   p.push(S.text('RZ', 34, 38.4, 16, { font: 'bold', fill: '#FFFFFF', anchor: 'middle' }));
   check('top title', 'RyZone Launcher', 19, 'bold', 0.6, 180);
   p.push(S.text('RyZone Launcher', 62, 31, 19, { font: 'bold', fill: INK, tracking: 0.6 }));
-  check('top sub', 'RED & WHITE // TURBO 2.3', 8.2, 'mono', 1.3, 190);
-  p.push(S.text('RED & WHITE // TURBO 2.3', 63, 46, 8.2, { font: 'mono', fill: '#D90429', tracking: 1.3 }));
+  check('top sub', 'RED & WHITE // TURBO 2.4', 8.2, 'mono', 1.3, 190);
+  p.push(S.text('RED & WHITE // TURBO 2.4', 63, 46, 8.2, { font: 'mono', fill: '#D90429', tracking: 1.3 }));
   p.push(S.rect(258, 17, 64, 20, { rx: 10, fill: 'url(#limeBtn)', stroke: '#FFFFFF', sw: 1.2 }));
   p.push(S.text('TURBO', 290, 31.4, 8.4, { font: 'bold', fill: '#FFFFFF', tracking: 1.2, anchor: 'middle' }));
   p.push(S.rect(330, 17, 50, 20, { rx: 10, fill: 'url(#amberBtn)', stroke: '#FFFFFF', sw: 1.2 }));
-  p.push(S.text('v2.3', 355, 31.4, 8.4, { font: 'bold', fill: '#FFFFFF', tracking: 1.0, anchor: 'middle' }));
+  p.push(S.text('v2.4', 355, 31.4, 8.4, { font: 'bold', fill: '#FFFFFF', tracking: 1.0, anchor: 'middle' }));
 
   // account chip (text is drawn dynamically by the Scratch host sprite)
   p.push(S.rect(1013, 7, 254, 50, { rx: 25, fill: 'none', stroke: PINK, sw: 4, opacity: 0.20 }));
@@ -213,7 +213,7 @@ function frame(screen, eyebrow, title, subtitle) {
   p.push(S.rect(19, 625, 202, 28, { rx: 12, fill: '#FFFFFF', opacity: 0.16 }));
   p.push(S.circle(33, 641, 7, { fill: 'url(#glowGreen)' }));
   p.push(S.circle(33, 641, 3.2, { fill: '#FFFFFF' }));
-  p.push(S.text('RYZONE CORE 2.3', 44, 644.6, 10.2, { font: 'bold', fill: '#FFFFFF', tracking: 1.0 }));
+  p.push(S.text('RYZONE CORE 2.4', 44, 644.6, 10.2, { font: 'bold', fill: '#FFFFFF', tracking: 1.0 }));
   p.push(S.text('UI: 673 GLYPHS / 9 BACKDROPS', 30, 663, 8.0, { font: 'semibold', fill: '#FFE4E6', tracking: 0.3 }));
   p.push(S.text('TURBOWARP / ELECTRON / NODE', 30, 678, 8.0, { font: 'semibold', fill: '#FFE4E6', tracking: 0.3 }));
   p.push(S.text('ENGINE: JAVASCRIPT', 30, 692, 8.0, { font: 'semibold', fill: '#FFE4E6', tracking: 0.3 }));
