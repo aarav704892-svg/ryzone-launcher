@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "ryzoneclient",
+	"version": "${version}",
+	"name": "RyZone Client",
+	"description": "Custom Feather-style in-game client UI for RyZone Launcher — sleek dark-glass Title Screen, Pause Menu, FPS/Coords/Keystrokes/CPS/Armor HUD, and Right-Shift mod menu. Made by Aarav.",
+	"authors": [
+		"Aarav"
+	],
+	"contact": {
+		"homepage": "https://aarav704892-svg.github.io/ryzone-launcher/",
+		"sources": "https://github.com/aarav704892-svg/ryzone-launcher"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/ryzoneclient/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.aarav.ryzoneclient.RyZoneClientMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": ">=26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
