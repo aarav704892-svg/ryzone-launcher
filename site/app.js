@@ -143,23 +143,23 @@
       title: 'RyZone Launcher — Mods & FPS',
       kicker: '// 03 — Mod Forge',
       heading: 'Modrinth mods with real pictures',
-      desc: 'Every mod row shows its Modrinth thumbnail before you install. Dependencies resolve automatically and stay isolated per version.',
+      desc: 'Scroll through 25 Modrinth mods with real thumbnails, shimmer loading, animated checkmark bursts & sound FX on add. Dependencies resolve automatically per version.',
       src: './assets/screens/mods.png',
       bullets: [
-        'One-click Turbo FPS Pack (up to 15 optimization mods)',
-        'Automatic dependency resolution & replacement',
-        'Per-version mod folders so 1.20.1 and 26.2 never collide'
+        '25-item scrollable list with lazy-loaded icons & INSTALLED badges',
+        'Animated adding toast + checkmark burst + synthesized Web Audio SFX',
+        'One-click Turbo FPS Pack (up to 15 optimization mods)'
       ]
     },
     packs: {
       title: 'RyZone Launcher — Resource Packs',
       kicker: '// 04 — Resource Packs',
       heading: 'Search, preview, install & auto-enable',
-      desc: 'Browse top or searched Modrinth resource packs with pictures. RyZone downloads the .zip and enables it in options.txt for you.',
+      desc: 'Scroll through 25 top or searched Modrinth resource packs (and every installed pack) with adding animations & sound FX. RyZone auto-enables every .zip in options.txt.',
       src: './assets/screens/packs.png',
       bullets: [
+        '25-item scrollable browser + full INSTALLED view with REMOVE FX',
         'Works across vanilla and Fabric versions',
-        'INSTALLED view with one-click REMOVE cleanup',
         'Leaves all your other options.txt settings untouched'
       ]
     },

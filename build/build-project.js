@@ -215,42 +215,24 @@ function buildProject(opts) {
   }
 
   // ---------------------------------------------------------------- drawMods
+  // Rows are rendered by the scrollable DOM overlay in preload-bridge.js (25+ items).
   {
     const body = [
       dt(gv('modsInfo'), 272, 158, 24, 1),
       dt(gv('modsTitle'), 272, 248, 28, 0),
       dt(gv('modMsg'), 272, 630, 26, 2)
     ];
-    for (let i = 0; i < 5; i++) {
-      const n = i + 1;
-      const top = L.MOD_ROW_Y(i);
-      body.push(S.ifThen(X.not(X.eq(gv('modName' + n), '')), [
-        dt(gv('modName' + n), L.MOD_NAME.x, top + L.MOD_NAME.yOff, L.MOD_NAME.size, 0),
-        dt(gv('modMeta' + n), L.MOD_META.x, top + L.MOD_META.yOff, L.MOD_META.size, 3)
-      ]));
-    }
     kit.define(drawModsProc, body, 700, 1800);
   }
 
   // ---------------------------------------------------------------- drawPacks
-  // Same row geometry as the mods screen. The row button label is drawn here so it can
-  // read "+ ADD" while browsing and "REMOVE" in the installed list.
+  // Rows are rendered by the scrollable DOM overlay in preload-bridge.js (25+ items / all installed).
   {
-    const P = L.SPECIAL.packs.btn;
     const body = [
       dt(gv('packsInfo'), 272, 158, 24, 1),
       dt(gv('packsTitle'), 272, 248, 28, 0),
       dt(gv('packMsg'), 272, 630, 26, 2)
     ];
-    for (let i = 0; i < 5; i++) {
-      const n = i + 1;
-      const top = L.MOD_ROW_Y(i);
-      body.push(S.ifThen(X.not(X.eq(gv('packName' + n), '')), [
-        dt(gv('packName' + n), L.MOD_NAME.x, top + L.MOD_NAME.yOff, L.MOD_NAME.size, 0),
-        dt(gv('packMeta' + n), L.MOD_META.x, top + L.MOD_META.yOff, L.MOD_META.size, 3),
-        dc(gv('packBtn' + n), P.cx, top + P.yOff, P.size, P.color)
-      ]));
-    }
     kit.define(drawPacksProc, body, 700, 2600);
   }
 
@@ -415,7 +397,7 @@ function buildProject(opts) {
     clickBody.push(S.ifThen(X.eq(V('screen'), 'versions'), body));
   }
 
-  // ---- mods
+  // ---- mods (row clicks are handled by the scrollable DOM overlay in preload-bridge.js)
   {
     const MH = L.HIT.mods;
     const body = [
@@ -424,14 +406,10 @@ function buildProject(opts) {
       ...hit(MH.folder, [ext('modOpenFolder')]),
       ...hit(MH.clear, [ext('modClear')])
     ];
-    for (let i = 0; i < 5; i++) {
-      const n = i + 1;
-      body.push(...hitIf(MH.add(i), X.not(X.eq(gv('modId' + n), '')), [ext('modInstall', gv('modId' + n))]));
-    }
     clickBody.push(S.ifThen(X.eq(V('screen'), 'mods'), body));
   }
 
-  // ---- resource packs
+  // ---- resource packs (row clicks are handled by the scrollable DOM overlay in preload-bridge.js)
   {
     const PH = L.HIT.packs;
     const body = [
@@ -440,15 +418,6 @@ function buildProject(opts) {
       ...hit(PH.installed, [ext('packInstalled')]),
       ...hit(PH.folder, [ext('packOpenFolder')])
     ];
-    for (let i = 0; i < 5; i++) {
-      const n = i + 1;
-      // Browse rows install the pack; installed rows remove it. packMode comes from the engine view.
-      body.push(...hitIf(PH.add(i), X.not(X.eq(gv('packId' + n), '')), [
-        S.ifElse(X.eq(gv('packMode'), 'installed'),
-          [ext('packRemove', gv('packId' + n))],
-          [ext('packInstall', gv('packId' + n))])
-      ]));
-    }
     clickBody.push(S.ifThen(X.eq(V('screen'), 'packs'), body));
   }
 

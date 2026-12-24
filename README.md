@@ -5,7 +5,7 @@ A low-end-optimised **Minecraft: Java Edition** launcher for Windows whose entir
 ![RyZone Launcher resource packs screen](build/preview4/packs/p01-packs-browse.png)
 ![RyZone Launcher appearance screen](build/preview4/appearance/a03-theme-ocean.png)
 
-- **Version:** 2.1.1
+- **Version:** 2.2.0
 - **Made by / Project Owner:** Aarav
 - **Official website source:** `site\index.html` (preview with `site\serve.js`)
 - **Ready-to-run app:** `dist\RyZone Launcher\RyZoneLauncher.exe`
@@ -56,7 +56,7 @@ On a low-end PC the first PLAY can spend a minute or two in "PREPARING / DOWNLOA
 
 ### Mods & FPS (Modrinth) – with pictures
 - Every mod row shows the **Modrinth thumbnail** on the left, so you can see what you are installing before you press **+ ADD**, plus name, downloads, author and description.
-- **SEARCH MODS** queries Modrinth for Fabric mods that match the selected Minecraft version and shows the top 5 results.
+- **SEARCH MODS** queries Modrinth for Fabric mods that match the selected Minecraft version and shows a **scrollable list of up to 25 results** with thumbnails, installed badges, and animated **`+ ADD`** feedback with sound effects.
 - **+ ADD** installs the newest compatible file for that version **and resolves required dependencies automatically**; previously installed files of the same mod are replaced.
 - **INSTALL FPS PACK** installs the low-end Turbo performance stack for the selected version (up to **15 mods** plus dependencies, automatically skipping any mod without a build for that version):
   **Sodium, ImmediatelyFast, Lithium, FerriteCore, Sodium Extra, EntityCulling, MoreCulling, Enhanced Block Entities (`ebe`), BadOptimizations, C2ME, ScalableLux, Noisium, ModernFix, MemoryLeakFix, Krypton**.
@@ -65,7 +65,7 @@ On a low-end PC the first PLAY can spend a minute or two in "PREPARING / DOWNLOA
 
 ### Resource Packs (Modrinth) – with pictures
 - A dedicated **RESOURCE PACKS** screen in the sidebar, with the **Modrinth thumbnail** on every row (browse results and the installed list).
-- **SEARCH PACKS** asks for a name or keyword (for example `faithful`, `fresh animations`, `pvp`, `low fire`) and lists the top 5 resource packs that have a file for the selected Minecraft version.
+- **SEARCH PACKS** asks for a name or keyword (for example `faithful`, `fresh animations`, `pvp`, `low fire`) and lists a **scrollable list of up to 25 resource packs** that have a file for the selected Minecraft version.
 - **TOP PACKS** shows the most downloaded resource packs for the selected version.
 - **+ ADD** downloads the newest compatible `.zip` (release preferred, otherwise the newest beta/alpha) into the game folder's `resourcepacks\` directory and **enables it automatically** for Minecraft by adding it to `options.txt` (`resourcePacks` + `incompatibleResourcePacks`, so packs built for another pack format are accepted too). All other `options.txt` settings are left untouched.
 - Installing a newer file for the same project replaces the old file and its `options.txt` entry.

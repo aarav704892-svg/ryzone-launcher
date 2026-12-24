@@ -18,6 +18,10 @@ const FABRIC_META = 'https://meta.fabricmc.net/v2';
 const MODRINTH = 'https://api.modrinth.com/v2';
 const MODRINTH_HEADERS = { 'User-Agent': U.UA, 'Accept': 'application/json' };
 const ADOPTIUM = 'https://api.adoptium.net/v3';
+const APP_VERSION = '2.2.0';
+const UPDATE_CHECK_URL = 'https://api.github.com/repos/aarav704892-svg/ryzone-launcher/releases/latest';
+const UPDATE_FALLBACK_URL = 'https://github.com/aarav704892-svg/ryzone-launcher/releases/latest';
+const LIST_LIMIT = 25;
 const MS_CLIENT_ID = process.env.AY_MS_CLIENT_ID || 'c36a9fb6-4f2a-41ff-90bd-ae7cc92031eb';
 const MS_SCOPE = 'XboxLive.signin offline_access';
 const MS_DEVICE_URL = 'https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode';
@@ -129,6 +133,10 @@ class Engine {
     this.appearanceDir = path.join(this.rootDir, 'appearance');
     this.appearanceMsg = '';
     this.appearanceRev = 0;
+    this.fxSeq = 0;
+    this.lastFx = null;
+    this.busyItemId = '';
+    this.updateInfo = { checked: false, available: false, version: '', url: UPDATE_FALLBACK_URL, downloadUrl: '', notes: '', dismissed: false };
   }
 
   // ---------------------------------------------------------------- persistence
@@ -519,13 +527,23 @@ class Engine {
       }
     }
 
-    // Mods screen
+    // Mods screen (send up to 25 items for scrollable DOM overlay + keep 1..5 for compatibility)
     const loader = this.cacheGet('fabric:' + mcV);
     const fabText = loader === undefined ? 'FABRIC: CHECKING' : (loader ? 'FABRIC READY' : 'FABRIC NOT AVAILABLE');
     v.modsInfo = U.cleanAscii((mcV || '------') + ' - ' + fabText + ' - ' + installed + ' MOD' + (installed === 1 ? '' : 'S') + ' INSTALLED', 88).toUpperCase();
     v.modsTitle = U.cleanAscii(this.modState.title || 'PRESS SEARCH MODS OR INSTALL THE FPS PACK', 66).toUpperCase();
     v.modMsg = U.cleanAscii(this.modMsg || this.modState.msg || '', 88).toUpperCase();
-    const hits = (this.modState.hits || []).slice(0, 5);
+    const allModHits = (this.modState.hits || []).slice(0, LIST_LIMIT);
+    v.modItems = allModHits.map(h => ({
+      id: h.project_id || '',
+      title: U.cleanAscii(h.title || h.slug || '', 54),
+      downloads: U.formatCount(h.downloads),
+      author: U.cleanAscii(h.author || 'unknown', 26),
+      desc: U.cleanAscii(h.description || '', 110),
+      icon: h.icon_url || '',
+      installed: this.isModInstalled(h.project_id, mcV)
+    }));
+    const hits = allModHits.slice(0, 5);
     for (let i = 0; i < 5; i++) {
       const h = hits[i];
       if (h) {
@@ -541,32 +559,56 @@ class Engine {
       }
     }
 
-    // Resource packs screen (browse results or installed packs)
+    // Resource packs screen (all installed packs or up to 25 browse results for scrollable overlay)
     const packMode = this.packState.mode === 'installed' ? 'installed' : 'browse';
     const installedPacks = this.listInstalledPacks();
-    let packRows;
+    const installedPackIds = {};
+    for (const p of installedPacks) { if (p.projectId) installedPackIds[p.projectId] = true; }
+    let allPackRows;
     let packTitle;
     let packMsg = this.packMsg || '';
     if (packMode === 'installed') {
-      packRows = installedPacks.slice(0, 5).map(p => ({
+      allPackRows = installedPacks.map(p => ({
         id: p.filename,
-        name: U.cleanAscii(p.title || p.filename, 46).toUpperCase(),
-        meta: U.cleanAscii(p.filename + ' - ' + (p.versionNumber ? ('v' + p.versionNumber) : 'INSTALLED'), 68).toUpperCase(),
+        title: U.cleanAscii(p.title || p.filename, 54),
+        downloads: '',
+        author: '',
+        desc: U.cleanAscii(p.filename + (p.versionNumber ? (' · v' + p.versionNumber) : ' · Installed'), 110),
         icon: p.iconUrl || '',
-        btn: 'REMOVE'
+        btn: 'REMOVE',
+        installed: true
       }));
       packTitle = 'INSTALLED RESOURCE PACKS - ' + installedPacks.length + ' IN RESOURCEPACKS';
-      if (!packRows.length && !packMsg) packMsg = 'NO RESOURCE PACKS INSTALLED YET - USE SEARCH PACKS OR TOP PACKS';
+      if (!allPackRows.length && !packMsg) packMsg = 'NO RESOURCE PACKS INSTALLED YET - USE SEARCH PACKS OR TOP PACKS';
     } else {
-      packRows = (this.packState.hits || []).slice(0, 5).map(h => ({
+      allPackRows = (this.packState.hits || []).slice(0, LIST_LIMIT).map(h => ({
         id: h.project_id || '',
-        name: U.cleanAscii(h.title || h.slug || '', 46).toUpperCase(),
-        meta: U.cleanAscii(U.formatCount(h.downloads) + ' DOWNLOADS - ' + (h.author || 'unknown') + ' - ' + (h.description || ''), 68).toUpperCase(),
+        title: U.cleanAscii(h.title || h.slug || '', 54),
+        downloads: U.formatCount(h.downloads),
+        author: U.cleanAscii(h.author || 'unknown', 26),
+        desc: U.cleanAscii(h.description || '', 110),
         icon: h.icon_url || '',
-        btn: '+ ADD'
+        btn: '+ ADD',
+        installed: !!(h.project_id && installedPackIds[h.project_id])
       }));
       packTitle = this.packState.title || 'PRESS SEARCH PACKS OR TOP PACKS';
     }
+    const packRows = allPackRows.slice(0, 5).map(r => ({
+      id: r.id,
+      name: U.cleanAscii(r.title, 46).toUpperCase(),
+      meta: U.cleanAscii(r.downloads ? (r.downloads + ' DOWNLOADS - ' + r.author + ' - ' + r.desc) : r.desc, 68).toUpperCase(),
+      icon: r.icon,
+      btn: r.btn
+    }));
+    v.packItems = allPackRows;
+    v.appVersion = APP_VERSION;
+    v.busyItemId = this.busyItemId || '';
+    v.fxEvent = this.lastFx;
+    v.updateAvailable = (this.updateInfo.available && !this.updateInfo.dismissed) ? '1' : '0';
+    v.updateVersion = this.updateInfo.version || '';
+    v.updateUrl = this.updateInfo.url || UPDATE_FALLBACK_URL;
+    v.updateDownloadUrl = this.updateInfo.downloadUrl || '';
+    v.updateNotes = U.cleanAscii(this.updateInfo.notes || '', 160);
     const enabledPacks = this.enabledPackCount();
     v.packsInfo = U.cleanAscii((mcV || '------') + ' - ' + installedPacks.length + ' PACK' + (installedPacks.length === 1 ? '' : 'S') + ' INSTALLED - ' + enabledPacks + ' ENABLED IN GAME', 88).toUpperCase();
     v.packsTitle = U.cleanAscii(packTitle, 66).toUpperCase();
@@ -725,8 +767,88 @@ class Engine {
       }
       this.saveConfig();
       this.setStatus(this.manifest ? 'Ready' : 'Offline - version list unavailable; press PLAY to retry', null);
-      if (this.manifest) this.log('RyZone Launcher ready. Selected version: ' + this.config.version.id + ' (' + this.config.ramMb + ' MB RAM)');
+      if (this.manifest) this.log('RyZone Launcher v' + APP_VERSION + ' ready. Selected version: ' + this.config.version.id + ' (' + this.config.ramMb + ' MB RAM)');
     });
+    // Non-blocking background check for newer GitHub releases
+    this.checkForUpdates().catch(() => {});
+  }
+
+  emitFx(kind, title, ok, iconUrl) {
+    this.fxSeq++;
+    this.lastFx = {
+      seq: this.fxSeq,
+      kind: String(kind || 'mod'),
+      title: U.cleanAscii(title || '', 48),
+      ok: !!ok,
+      iconUrl: String(iconUrl || ''),
+      ts: Date.now()
+    };
+    this.emit();
+  }
+
+  isModInstalled(projectId, mcVersion) {
+    if (!projectId) return false;
+    try {
+      const dir = this.modsDirFor(mcVersion);
+      const mf = this.readModsManifest(dir);
+      return Object.values(mf.entries || {}).some(e => e && e.projectId === projectId);
+    } catch (e) { return false; }
+  }
+
+  async checkForUpdates() {
+    // Test hook for automated UI verification of the update popup
+    const forced = process.env.RYZONE_TEST_UPDATE_VERSION;
+    if (forced) {
+      this.updateInfo = {
+        checked: true,
+        available: isNewerVersion(forced, APP_VERSION),
+        version: forced,
+        url: UPDATE_FALLBACK_URL,
+        downloadUrl: UPDATE_FALLBACK_URL,
+        notes: 'Scrollable 25-item lists, cool adding animations & sound effects!',
+        dismissed: false
+      };
+      this.emit();
+      return this.updateInfo;
+    }
+    if (process.env.RYZONE_NO_UPDATE_CHECK === '1') return this.updateInfo;
+    try {
+      const rel = await U.getJson(UPDATE_CHECK_URL, {
+        headers: { 'User-Agent': 'RyZoneLauncher/' + APP_VERSION, 'Accept': 'application/vnd.github+json' },
+        timeout: 12000
+      });
+      if (!rel || !rel.tag_name) return this.updateInfo;
+      const latestVer = String(rel.tag_name).replace(/^v/i, '').trim();
+      const assets = Array.isArray(rel.assets) ? rel.assets : [];
+      const zipAsset = assets.find(a => a && /\.zip$/i.test(a.name || '') && a.browser_download_url);
+      const newer = isNewerVersion(latestVer, APP_VERSION);
+      this.updateInfo = {
+        checked: true,
+        available: newer,
+        version: latestVer,
+        url: rel.html_url || UPDATE_FALLBACK_URL,
+        downloadUrl: zipAsset ? zipAsset.browser_download_url : (rel.html_url || UPDATE_FALLBACK_URL),
+        notes: String(rel.name || rel.body || '').replace(/[#*`]/g, '').split(/\r?\n/).find(l => l.trim()) || '',
+        dismissed: false
+      };
+      if (newer) {
+        this.log('Update available: v' + latestVer + ' (current v' + APP_VERSION + ')');
+        this.emit();
+      }
+    } catch (e) { /* silent when offline or rate-limited */ }
+    return this.updateInfo;
+  }
+
+  dismissUpdate() {
+    this.updateInfo.dismissed = true;
+    this.emit();
+  }
+
+  openUpdate() {
+    const target = this.updateInfo.url || this.updateInfo.downloadUrl || UPDATE_FALLBACK_URL;
+    if (/^https:\/\//.test(target)) {
+      try { this.openExternal(target); } catch (e) { /* ignore */ }
+    }
   }
 
   async ensureManifest() {
@@ -1929,11 +2051,11 @@ class Engine {
       this.emit();
       return;
     }
-    const hits = await this.searchModrinth(query, mcV, 5);
+    const hits = await this.searchModrinth(query, mcV, LIST_LIMIT);
     this.modState = {
       version: mcV, query: query, hits: hits,
-      title: query ? ('RESULTS FOR "' + query + '" - ' + mcV) : ('POPULAR MODS FOR ' + mcV),
-      msg: hits.length ? 'CLICK + ADD TO INSTALL A MOD (DEPENDENCIES AUTO-INSTALL)' : 'NO MODS FOUND'
+      title: query ? ('RESULTS FOR "' + query + '" - ' + mcV + ' (' + hits.length + ')') : ('POPULAR MODS FOR ' + mcV + ' (' + hits.length + ')'),
+      msg: hits.length ? 'SCROLL LIST & CLICK + ADD (DEPENDENCIES AUTO-INSTALL)' : 'NO MODS FOUND'
     };
     this.modMsg = this.modState.msg;
     this.setStatus(hits.length ? ('Found ' + hits.length + ' mods for ' + mcV) : 'No mods found', null);
@@ -1965,25 +2087,37 @@ class Engine {
     if (!projectId || this.busy) return;
     const mcV = this.config.version.id;
     if (!mcV) return;
-    await this.withBusy('install', 'Installing mod...', async () => {
-      let loader;
-      try { loader = await this.fabricLoaderFor(mcV); }
-      catch (e) { this.modMsg = 'FABRIC CHECK FAILED: ' + e.message; throw e; }
-      if (!loader) {
-        this.modMsg = 'FABRIC IS NOT AVAILABLE FOR ' + mcV;
-        this.setStatus('Fabric is not available for ' + mcV, null);
-        return;
-      }
-      await this.syncMods(mcV);
-      const visited = {}; const stats = { installed: [], skipped: [], failed: [] };
-      await this.installProject(projectId, mcV, 'fabric', visited, stats);
-      const files = this.countInstalledMods(mcV);
-      if (stats.installed.length) {
-        this.modMsg = 'INSTALLED ' + stats.installed.length + ' MOD FILE' + (stats.installed.length > 1 ? 'S' : '') + (stats.skipped.length ? ' - ' + stats.skipped.length + ' SKIPPED' : '') + (stats.failed.length ? ' - ' + stats.failed.length + ' FAILED' : '') + ' - ' + files + ' TOTAL';
-        this.setStatus('Mod installed - ' + files + ' mod files for ' + mcV, null);
-      } else {
-        this.modMsg = stats.failed.length ? 'INSTALL FAILED - SEE CONSOLE' : 'NO COMPATIBLE FILE FOUND FOR ' + mcV;
-        this.setStatus(stats.failed.length ? 'Mod install failed - see console' : 'No compatible file for ' + mcV, null);
+    const hit = (this.modState.hits || []).find(h => h.project_id === projectId) || null;
+    const title = hit ? (hit.title || hit.slug || projectId) : projectId;
+    const iconUrl = hit ? (hit.icon_url || '') : '';
+    this.busyItemId = projectId;
+    this.emitFx('adding', title, true, iconUrl);
+    await this.withBusy('install', 'Installing ' + title + '...', async () => {
+      try {
+        let loader;
+        try { loader = await this.fabricLoaderFor(mcV); }
+        catch (e) { this.modMsg = 'FABRIC CHECK FAILED: ' + e.message; throw e; }
+        if (!loader) {
+          this.modMsg = 'FABRIC IS NOT AVAILABLE FOR ' + mcV;
+          this.setStatus('Fabric is not available for ' + mcV, null);
+          this.emitFx('error', 'Fabric unavailable for ' + mcV, false, '');
+          return;
+        }
+        await this.syncMods(mcV);
+        const visited = {}; const stats = { installed: [], skipped: [], failed: [] };
+        await this.installProject(projectId, mcV, 'fabric', visited, stats);
+        const files = this.countInstalledMods(mcV);
+        if (stats.installed.length) {
+          this.modMsg = 'INSTALLED ' + stats.installed.length + ' MOD FILE' + (stats.installed.length > 1 ? 'S' : '') + (stats.skipped.length ? ' - ' + stats.skipped.length + ' SKIPPED' : '') + (stats.failed.length ? ' - ' + stats.failed.length + ' FAILED' : '') + ' - ' + files + ' TOTAL';
+          this.setStatus('Mod installed - ' + files + ' mod files for ' + mcV, null);
+          this.emitFx('mod-added', title, true, iconUrl);
+        } else {
+          this.modMsg = stats.failed.length ? 'INSTALL FAILED - SEE CONSOLE' : 'NO COMPATIBLE FILE FOUND FOR ' + mcV;
+          this.setStatus(stats.failed.length ? 'Mod install failed - see console' : 'No compatible file for ' + mcV, null);
+          this.emitFx('error', title, false, iconUrl);
+        }
+      } finally {
+        this.busyItemId = '';
       }
     });
   }
@@ -1992,6 +2126,7 @@ class Engine {
     if (this.busy) return;
     const mcV = this.config.version.id;
     if (!mcV) return;
+    this.emitFx('adding', 'Turbo FPS Pack', true, '');
     await this.withBusy('fps', 'Checking Fabric...', async () => {
       let loader;
       try { loader = await this.fabricLoaderFor(mcV); }
@@ -2000,13 +2135,17 @@ class Engine {
         this.modState = { version: mcV, query: '', hits: [], title: 'FPS PACK NEEDS FABRIC - UNAVAILABLE FOR ' + mcV, msg: '' };
         this.modMsg = 'FABRIC IS NOT AVAILABLE FOR ' + mcV + ' - TRY 1.16.5 TO 1.21.X';
         this.setStatus('Fabric is not available for ' + mcV, null);
+        this.emitFx('error', 'Fabric unavailable for ' + mcV, false, '');
         return;
       }
       await this.syncMods(mcV);
       const stats = await this.installFpsPack(mcV, loader);
       const files = this.countInstalledMods(mcV);
       this.modMsg = 'FPS PACK: ' + stats.installed.length + ' INSTALLED' + (stats.skipped.length ? ' - ' + stats.skipped.length + ' NOT AVAILABLE FOR ' + mcV : '') + (stats.failed.length ? ' - ' + stats.failed.length + ' FAILED' : '') + ' - ' + files + ' MOD FILES TOTAL';
-      if (stats.installed.length) this.markFpsPackDone(mcV);
+      if (stats.installed.length) {
+        this.markFpsPackDone(mcV);
+        this.emitFx('fps-added', stats.installed.length + ' Turbo Mods Added!', true, '');
+      }
       this.setStatus('Turbo FPS pack ready for ' + mcV, null);
     });
   }
@@ -2047,11 +2186,11 @@ class Engine {
   }
 
   async doPackSearch(query, mcV) {
-    const hits = await this.searchModrinth(query, mcV, 5, 'resourcepack');
+    const hits = await this.searchModrinth(query, mcV, LIST_LIMIT, 'resourcepack');
     this.packState = {
       version: mcV, query: query, hits: hits, mode: 'browse',
-      title: query ? ('RESOURCE PACKS FOR "' + query + '" - ' + mcV) : ('TOP RESOURCE PACKS FOR ' + mcV),
-      msg: hits.length ? 'CLICK + ADD TO INSTALL A PACK - IT IS ENABLED IN MINECRAFT AUTOMATICALLY' : 'NO RESOURCE PACKS FOUND FOR ' + mcV
+      title: query ? ('RESOURCE PACKS FOR "' + query + '" - ' + mcV + ' (' + hits.length + ')') : ('TOP RESOURCE PACKS FOR ' + mcV + ' (' + hits.length + ')'),
+      msg: hits.length ? 'SCROLL LIST & CLICK + ADD - ENABLED IN MINECRAFT AUTOMATICALLY' : 'NO RESOURCE PACKS FOUND FOR ' + mcV
     };
     this.packMsg = this.packState.msg;
     this.setStatus(hits.length ? ('Found ' + hits.length + ' resource packs for ' + mcV) : 'No resource packs found', null);
@@ -2109,37 +2248,53 @@ class Engine {
       title: hit ? (hit.title || hit.slug || projectId) : projectId,
       iconUrl: hit ? (hit.icon_url || '') : ''
     };
-    await this.withBusy('pack', 'Installing resource pack...', async () => {
-      this.setStatus('Finding a resource pack file for ' + mcV + '...', null);
-      const res = await this.installResourcePack(projectId, meta, mcV);
-      if (!res) {
-        this.packMsg = 'NO COMPATIBLE RESOURCE PACK FILE FOUND FOR ' + mcV;
-        this.setStatus('No compatible resource pack for ' + mcV, null);
-        return;
+    this.busyItemId = projectId;
+    this.emitFx('adding', meta.title, true, meta.iconUrl);
+    await this.withBusy('pack', 'Installing ' + meta.title + '...', async () => {
+      try {
+        this.setStatus('Finding a resource pack file for ' + mcV + '...', null);
+        const res = await this.installResourcePack(projectId, meta, mcV);
+        if (!res) {
+          this.packMsg = 'NO COMPATIBLE RESOURCE PACK FILE FOUND FOR ' + mcV;
+          this.setStatus('No compatible resource pack for ' + mcV, null);
+          this.emitFx('error', meta.title, false, meta.iconUrl);
+          return;
+        }
+        const n = this.listInstalledPacks().length;
+        this.packMsg = 'INSTALLED "' + meta.title + '" - ENABLED IN MINECRAFT - ' + n + ' PACK' + (n === 1 ? '' : 'S') + ' INSTALLED';
+        this.setStatus('Resource pack installed - enabled in Minecraft', null);
+        this.emitFx('pack-added', meta.title, true, meta.iconUrl);
+      } finally {
+        this.busyItemId = '';
       }
-      const n = this.listInstalledPacks().length;
-      this.packMsg = 'INSTALLED "' + meta.title + '" - ENABLED IN MINECRAFT - ' + n + ' PACK' + (n === 1 ? '' : 'S') + ' INSTALLED';
-      this.setStatus('Resource pack installed - enabled in Minecraft', null);
     });
   }
 
   async packRemove(fileId) {
     fileId = path.basename(String(fileId == null ? '' : fileId).trim());
     if (!fileId || this.busy) return;
+    this.busyItemId = fileId;
     await this.withBusy('pack', 'Removing resource pack...', async () => {
-      const dir = this.packsDir();
-      const mf = this.readPacksManifest();
-      const known = Object.prototype.hasOwnProperty.call(mf.entries, fileId);
-      let removed = false;
       try {
-        const fp = path.join(dir, fileId);
-        if (fs.existsSync(fp)) { fs.unlinkSync(fp); removed = true; }
-      } catch (e) { this.log('Could not delete ' + fileId + ': ' + e.message); }
-      if (known) { delete mf.entries[fileId]; this.writePacksManifest(mf); }
-      this.setResourcePackOption(fileId, false);
-      this.packMsg = removed ? ('REMOVED "' + fileId + '" FROM RESOURCE PACKS') : ('COULD NOT REMOVE ' + fileId);
-      if (removed) this.log('Removed resource pack ' + fileId);
-      this.setStatus(removed ? 'Resource pack removed' : 'Could not remove resource pack', null);
+        const dir = this.packsDir();
+        const mf = this.readPacksManifest();
+        const known = Object.prototype.hasOwnProperty.call(mf.entries, fileId);
+        let removed = false;
+        try {
+          const fp = path.join(dir, fileId);
+          if (fs.existsSync(fp)) { fs.unlinkSync(fp); removed = true; }
+        } catch (e) { this.log('Could not delete ' + fileId + ': ' + e.message); }
+        if (known) { delete mf.entries[fileId]; this.writePacksManifest(mf); }
+        this.setResourcePackOption(fileId, false);
+        this.packMsg = removed ? ('REMOVED "' + fileId + '" FROM RESOURCE PACKS') : ('COULD NOT REMOVE ' + fileId);
+        if (removed) {
+          this.log('Removed resource pack ' + fileId);
+          this.emitFx('removed', fileId, true, '');
+        }
+        this.setStatus(removed ? 'Resource pack removed' : 'Could not remove resource pack', null);
+      } finally {
+        this.busyItemId = '';
+      }
     });
   }
 
@@ -2483,6 +2638,9 @@ class Engine {
         if (/^https:\/\//.test(this.login.url || '')) { try { this.openExternal(this.login.url); } catch (e) { /* ignore */ } }
         return;
       case 'launch': return this.launch();
+      case 'dismissUpdate': this.dismissUpdate(); return;
+      case 'openUpdate': this.openUpdate(); return;
+      case 'checkUpdate': return this.checkForUpdates();
       case 'openUrl':
         if (/^https:\/\//.test(a)) { try { this.openExternal(a); } catch (e) { /* ignore */ } }
         return;
@@ -2572,4 +2730,15 @@ function icoFromPngs(pngs) {
   return Buffer.concat([header, ...entries, ...pngs.map(p => p.data)]);
 }
 
-module.exports = { Engine, createEngine, offlineUuid, center, AIKAR_FLAGS, FPS_PACK, FPS_PACK_VERSION, LOWEND_OPTIONS, LOWEND_WINDOW, sniffImage, scanFileName };
+function isNewerVersion(latest, current) {
+  const pa = String(latest || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+  const pb = String(current || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length, 3); i++) {
+    const a = pa[i] || 0, b = pb[i] || 0;
+    if (a > b) return true;
+    if (a < b) return false;
+  }
+  return false;
+}
+
+module.exports = { Engine, createEngine, offlineUuid, center, AIKAR_FLAGS, FPS_PACK, FPS_PACK_VERSION, LOWEND_OPTIONS, LOWEND_WINDOW, sniffImage, scanFileName, isNewerVersion, APP_VERSION, LIST_LIMIT };

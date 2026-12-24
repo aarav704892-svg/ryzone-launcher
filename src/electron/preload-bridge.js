@@ -64,7 +64,7 @@
       var sub = document.getElementById('rz-load-sub');
       if (sub) {
         var isDefault = b.theme.id === 'red' || b.theme.tag === 'DEFAULT';
-        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.1.1' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.1.1';
+        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.2.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.2.0';
       }
       var logo = document.querySelector('.rz-load-logo');
       if (logo) {
@@ -473,6 +473,353 @@
     }
   }
 
+  // ---- Scrollable Mods / Resource Packs list + Adding FX + Sound FX + Update Banner ----
+  var listWrap = null, listScaler = null, listScroll = null, lastListKey = '', lastListRectKey = '';
+  var fxToast = null, fxTimer = null, lastFxSeq = 0, lastFxPlayed = '';
+  var updateBar = null, lastUpdateKey = '';
+  var sfxCtx = null;
+
+  var EXTRA_CSS = [
+    /* Scrollable list panel */
+    '.rz-list-box { width:976px; height:344px; padding:6px 8px 6px 2px; overflow-y:auto; overflow-x:hidden; background:linear-gradient(180deg, rgba(255,245,246,0.97) 0%, rgba(255,255,255,0.96) 100%); font-family:"Segoe UI",Tahoma,sans-serif; }',
+    '.rz-list-box::-webkit-scrollbar { width:10px; }',
+    '.rz-list-box::-webkit-scrollbar-track { background:var(--rz-pale,#FFF1F1); border-radius:999px; }',
+    '.rz-list-box::-webkit-scrollbar-thumb { background:linear-gradient(180deg, var(--rz-on,#FF6B7A), var(--rz-a,#E11D48)); border-radius:999px; border:2px solid var(--rz-pale,#FFF1F1); }',
+    '.rz-list-box::-webkit-scrollbar-thumb:hover { background:var(--rz-b,#D90429); }',
+    '.rz-row { position:relative; display:flex; align-items:center; gap:13px; height:64px; padding:0 14px 0 12px; margin-bottom:7px; border-radius:14px; border:1.6px solid var(--rz-blush,#FFD1D6); background:rgba(255,255,255,0.97); box-shadow:0 4px 12px rgba(20,8,12,0.06); overflow:hidden; transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease; }',
+    '.rz-row:hover { transform:translateX(2px); border-color:var(--rz-on,#FF6B7A); box-shadow:0 7px 16px rgba(20,8,12,0.11); }',
+    '.rz-row::before { content:""; position:absolute; left:0; top:10px; bottom:10px; width:4px; border-radius:0 4px 4px 0; background:var(--rz-a,#E11D48); }',
+    '.rz-row.rz-busy { border-color:var(--rz-a,#E11D48); background:linear-gradient(90deg,#FFFFFF 0%, var(--rz-soft,#FFE4E6) 50%, #FFFFFF 100%); background-size:220% 100%; animation:rz-shimmer 1.1s linear infinite; }',
+    '.rz-row.rz-done { border-color:#10B981; box-shadow:0 0 0 2px rgba(16,185,129,0.22), 0 6px 14px rgba(16,185,129,0.12); }',
+    '@keyframes rz-shimmer { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }',
+    '.rz-row-ico { flex:none; width:48px; height:48px; border-radius:11px; overflow:hidden; background:linear-gradient(140deg, var(--rz-soft,#FFE4E6), var(--rz-blush,#FFD1D6)); display:flex; align-items:center; justify-content:center; font:900 18px/1 "Segoe UI",sans-serif; color:var(--rz-b,#D90429); box-shadow:0 2px 6px rgba(20,8,12,0.16); }',
+    '.rz-row-ico img { width:100%; height:100%; object-fit:cover; display:block; }',
+    '.rz-row-main { flex:1 1 auto; min-width:0; }',
+    '.rz-row-top { display:flex; align-items:center; gap:8px; min-width:0; }',
+    '.rz-row-title { font:800 15.5px/1.15 "Segoe UI",Tahoma,sans-serif; color:#2B0A10; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
+    '.rz-row-badge { flex:none; font:800 9.5px/1 Consolas,monospace; letter-spacing:0.8px; padding:4px 7px; border-radius:999px; background:#E7F6EC; color:#146C2E; border:1px solid #A7F3D0; }',
+    '.rz-row-meta { margin-top:3px; font:600 11.5px/1.2 Consolas,monospace; color:#7E4550; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
+    '.rz-row-tag { flex:none; font:800 9.5px/1 Consolas,monospace; letter-spacing:1px; padding:6px 10px; border-radius:999px; background:var(--rz-pale,#FFF1F1); border:1px solid var(--rz-blush,#FFD1D6); color:var(--rz-deep,#7F1024); }',
+    '.rz-row-btn { flex:none; min-width:110px; height:36px; border:none; border-radius:11px; padding:0 14px; font:800 12px/1 "Segoe UI",Tahoma,sans-serif; letter-spacing:0.7px; cursor:pointer; color:#FFFFFF; background:linear-gradient(180deg, var(--rz-on,#FF6B7A), var(--rz-a,#E11D48) 52%, var(--rz-c,#8F0B20)); box-shadow:0 4px 10px rgba(20,8,12,0.20); transition:transform .12s ease, filter .12s ease, box-shadow .12s ease; display:inline-flex; align-items:center; justify-content:center; gap:6px; }',
+    '.rz-row-btn:hover { transform:scale(1.04); filter:brightness(1.06); box-shadow:0 6px 14px rgba(20,8,12,0.26); }',
+    '.rz-row-btn:active { transform:scale(0.95); }',
+    '.rz-row-btn.rz-btn-remove { background:linear-gradient(180deg,#FB7185,#BE123C 60%,#881337); }',
+    '.rz-row-btn.rz-btn-busy { pointer-events:none; opacity:0.92; background:linear-gradient(135deg,#F59E0B,#EA580C); }',
+    '.rz-row-btn .rz-spin-dot { width:11px; height:11px; border:2px solid rgba(255,255,255,0.4); border-top-color:#FFFFFF; border-radius:50%; animation:rz-dot-spin .65s linear infinite; }',
+    '@keyframes rz-dot-spin { to { transform:rotate(360deg); } }',
+    '.rz-list-empty { height:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; color:var(--rz-deep,#7F1024); font:700 13.5px/1.4 "Segoe UI",Tahoma,sans-serif; }',
+    /* Floating Adding / Added Animation Toast */
+    '#rz-fx-toast { position:fixed; right:26px; bottom:24px; z-index:2147483500; pointer-events:none; display:none; align-items:center; gap:14px; min-width:290px; max-width:440px; padding:14px 18px; border-radius:18px; background:rgba(28,8,14,0.95); color:#FFFFFF; border:2px solid var(--rz-on,#FF6B7A); box-shadow:0 18px 42px rgba(0,0,0,0.42), 0 0 24px rgba(225,29,72,0.34); font-family:"Segoe UI",Tahoma,sans-serif; transform:translateY(24px) scale(0.88); opacity:0; }',
+    '#rz-fx-toast.rz-show { display:flex; animation:rz-toast-pop .38s cubic-bezier(0.22,1.35,0.36,1) forwards; }',
+    '#rz-fx-toast.rz-hide { display:flex; animation:rz-toast-out .28s ease forwards; }',
+    '#rz-fx-toast.rz-fx-ok { border-color:#34D399; box-shadow:0 18px 42px rgba(0,0,0,0.42), 0 0 28px rgba(16,185,129,0.45); }',
+    '#rz-fx-toast.rz-fx-err { border-color:#F87171; }',
+    '@keyframes rz-toast-pop { 0% { opacity:0; transform:translateY(28px) scale(0.82); } 100% { opacity:1; transform:translateY(0) scale(1); } }',
+    '@keyframes rz-toast-out { 0% { opacity:1; transform:translateY(0) scale(1); } 100% { opacity:0; transform:translateY(14px) scale(0.92); } }',
+    '.rz-fx-badge { position:relative; flex:none; width:46px; height:46px; border-radius:13px; background:linear-gradient(145deg,var(--rz-on,#FF6B7A),var(--rz-a,#E11D48)); display:flex; align-items:center; justify-content:center; overflow:visible; }',
+    '#rz-fx-toast.rz-fx-ok .rz-fx-badge { background:linear-gradient(145deg,#34D399,#059669); }',
+    '.rz-fx-badge svg { width:26px; height:26px; }',
+    '.rz-fx-check { stroke-dasharray:30; stroke-dashoffset:30; animation:rz-draw-check .42s ease .08s forwards; }',
+    '@keyframes rz-draw-check { to { stroke-dashoffset:0; } }',
+    '.rz-fx-ring { position:absolute; inset:-6px; border-radius:16px; border:3px solid #34D399; animation:rz-ring-burst .6s ease-out forwards; pointer-events:none; }',
+    '@keyframes rz-ring-burst { 0% { opacity:0.95; transform:scale(0.85); } 100% { opacity:0; transform:scale(1.65); } }',
+    '.rz-fx-spark { position:absolute; left:50%; top:50%; width:7px; height:7px; border-radius:2px; background:#34D399; pointer-events:none; animation:rz-spark-fly .65s cubic-bezier(0.16,1,0.3,1) forwards; }',
+    '@keyframes rz-spark-fly { 0% { opacity:1; transform:translate(-50%,-50%) scale(1.1) rotate(0deg); } 100% { opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3) rotate(180deg); } }',
+    '.rz-fx-text strong { display:block; font:800 13.5px/1.15 "Segoe UI",sans-serif; letter-spacing:0.6px; }',
+    '.rz-fx-text span { display:block; margin-top:3px; font:600 12px/1.2 Consolas,monospace; color:rgba(255,255,255,0.82); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px; }',
+    /* Update notification banner */
+    '#rz-update-bar { position:fixed; top:12px; left:50%; transform:translateX(-50%) translateY(-120%); z-index:2147483600; display:none; align-items:center; gap:12px; padding:10px 14px 10px 16px; border-radius:999px; background:rgba(28,8,14,0.96); color:#FFFFFF; border:2px solid var(--rz-on,#FF6B7A); box-shadow:0 12px 32px rgba(0,0,0,0.36); font-family:"Segoe UI",Tahoma,sans-serif; transition:transform .32s cubic-bezier(0.22,1.3,0.36,1); }',
+    '#rz-update-bar.rz-up-show { display:flex; transform:translateX(-50%) translateY(0); }',
+    '.rz-up-pill { font:900 10px/1 Consolas,monospace; letter-spacing:1px; padding:5px 9px; border-radius:999px; background:linear-gradient(135deg,#34D399,#059669); color:#FFFFFF; white-space:nowrap; }',
+    '.rz-up-msg { font:700 12.5px/1.2 "Segoe UI",sans-serif; white-space:nowrap; }',
+    '.rz-up-btn { border:none; border-radius:999px; padding:7px 13px; font:800 11px/1 "Segoe UI",sans-serif; letter-spacing:0.5px; cursor:pointer; background:linear-gradient(180deg,var(--rz-on,#FF6B7A),var(--rz-a,#E11D48)); color:#FFFFFF; }',
+    '.rz-up-btn:hover { filter:brightness(1.1); }',
+    '.rz-up-close { border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:7px 11px; font:700 11px/1 "Segoe UI",sans-serif; cursor:pointer; background:transparent; color:rgba(255,255,255,0.85); }'
+  ].join('\n');
+
+  function ensureExtraStyle() {
+    if (document.getElementById('rz-extra-style')) return;
+    var st = document.createElement('style');
+    st.id = 'rz-extra-style';
+    st.textContent = EXTRA_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  // Synthesized Web Audio sound effects (zero external audio files needed!)
+  function getSfxCtx() {
+    try {
+      if (!sfxCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) sfxCtx = new AC();
+      }
+      if (sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume().catch(function () {});
+    } catch (e) { sfxCtx = null; }
+    return sfxCtx;
+  }
+
+  function tone(ctx, type, f0, f1, start, dur, gainPeak) {
+    try {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f0, start);
+      if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), start + dur);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(gainPeak, start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(start);
+      o.stop(start + dur + 0.02);
+    } catch (e) { /* ignore */ }
+  }
+
+  function playSfx(kind) {
+    lastFxPlayed = kind + '@' + Date.now();
+    var ctx = getSfxCtx();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    if (kind === 'adding') {
+      tone(ctx, 'sine', 520, 880, now, 0.07, 0.12);
+    } else if (kind === 'mod-added' || kind === 'pack-added') {
+      // Sparkling ascending chime arpeggio (C6 -> E6 -> G6 -> C7)
+      tone(ctx, 'triangle', 1046.5, 1046.5, now, 0.18, 0.14);
+      tone(ctx, 'triangle', 1318.5, 1318.5, now + 0.07, 0.20, 0.14);
+      tone(ctx, 'triangle', 1568.0, 1568.0, now + 0.14, 0.24, 0.15);
+      tone(ctx, 'sine', 2093.0, 2093.0, now + 0.21, 0.36, 0.12);
+    } else if (kind === 'fps-added') {
+      // Epic power-up chord burst
+      tone(ctx, 'triangle', 523.25, 523.25, now, 0.48, 0.12);
+      tone(ctx, 'triangle', 659.25, 659.25, now + 0.05, 0.48, 0.12);
+      tone(ctx, 'triangle', 783.99, 783.99, now + 0.10, 0.50, 0.13);
+      tone(ctx, 'triangle', 1046.5, 1046.5, now + 0.16, 0.56, 0.14);
+      tone(ctx, 'sine', 1568.0, 1568.0, now + 0.24, 0.60, 0.10);
+    } else if (kind === 'removed') {
+      tone(ctx, 'sine', 560, 240, now, 0.16, 0.11);
+    } else if (kind === 'error') {
+      tone(ctx, 'sawtooth', 210, 165, now, 0.14, 0.08);
+      tone(ctx, 'sawtooth', 165, 130, now + 0.15, 0.16, 0.08);
+    }
+  }
+
+  function showFxToast(ev) {
+    if (!document.body || !ev) return;
+    ensureExtraStyle();
+    if (!fxToast || !document.body.contains(fxToast)) {
+      fxToast = document.createElement('div');
+      fxToast.id = 'rz-fx-toast';
+      document.body.appendChild(fxToast);
+    }
+    var kind = ev.kind || 'mod-added';
+    var isOk = kind === 'mod-added' || kind === 'pack-added' || kind === 'fps-added';
+    var isErr = kind === 'error';
+    var isAdding = kind === 'adding';
+    var isRm = kind === 'removed';
+    var heading = isAdding ? 'ADDING...' : (kind === 'fps-added' ? 'FPS PACK READY!' : (kind === 'pack-added' ? 'RESOURCE PACK ADDED!' : (kind === 'mod-added' ? 'MOD ADDED!' : (isRm ? 'REMOVED' : 'COULD NOT ADD'))));
+
+    var iconHtml = '';
+    if (isOk) {
+      var sparks = '';
+      var cols = ['#34D399', '#FDE047', '#FFFFFF', '#60A5FA', '#FF6B7A', '#A78BFA', '#34D399', '#FBBF24'];
+      for (var i = 0; i < 8; i++) {
+        var ang = (i / 8) * Math.PI * 2;
+        var dx = Math.round(Math.cos(ang) * 46) + 'px';
+        var dy = Math.round(Math.sin(ang) * 46) + 'px';
+        sparks += '<span class="rz-fx-spark" style="--dx:' + dx + ';--dy:' + dy + ';background:' + cols[i] + '"></span>';
+      }
+      iconHtml = '<div class="rz-fx-ring"></div>' + sparks +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="rz-fx-check" points="5 13 10 18 19 7"/></svg>';
+    } else if (isAdding) {
+      iconHtml = '<span class="rz-spin-dot" style="width:20px;height:20px;border-width:3px;border-color:rgba(255,255,255,0.35);border-top-color:#FFFFFF;border-radius:50%;animation:rz-dot-spin .65s linear infinite;"></span>';
+    } else {
+      iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    }
+
+    fxToast.className = 'rz-show' + (isOk ? ' rz-fx-ok' : (isErr ? ' rz-fx-err' : ''));
+    fxToast.innerHTML =
+      '<div class="rz-fx-badge">' + iconHtml + '</div>' +
+      '<div class="rz-fx-text"><strong>' + heading + '</strong><span>' + escHtml(ev.title || '') + '</span></div>';
+
+    clearTimeout(fxTimer);
+    if (!isAdding) {
+      fxTimer = setTimeout(function () {
+        if (fxToast) fxToast.className = 'rz-hide' + (isOk ? ' rz-fx-ok' : (isErr ? ' rz-fx-err' : ''));
+        setTimeout(function () {
+          if (fxToast && fxToast.className.indexOf('rz-hide') >= 0) fxToast.className = '';
+        }, 300);
+      }, 2800);
+    }
+    playSfx(kind);
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function ensureListWrap() {
+    if (listWrap && document.body && document.body.contains(listWrap)) return true;
+    if (!document.body) return false;
+    ensureExtraStyle();
+    listWrap = document.createElement('div');
+    listWrap.id = 'rz-list-wrap';
+    listWrap.style.cssText = 'position:fixed;display:none;pointer-events:none;z-index:2147483100;overflow:hidden;';
+    listScaler = document.createElement('div');
+    listScaler.style.cssText = 'width:976px;height:344px;transform-origin:top left;pointer-events:auto;';
+    listScroll = document.createElement('div');
+    listScroll.className = 'rz-list-box';
+    listScroll.id = 'rz-list-scroll';
+    listScaler.appendChild(listScroll);
+    listWrap.appendChild(listScaler);
+    document.body.appendChild(listWrap);
+    return true;
+  }
+
+  function updateListOverlay(view) {
+    view = view || lastView;
+    if (!view || !document.body) return;
+    var screen = view.screen;
+    if (screen !== 'mods' && screen !== 'packs') {
+      if (listWrap && listWrap.style.display !== 'none') listWrap.style.display = 'none';
+      lastListKey = '';
+      return;
+    }
+    if (!ensureListWrap()) return;
+    var r = stageRect();
+    var rKey = Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width) + ',' + Math.round(r.height);
+    if (rKey !== lastListRectKey || listWrap.style.display !== 'block') {
+      lastListRectKey = rKey;
+      listWrap.style.display = 'block';
+      listWrap.style.left = (r.left + (272 / 1280) * r.width) + 'px';
+      listWrap.style.top = (r.top + (278 / 720) * r.height) + 'px';
+      listWrap.style.width = ((976 / 1280) * r.width) + 'px';
+      listWrap.style.height = ((344 / 720) * r.height) + 'px';
+      listWrap.style.borderRadius = Math.max(6, (12 / 1280) * r.width) + 'px';
+      listScaler.style.transform = 'scale(' + (r.width / 1280) + ')';
+    }
+
+    var isMods = screen === 'mods';
+    var items = isMods ? (view.modItems || []) : (view.packItems || []);
+    var packMode = view.packMode || 'browse';
+    var busyId = view.busyItemId || '';
+    var dataKey = screen + '|' + packMode + '|' + busyId + '|' + (view.mcVersion || '') + '|' +
+      items.map(function (it) { return it.id + ':' + (it.installed ? 1 : 0); }).join(',');
+    if (dataKey === lastListKey) return;
+    lastListKey = dataKey;
+
+    var prevScroll = listScroll.scrollTop;
+    if (!items.length) {
+      var emptyMsg = view.busy === '1'
+        ? 'Loading from Modrinth...'
+        : (isMods ? 'Press SEARCH MODS or INSTALL FPS PACK above.' : (packMode === 'installed' ? 'No resource packs installed yet.' : 'Press SEARCH PACKS or TOP PACKS above.'));
+      listScroll.innerHTML = '<div class="rz-list-empty"><span>' + escHtml(emptyMsg) + '</span></div>';
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it) {
+      var row = document.createElement('div');
+      var isBusy = !!(busyId && busyId === it.id);
+      row.className = 'rz-row' + (isBusy ? ' rz-busy' : '') + (it.installed && !isBusy ? ' rz-done' : '');
+
+      var ico = document.createElement('div');
+      ico.className = 'rz-row-ico';
+      if (it.icon) {
+        var img = document.createElement('img');
+        img.src = it.icon;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.addEventListener('error', function () {
+          ico.textContent = String(it.title || '?').charAt(0).toUpperCase();
+        });
+        ico.appendChild(img);
+      } else {
+        ico.textContent = String(it.title || '?').charAt(0).toUpperCase();
+      }
+
+      var main = document.createElement('div');
+      main.className = 'rz-row-main';
+      var top = document.createElement('div');
+      top.className = 'rz-row-top';
+      var title = document.createElement('span');
+      title.className = 'rz-row-title';
+      title.textContent = it.title || it.id;
+      top.appendChild(title);
+      if (it.installed) {
+        var badge = document.createElement('span');
+        badge.className = 'rz-row-badge';
+        badge.textContent = 'INSTALLED';
+        top.appendChild(badge);
+      }
+      var meta = document.createElement('div');
+      meta.className = 'rz-row-meta';
+      meta.textContent = it.downloads
+        ? (it.downloads + ' downloads · ' + it.author + (it.desc ? (' · ' + it.desc) : ''))
+        : (it.desc || '');
+      main.appendChild(top);
+      main.appendChild(meta);
+
+      var tag = document.createElement('span');
+      tag.className = 'rz-row-tag';
+      tag.textContent = isMods ? 'FABRIC' : (packMode === 'installed' ? 'ZIP' : 'PACK');
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var isRemove = !isMods && packMode === 'installed';
+      btn.className = 'rz-row-btn' + (isRemove ? ' rz-btn-remove' : '') + (isBusy ? ' rz-btn-busy' : '');
+      if (isBusy) {
+        btn.innerHTML = '<span class="rz-spin-dot"></span>' + (isRemove ? 'REMOVING' : 'ADDING...');
+      } else if (isRemove) {
+        btn.textContent = 'REMOVE';
+      } else {
+        btn.textContent = it.installed ? 'UPDATE' : '+ ADD';
+      }
+      btn.addEventListener('click', function () {
+        if (view.busy === '1') return;
+        playSfx('adding');
+        if (isMods) callEngine('modInstall', it.id);
+        else if (isRemove) callEngine('packRemove', it.id);
+        else callEngine('packInstall', it.id);
+      });
+
+      row.appendChild(ico);
+      row.appendChild(main);
+      row.appendChild(tag);
+      row.appendChild(btn);
+      frag.appendChild(row);
+    });
+    listScroll.innerHTML = '';
+    listScroll.appendChild(frag);
+    listScroll.scrollTop = prevScroll;
+  }
+
+  function updateUpdateBanner(view) {
+    if (!view || !document.body) return;
+    var show = view.updateAvailable === '1' && !!view.updateVersion;
+    var key = show + '|' + (view.updateVersion || '');
+    if (key === lastUpdateKey) return;
+    lastUpdateKey = key;
+    if (!show) {
+      if (updateBar) updateBar.className = '';
+      return;
+    }
+    ensureExtraStyle();
+    if (!updateBar || !document.body.contains(updateBar)) {
+      updateBar = document.createElement('div');
+      updateBar.id = 'rz-update-bar';
+      document.body.appendChild(updateBar);
+    }
+    updateBar.innerHTML =
+      '<span class="rz-up-pill">NEW UPDATE</span>' +
+      '<span class="rz-up-msg">RyZone v' + escHtml(view.updateVersion) + ' is available!</span>' +
+      '<button class="rz-up-btn" id="rz-up-dl" type="button">DOWNLOAD UPDATE</button>' +
+      '<button class="rz-up-close" id="rz-up-later" type="button">LATER</button>';
+    var dl = document.getElementById('rz-up-dl');
+    var lt = document.getElementById('rz-up-later');
+    if (dl) dl.addEventListener('click', function () { callEngine('openUpdate'); });
+    if (lt) lt.addEventListener('click', function () { callEngine('dismissUpdate'); });
+    updateBar.className = 'rz-up-show';
+  }
+
   // ---- state plumbing ------------------------------------------------------
   function onState(view) {
     lastView = view || null;
@@ -483,9 +830,17 @@
       applyBoot();
     }
     applyCanvasTheme();
-    try { updateThumbs(view); } catch (e) { /* ignore overlay errors */ }
+    try { if (layer && layer.style.display !== 'none') layer.style.display = 'none'; } catch (e) {}
+    try { updateListOverlay(view); } catch (e) { /* ignore list errors */ }
     try { updatePhotoLayer(); } catch (e) { /* ignore photo errors */ }
     try { updatePanel(); } catch (e) { /* ignore panel errors */ }
+    try { updateUpdateBanner(view); } catch (e) { /* ignore banner errors */ }
+    try {
+      if (view.fxEvent && view.fxEvent.seq && view.fxEvent.seq !== lastFxSeq) {
+        lastFxSeq = view.fxEvent.seq;
+        showFxToast(view.fxEvent);
+      }
+    } catch (e) { /* ignore fx errors */ }
   }
 
   ipcRenderer.on('rz:state', function (_event, view) {
@@ -504,7 +859,7 @@
       }
       if (lastView) {
         if (!loadingDismissed) updatePhotoLayer();
-        if (lastView.screen === 'mods' || lastView.screen === 'packs') updateThumbs(lastView);
+        if (lastView.screen === 'mods' || lastView.screen === 'packs') updateListOverlay(lastView);
         if (panelWrap && panelWrap.style.display !== 'none') updatePanel();
       } else if (boot) {
         applyBoot();
@@ -514,7 +869,8 @@
   function onResize() {
     try {
       if (lastView) {
-        updateThumbs(lastView);
+        lastListRectKey = '';
+        updateListOverlay(lastView);
         updatePhotoLayer();
         if (panelWrap && panelWrap.style.display !== 'none') updatePanel();
       }
@@ -550,6 +906,7 @@
     getAppearance: function () {
       try { return JSON.parse(JSON.stringify(boot || {})); } catch (e) { return {}; }
     },
+    getLastFx: function () { return lastFxPlayed; },
     pickImage: function (kind) { pickImage(kind === 'icon' ? 'icon' : 'bg'); }
   });
 
