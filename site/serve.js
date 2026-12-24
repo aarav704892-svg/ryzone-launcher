@@ -1,7 +1,7 @@
 'use strict';
 // Local preview server for the RyZone Launcher website.
-// Serves static files from site/ AND streams ../dist/RyZone-Launcher-2.2.0-win64.zip
-// at /downloads/RyZone-Launcher-2.2.0-win64.zip so the download button works locally.
+// Serves static files from site/ AND streams ../dist/RyZone-Launcher-2.3.0-win64.zip
+// at /downloads/RyZone-Launcher-2.3.0-win64.zip so the download button works locally.
 
 const http = require('http');
 const fs = require('fs');

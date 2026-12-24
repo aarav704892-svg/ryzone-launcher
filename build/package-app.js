@@ -22,7 +22,7 @@ const { writeSb3 } = require('./build-project.js');
 function log(...a) { console.log('[build]', ...a); }
 
 const DIST_README = [
-  'RyZone Launcher 2.2.0 (Red & White Turbo Edition)',
+  'RyZone Launcher 2.3.0 (Red & White Turbo Edition)',
   'Made by Aarav · Project Owner: Aarav',
   '=================================================',
   '1) Keep this whole folder together: RyZoneLauncher.exe needs resources\\ and the DLLs next to it.',
@@ -373,9 +373,9 @@ function patchLoading(file) {
     '        <div class="rz-load-logo">RZ</div>',
     '        <div>',
     '          <div class="rz-load-title">RyZone <span>Launcher</span></div>',
-    '          <div class="rz-load-sub" id="rz-load-sub">RED &amp; WHITE // TURBO 2.2.0</div>',
+    '          <div class="rz-load-sub" id="rz-load-sub">RED &amp; WHITE // TURBO 2.3.0</div>',
     '        </div>',
-    '        <div class="rz-load-pills"><span>TURBO</span><span>v2.2.0</span></div>',
+    '        <div class="rz-load-pills"><span>TURBO</span><span>v2.3.0</span></div>',
     '      </div>',
     '      <div class="rz-load-status">',
     '        <div class="rz-load-status-row"><span class="rz-spinner"></span><span id="rz-load-state">' + LOAD_STATES[0] + '</span></div>',
@@ -458,8 +458,8 @@ async function patchExe(exePath, icoBuf) {
         LegalCopyright: '© 2026 Aarav'
       });
     }
-    vi.setFileVersion(2, 2, 0, 0, 1033);
-    vi.setProductVersion(2, 2, 0, 0, 1033);
+    vi.setFileVersion(2, 3, 0, 0, 1033);
+    vi.setProductVersion(2, 3, 0, 0, 1033);
   }
   if (viList.length) viList.forEach(vi => vi.outputToResourceEntries(res.entries));
   res.outputResource(exe);
@@ -481,6 +481,9 @@ function copyEngine(appDir) {
   copyDir(admSrc, admDst);
   // Theme icons (.ico + .png per colour theme) used for the window and desktop shortcut.
   copyDir(path.join(ASSET_DIR, 'themes'), path.join(appDir, 'assets', 'themes'));
+  // 30 built-in 64x64 Minecraft skins + catalog.json for the Skins Studio.
+  const skinsSrc = path.join(ROOT, 'src', 'assets', 'skins');
+  if (fs.existsSync(skinsSrc)) copyDir(skinsSrc, path.join(appDir, 'assets', 'skins'));
 }
 
 (async () => {
@@ -505,6 +508,8 @@ function copyEngine(appDir) {
   const iconIco = fs.readFileSync(path.join(ASSET_DIR, 'icon.ico'));
   const themeIcons = require('./gen-icon.js').buildThemeIcons(path.join(ASSET_DIR, 'themes'));
   log('theme icons:', Object.keys(themeIcons).join(', '));
+  const skinsCatalog = require('./gen-skins.js').buildAllSkins();
+  log('built-in skins:', skinsCatalog.length);
 
   // 2) extension source over a throw-away local HTTP server
   const extSource = fs.readFileSync(path.join(ROOT, 'src', 'extension.js'), 'utf8');
@@ -540,7 +545,7 @@ function copyEngine(appDir) {
     o.app.packageName = 'RyZoneLauncher';
     o.app.icon = new Packager.Image('image/png', iconBuf);
     o.app.windowTitle = 'RyZone Launcher';
-    o.app.version = '2.2.0';
+    o.app.version = '2.3.0';
     o.app.escapeBehavior = 'unfullscreen-only';
     o.app.backgroundThrottling = true;
     o.appearance.background = '#FFE9EA';

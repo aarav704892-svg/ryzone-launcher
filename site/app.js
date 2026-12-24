@@ -115,6 +115,18 @@
 
   // ---- Interactive Gallery ----
   const SCREENS = {
+    skins: {
+      title: 'RyZone Launcher — Skins Studio',
+      kicker: '// 09 — Skins Studio',
+      heading: '30 cool skins + custom PNG import',
+      desc: 'Open Skins Studio from the top bar on any screen. Browse 30 built-in skins by category, flip Front/Back preview, toggle Classic/Slim, or import your own 64×64 PNG.',
+      src: './assets/screens/skins.png',
+      bullets: [
+        '30 original shaded Minecraft skins across PRO, HERO, CYBER, MAGIC & WILD',
+        'Upload custom 64×64 (or legacy 64×32) PNG with local safety scan',
+        'Applies offline via RyZoneSkin.zip (+ CustomSkinLoader) or uploads directly to Microsoft'
+      ]
+    },
     home: {
       title: 'RyZone Launcher — Home',
       kicker: '// 01 — Command Deck',

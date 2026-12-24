@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ryzone-pro",
+    "name": "RyZone Pro",
+    "category": "PRO",
+    "variant": "classic",
+    "file": "ryzone-pro.png",
+    "accent": "#FF6B7A"
+  },
+  {
+    "id": "crimson-ninja",
+    "name": "Crimson Ninja",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "crimson-ninja.png",
+    "accent": "#EF4444"
+  },
+  {
+    "id": "neon-cyber",
+    "name": "Neon Cyber",
+    "category": "CYBER",
+    "variant": "classic",
+    "file": "neon-cyber.png",
+    "accent": "#22D3EE"
+  },
+  {
+    "id": "ender-knight",
+    "name": "Ender Knight",
+    "category": "MAGIC",
+    "variant": "classic",
+    "file": "ender-knight.png",
+    "accent": "#D946EF"
+  },
+  {
+    "id": "frost-mage",
+    "name": "Frost Mage",
+    "category": "MAGIC",
+    "variant": "slim",
+    "file": "frost-mage.png",
+    "accent": "#38BDF8"
+  },
+  {
+    "id": "gold-samurai",
+    "name": "Gold Samurai",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "gold-samurai.png",
+    "accent": "#FBBF24"
+  },
+  {
+    "id": "creeper-hoodie",
+    "name": "Creeper Hoodie",
+    "category": "PRO",
+    "variant": "classic",
+    "file": "creeper-hoodie.png",
+    "accent": "#22C55E"
+  },
+  {
+    "id": "lava-demon",
+    "name": "Lava Demon",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "lava-demon.png",
+    "accent": "#FF6B00"
+  },
+  {
+    "id": "shadow-assassin",
+    "name": "Shadow Blade",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "shadow-assassin.png",
+    "accent": "#10B981"
+  },
+  {
+    "id": "ocean-diver",
+    "name": "Ocean Diver",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "ocean-diver.png",
+    "accent": "#3B82F6"
+  },
+  {
+    "id": "solar-paladin",
+    "name": "Solar Paladin",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "solar-paladin.png",
+    "accent": "#FBBF24"
+  },
+  {
+    "id": "sakura-ronin",
+    "name": "Sakura Ronin",
+    "category": "PRO",
+    "variant": "slim",
+    "file": "sakura-ronin.png",
+    "accent": "#F472B6"
+  },
+  {
+    "id": "glitch-hacker",
+    "name": "Glitch Hacker",
+    "category": "CYBER",
+    "variant": "classic",
+    "file": "glitch-hacker.png",
+    "accent": "#4ADE80"
+  },
+  {
+    "id": "arctic-wolf",
+    "name": "Arctic Wolf",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "arctic-wolf.png",
+    "accent": "#67E8F9"
+  },
+  {
+    "id": "obsidian-golem",
+    "name": "Obsidian Golem",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "obsidian-golem.png",
+    "accent": "#A78BFA"
+  },
+  {
+    "id": "sky-pilot",
+    "name": "Sky Pilot",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "sky-pilot.png",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "void-astronaut",
+    "name": "Void Astro",
+    "category": "CYBER",
+    "variant": "classic",
+    "file": "void-astronaut.png",
+    "accent": "#60A5FA"
+  },
+  {
+    "id": "royal-king",
+    "name": "Royal King",
+    "category": "MAGIC",
+    "variant": "classic",
+    "file": "royal-king.png",
+    "accent": "#FACC15"
+  },
+  {
+    "id": "pixel-pirate",
+    "name": "Pixel Pirate",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "pixel-pirate.png",
+    "accent": "#EF4444"
+  },
+  {
+    "id": "emerald-ranger",
+    "name": "Emerald Ranger",
+    "category": "HERO",
+    "variant": "classic",
+    "file": "emerald-ranger.png",
+    "accent": "#34D399"
+  },
+  {
+    "id": "redstone-eng",
+    "name": "Redstone Pro",
+    "category": "PRO",
+    "variant": "classic",
+    "file": "redstone-eng.png",
+    "accent": "#F87171"
+  },
+  {
+    "id": "nether-wraith",
+    "name": "Nether Wraith",
+    "category": "MAGIC",
+    "variant": "classic",
+    "file": "nether-wraith.png",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "midnight-vamp",
+    "name": "Midnight Vamp",
+    "category": "MAGIC",
+    "variant": "classic",
+    "file": "midnight-vamp.png",
+    "accent": "#F43F5E"
+  },
+  {
+    "id": "thunder-hero",
+    "name": "Thunder Hero",
+    "category": "CYBER",
+    "variant": "classic",
+    "file": "thunder-hero.png",
+    "accent": "#FDE047"
+  },
+  {
+    "id": "desert-nomad",
+    "name": "Desert Nomad",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "desert-nomad.png",
+    "accent": "#14B8A6"
+  },
+  {
+    "id": "bamboo-monk",
+    "name": "Bamboo Monk",
+    "category": "WILD",
+    "variant": "classic",
+    "file": "bamboo-monk.png",
+    "accent": "#A3E635"
+  },
+  {
+    "id": "galaxy-mage",
+    "name": "Galaxy Mage",
+    "category": "MAGIC",
+    "variant": "slim",
+    "file": "galaxy-mage.png",
+    "accent": "#C084FC"
+  },
+  {
+    "id": "toxic-sci",
+    "name": "Toxic Lab",
+    "category": "CYBER",
+    "variant": "classic",
+    "file": "toxic-sci.png",
+    "accent": "#A3E635"
+  },
+  {
+    "id": "cherry-gamer",
+    "name": "Cherry Gamer",
+    "category": "PRO",
+    "variant": "slim",
+    "file": "cherry-gamer.png",
+    "accent": "#F472B6"
+  },
+  {
+    "id": "diamond-guard",
+    "name": "Diamond Guard",
+    "category": "PRO",
+    "variant": "classic",
+    "file": "diamond-guard.png",
+    "accent": "#67E8F9"
+  }
+]

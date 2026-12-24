@@ -64,7 +64,7 @@
       var sub = document.getElementById('rz-load-sub');
       if (sub) {
         var isDefault = b.theme.id === 'red' || b.theme.tag === 'DEFAULT';
-        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.2.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.2.0';
+        sub.textContent = isDefault ? 'RED & WHITE // TURBO 2.3.0' : String(b.theme.name).toUpperCase() + ' THEME // TURBO 2.3.0';
       }
       var logo = document.querySelector('.rz-load-logo');
       if (logo) {
@@ -534,7 +534,57 @@
     '.rz-up-msg { font:700 12.5px/1.2 "Segoe UI",sans-serif; white-space:nowrap; }',
     '.rz-up-btn { border:none; border-radius:999px; padding:7px 13px; font:800 11px/1 "Segoe UI",sans-serif; letter-spacing:0.5px; cursor:pointer; background:linear-gradient(180deg,var(--rz-on,#FF6B7A),var(--rz-a,#E11D48)); color:#FFFFFF; }',
     '.rz-up-btn:hover { filter:brightness(1.1); }',
-    '.rz-up-close { border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:7px 11px; font:700 11px/1 "Segoe UI",sans-serif; cursor:pointer; background:transparent; color:rgba(255,255,255,0.85); }'
+    '.rz-up-close { border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:7px 11px; font:700 11px/1 "Segoe UI",sans-serif; cursor:pointer; background:transparent; color:rgba(255,255,255,0.85); }',
+    /* Polished top-bar Skins Studio button (anchored right of v2.3 badge) */
+    '#rz-skins-btn { position:fixed; z-index:2147482400; display:none; align-items:center; gap:7px; padding:4px 12px 4px 5px; border-radius:999px; border:1.6px solid rgba(255,255,255,0.92); background:linear-gradient(135deg,var(--rz-on,#FF6B7A),var(--rz-a,#E11D48)); color:#FFFFFF; box-shadow:0 4px 14px rgba(127,16,36,0.26); cursor:pointer; font:800 11px/1 "Segoe UI",Tahoma,sans-serif; letter-spacing:0.8px; transition:transform .14s ease, box-shadow .16s ease, filter .16s ease; }',
+    '#rz-skins-btn:hover { transform:translateY(-1px); filter:brightness(1.07); box-shadow:0 8px 20px rgba(127,16,36,0.34); }',
+    '#rz-skins-btn:active { transform:translateY(0) scale(0.97); }',
+    '#rz-skins-btn canvas { width:22px; height:22px; border-radius:6px; background:rgba(255,255,255,0.18); image-rendering:pixelated; border:1px solid rgba(255,255,255,0.6); }',
+    /* Skins Studio Modal */
+    '#rz-skins-modal { position:fixed; inset:0; z-index:2147483500; display:none; align-items:center; justify-content:center; background:rgba(22,6,12,0.72); backdrop-filter:blur(8px); font-family:"Segoe UI",Tahoma,sans-serif; animation:rz-sk-fade .18s ease-out; }',
+    '#rz-skins-modal.rz-sk-open { display:flex; }',
+    '@keyframes rz-sk-fade { from { opacity:0; } to { opacity:1; } }',
+    '.rz-sk-shell { width:min(1080px,94vw); height:min(640px,90vh); display:flex; flex-direction:column; border-radius:22px; overflow:hidden; background:linear-gradient(160deg,#1F0B13 0%,#14080E 100%); color:#FFFFFF; border:2px solid var(--rz-on,#FF6B7A); box-shadow:0 28px 80px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.08) inset; }',
+    '.rz-sk-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; background:linear-gradient(90deg,rgba(225,29,72,0.22),rgba(255,255,255,0.03)); border-bottom:1px solid rgba(255,255,255,0.10); }',
+    '.rz-sk-title { display:flex; align-items:center; gap:10px; }',
+    '.rz-sk-title strong { font:900 18px/1 "Segoe UI",sans-serif; letter-spacing:0.6px; }',
+    '.rz-sk-title span { font:800 10px/1 Consolas,monospace; padding:4px 8px; border-radius:999px; background:var(--rz-a,#E11D48); letter-spacing:0.8px; }',
+    '.rz-sk-hact { display:flex; align-items:center; gap:8px; }',
+    '.rz-sk-btn { border:none; border-radius:10px; padding:9px 14px; font:800 11.5px/1 "Segoe UI",sans-serif; letter-spacing:0.5px; cursor:pointer; color:#FFFFFF; background:linear-gradient(135deg,var(--rz-on,#FF6B7A),var(--rz-a,#E11D48)); transition:transform .12s ease, filter .14s ease; }',
+    '.rz-sk-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }',
+    '.rz-sk-btn:disabled { opacity:0.5; cursor:wait; transform:none; }',
+    '.rz-sk-btn.rz-ghost { background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18); }',
+    '.rz-sk-close { width:34px; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#FFFFFF; font-size:20px; line-height:1; cursor:pointer; }',
+    '.rz-sk-close:hover { background:rgba(225,29,72,0.5); }',
+    '.rz-sk-body { flex:1; min-height:0; display:grid; grid-template-columns:280px 1fr; }',
+    '.rz-sk-left { display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px; border-right:1px solid rgba(255,255,255,0.09); background:radial-gradient(circle at 50% 34%,rgba(255,107,122,0.18),transparent 65%); }',
+    '.rz-sk-stage { width:100%; flex:1; min-height:220px; display:flex; align-items:center; justify-content:center; border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(0,0,0,0.24)); border:1px solid rgba(255,255,255,0.10); position:relative; }',
+    '.rz-sk-stage canvas { image-rendering:pixelated; filter:drop-shadow(0 16px 20px rgba(0,0,0,0.45)); transition:transform .22s ease; }',
+    '.rz-sk-flip { position:absolute; right:10px; bottom:10px; border:1px solid rgba(255,255,255,0.22); background:rgba(0,0,0,0.45); color:#FFFFFF; border-radius:8px; padding:5px 9px; font:700 10px/1 Consolas,monospace; cursor:pointer; }',
+    '.rz-sk-name { font:900 16px/1.15 "Segoe UI",sans-serif; text-align:center; }',
+    '.rz-sk-sub { font:700 10.5px/1.2 Consolas,monospace; color:rgba(255,255,255,0.68); text-align:center; }',
+    '.rz-sk-seg { display:flex; width:100%; gap:6px; padding:3px; border-radius:10px; background:rgba(255,255,255,0.07); }',
+    '.rz-sk-seg button { flex:1; border:none; border-radius:7px; padding:7px 6px; font:800 10.5px/1 "Segoe UI",sans-serif; cursor:pointer; background:transparent; color:rgba(255,255,255,0.7); }',
+    '.rz-sk-seg button.active { background:var(--rz-a,#E11D48); color:#FFFFFF; }',
+    '.rz-sk-apply { width:100%; padding:12px; font-size:13px; border-radius:12px; }',
+    '.rz-sk-msg { min-height:16px; font:600 10.5px/1.25 Consolas,monospace; color:#34D399; text-align:center; }',
+    '.rz-sk-msg.err { color:#FCA5A5; }',
+    '.rz-sk-right { display:flex; flex-direction:column; min-height:0; padding:14px 18px 16px; }',
+    '.rz-sk-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }',
+    '.rz-sk-tab { border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.82); border-radius:999px; padding:6px 12px; font:800 10.5px/1 "Segoe UI",sans-serif; letter-spacing:0.6px; cursor:pointer; }',
+    '.rz-sk-tab.active { background:var(--rz-a,#E11D48); border-color:var(--rz-on,#FF6B7A); color:#FFFFFF; }',
+    '.rz-sk-grid { flex:1; min-height:0; overflow-y:auto; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; padding-right:4px; align-content:start; }',
+    '.rz-sk-grid::-webkit-scrollbar { width:8px; }',
+    '.rz-sk-grid::-webkit-scrollbar-track { background:rgba(255,255,255,0.05); border-radius:999px; }',
+    '.rz-sk-grid::-webkit-scrollbar-thumb { background:var(--rz-on,#FF6B7A); border-radius:999px; }',
+    '.rz-sk-card { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 6px 8px; border-radius:14px; border:1.6px solid rgba(255,255,255,0.10); background:rgba(255,255,255,0.05); cursor:pointer; transition:transform .12s ease, border-color .14s ease, background .14s ease; }',
+    '.rz-sk-card:hover { transform:translateY(-2px); background:rgba(255,255,255,0.10); border-color:rgba(255,255,255,0.28); }',
+    '.rz-sk-card.sel { border-color:var(--rz-on,#FF6B7A); background:rgba(225,29,72,0.18); box-shadow:0 0 0 1px var(--rz-on,#FF6B7A); }',
+    '.rz-sk-card.eq { border-color:#34D399; }',
+    '.rz-sk-card canvas { width:56px; height:72px; image-rendering:pixelated; }',
+    '.rz-sk-card b { font:800 10.5px/1.15 "Segoe UI",sans-serif; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:100%; }',
+    '.rz-sk-eq { position:absolute; top:5px; left:5px; font:900 8px/1 Consolas,monospace; padding:3px 5px; border-radius:6px; background:#059669; color:#FFFFFF; letter-spacing:0.4px; }',
+    '.rz-sk-del { position:absolute; top:4px; right:4px; width:18px; height:18px; border:none; border-radius:5px; background:rgba(239,68,68,0.85); color:#FFFFFF; font:900 12px/1 sans-serif; cursor:pointer; }'
   ].join('\n');
 
   function ensureExtraStyle() {
@@ -581,7 +631,7 @@
     var now = ctx.currentTime;
     if (kind === 'adding') {
       tone(ctx, 'sine', 520, 880, now, 0.07, 0.12);
-    } else if (kind === 'mod-added' || kind === 'pack-added') {
+    } else if (kind === 'mod-added' || kind === 'pack-added' || kind === 'skin-applied') {
       // Sparkling ascending chime arpeggio (C6 -> E6 -> G6 -> C7)
       tone(ctx, 'triangle', 1046.5, 1046.5, now, 0.18, 0.14);
       tone(ctx, 'triangle', 1318.5, 1318.5, now + 0.07, 0.20, 0.14);
@@ -611,11 +661,11 @@
       document.body.appendChild(fxToast);
     }
     var kind = ev.kind || 'mod-added';
-    var isOk = kind === 'mod-added' || kind === 'pack-added' || kind === 'fps-added';
+    var isOk = kind === 'mod-added' || kind === 'pack-added' || kind === 'fps-added' || kind === 'skin-applied';
     var isErr = kind === 'error';
     var isAdding = kind === 'adding';
     var isRm = kind === 'removed';
-    var heading = isAdding ? 'ADDING...' : (kind === 'fps-added' ? 'FPS PACK READY!' : (kind === 'pack-added' ? 'RESOURCE PACK ADDED!' : (kind === 'mod-added' ? 'MOD ADDED!' : (isRm ? 'REMOVED' : 'COULD NOT ADD'))));
+    var heading = isAdding ? 'ADDING...' : (kind === 'fps-added' ? 'FPS PACK READY!' : (kind === 'pack-added' ? 'RESOURCE PACK ADDED!' : (kind === 'mod-added' ? 'MOD ADDED!' : (kind === 'skin-applied' ? 'SKIN APPLIED!' : (isRm ? 'REMOVED' : 'COULD NOT ADD')))));
 
     var iconHtml = '';
     if (isOk) {
@@ -820,6 +870,340 @@
     updateBar.className = 'rz-up-show';
   }
 
+  // ---- Skins Studio (30 built-in skins + custom PNG import + live preview) ----
+  var skinsBtn = null, skinsBtnCanvas = null, skinsModal = null;
+  var skinsData = null, skinsLoadedRev = -1;
+  var skinSelId = 'ryzone-pro', skinVariant = 'classic', skinFacing = 'front', skinCat = 'ALL';
+  var skinBusy = false, skinStatus = '', skinStatusErr = false;
+  var skinImgCache = {};
+
+  function loadSkinImg(url, cb) {
+    if (!url) return;
+    if (skinImgCache[url] && skinImgCache[url].complete) { cb(skinImgCache[url]); return; }
+    var im = new Image();
+    im.onload = function () { skinImgCache[url] = im; cb(im); };
+    im.src = url;
+  }
+
+  function renderSkinCharacter(cv, img, facing, variant, scale) {
+    if (!cv || !img) return;
+    var slim = variant === 'slim';
+    var aw = slim ? 3 : 4;
+    var w = (8 + aw * 2) * scale;
+    var h = 32 * scale;
+    if (cv.width !== w) cv.width = w;
+    if (cv.height !== h) cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = false;
+    var legacy = img.height === 32;
+    var ox = aw * scale;
+    if (facing === 'back') {
+      // Head + hat
+      ctx.drawImage(img, 24, 8, 8, 8, ox, 0, 8 * scale, 8 * scale);
+      ctx.drawImage(img, 56, 8, 8, 8, ox, 0, 8 * scale, 8 * scale);
+      // Body + jacket
+      ctx.drawImage(img, 32, 20, 8, 12, ox, 8 * scale, 8 * scale, 12 * scale);
+      if (!legacy) ctx.drawImage(img, 32, 36, 8, 12, ox, 8 * scale, 8 * scale, 12 * scale);
+      // Arms
+      if (!legacy) {
+        ctx.drawImage(img, slim ? 43 : 44, 52, aw, 12, 0, 8 * scale, aw * scale, 12 * scale);
+        ctx.drawImage(img, slim ? 59 : 60, 52, aw, 12, 0, 8 * scale, aw * scale, 12 * scale);
+        ctx.drawImage(img, slim ? 51 : 52, 20, aw, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+        ctx.drawImage(img, slim ? 51 : 52, 36, aw, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+      } else {
+        ctx.drawImage(img, 52, 20, 4, 12, 0, 8 * scale, aw * scale, 12 * scale);
+        ctx.drawImage(img, 52, 20, 4, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+      }
+      // Legs
+      if (!legacy) {
+        ctx.drawImage(img, 28, 52, 4, 12, ox, 20 * scale, 4 * scale, 12 * scale);
+        ctx.drawImage(img, 12, 20, 4, 12, ox + 4 * scale, 20 * scale, 4 * scale, 12 * scale);
+      } else {
+        ctx.drawImage(img, 12, 20, 4, 12, ox, 20 * scale, 4 * scale, 12 * scale);
+        ctx.drawImage(img, 12, 20, 4, 12, ox + 4 * scale, 20 * scale, 4 * scale, 12 * scale);
+      }
+    } else {
+      // Head + hat
+      ctx.drawImage(img, 8, 8, 8, 8, ox, 0, 8 * scale, 8 * scale);
+      ctx.drawImage(img, 40, 8, 8, 8, ox, 0, 8 * scale, 8 * scale);
+      // Body + jacket
+      ctx.drawImage(img, 20, 20, 8, 12, ox, 8 * scale, 8 * scale, 12 * scale);
+      if (!legacy) ctx.drawImage(img, 20, 36, 8, 12, ox, 8 * scale, 8 * scale, 12 * scale);
+      // Right arm
+      ctx.drawImage(img, 44, 20, aw, 12, 0, 8 * scale, aw * scale, 12 * scale);
+      if (!legacy) ctx.drawImage(img, 44, 36, aw, 12, 0, 8 * scale, aw * scale, 12 * scale);
+      // Left arm
+      if (!legacy) {
+        ctx.drawImage(img, 36, 52, aw, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+        ctx.drawImage(img, 52, 52, aw, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+      } else {
+        ctx.drawImage(img, 44, 20, 4, 12, ox + 8 * scale, 8 * scale, aw * scale, 12 * scale);
+      }
+      // Legs
+      ctx.drawImage(img, 4, 20, 4, 12, ox, 20 * scale, 4 * scale, 12 * scale);
+      if (!legacy) ctx.drawImage(img, 20, 52, 4, 12, ox + 4 * scale, 20 * scale, 4 * scale, 12 * scale);
+      else ctx.drawImage(img, 4, 20, 4, 12, ox + 4 * scale, 20 * scale, 4 * scale, 12 * scale);
+    }
+  }
+
+  function renderSkinHead(cv, img) {
+    if (!cv || !img) return;
+    cv.width = 16; cv.height = 16;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, 16, 16);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 8, 8, 8, 8, 0, 0, 16, 16);
+    ctx.drawImage(img, 40, 8, 8, 8, 0, 0, 16, 16);
+  }
+
+  function allSkinsList() {
+    if (!skinsData) return [];
+    return (skinsData.customs || []).concat(skinsData.builtins || []);
+  }
+
+  function findSkin(id) {
+    var list = allSkinsList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0] || null;
+  }
+
+  function updateSkinsButton(view) {
+    if (!document.body) return;
+    ensureExtraStyle();
+    if (!skinsBtn || !document.body.contains(skinsBtn)) {
+      skinsBtn = document.createElement('button');
+      skinsBtn.id = 'rz-skins-btn';
+      skinsBtn.type = 'button';
+      skinsBtn.title = 'Open Skins Studio (30 skins + Custom PNG)';
+      skinsBtn.innerHTML = '<canvas id="rz-skins-btn-cv" width="16" height="16"></canvas><span>SKINS</span>';
+      skinsBtn.addEventListener('click', function () { openSkinsStudio(); });
+      document.body.appendChild(skinsBtn);
+      skinsBtnCanvas = document.getElementById('rz-skins-btn-cv');
+    }
+    var hide = !view || loadingOnScreen();
+    if (hide) { skinsBtn.style.display = 'none'; return; }
+    var r = stageRect();
+    var sx = r.width / 1280, sy = r.height / 720;
+    skinsBtn.style.left = Math.round(r.left + 392 * sx) + 'px';
+    skinsBtn.style.top = Math.round(r.top + 11 * sy) + 'px';
+    skinsBtn.style.display = 'flex';
+    // Lazy-load skins data once so the head avatar shows the equipped skin
+    if (skinsData === null || (view.skinRev && String(view.skinRev) !== String(skinsLoadedRev))) {
+      loadSkinsData(false);
+    } else if (skinsBtnCanvas) {
+      var act = findSkin((view.skinId) || (skinsData.active && skinsData.active.id));
+      if (act && act.dataUrl) loadSkinImg(act.dataUrl, function (im) { renderSkinHead(skinsBtnCanvas, im); });
+    }
+  }
+
+  function loadSkinsData(renderAfter) {
+    ipcRenderer.invoke('rz:skins').then(function (data) {
+      if (!data) return;
+      skinsData = data;
+      skinsLoadedRev = data.rev || 0;
+      if (data.active && data.active.id) {
+        if (!skinSelId || skinSelId === 'ryzone-pro') skinSelId = data.active.id;
+        skinVariant = data.active.variant === 'slim' ? 'slim' : 'classic';
+      }
+      if (skinsBtnCanvas) {
+        var act = findSkin(data.active && data.active.id);
+        if (act && act.dataUrl) loadSkinImg(act.dataUrl, function (im) { renderSkinHead(skinsBtnCanvas, im); });
+      }
+      if (renderAfter || (skinsModal && skinsModal.classList.contains('rz-sk-open'))) renderSkinsModal();
+    }).catch(function () {});
+  }
+
+  function ensureSkinsModal() {
+    if (skinsModal && document.body.contains(skinsModal)) return;
+    ensureExtraStyle();
+    skinsModal = document.createElement('div');
+    skinsModal.id = 'rz-skins-modal';
+    skinsModal.addEventListener('click', function (e) { if (e.target === skinsModal) closeSkinsStudio(); });
+    skinsModal.innerHTML =
+      '<div class="rz-sk-shell">' +
+        '<div class="rz-sk-head">' +
+          '<div class="rz-sk-title"><strong>SKINS STUDIO</strong><span id="rz-sk-count">30 SKINS</span></div>' +
+          '<div class="rz-sk-hact">' +
+            '<button type="button" class="rz-sk-btn" id="rz-sk-import">+ IMPORT PNG</button>' +
+            '<button type="button" class="rz-sk-btn rz-ghost" id="rz-sk-reset">DEFAULT</button>' +
+            '<button type="button" class="rz-sk-close" id="rz-sk-close" aria-label="Close">&times;</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rz-sk-body">' +
+          '<div class="rz-sk-left">' +
+            '<div class="rz-sk-stage">' +
+              '<canvas id="rz-sk-preview" width="96" height="192"></canvas>' +
+              '<button type="button" class="rz-sk-flip" id="rz-sk-flip">FRONT &#8635;</button>' +
+            '</div>' +
+            '<div class="rz-sk-name" id="rz-sk-name">RyZone Pro</div>' +
+            '<div class="rz-sk-sub" id="rz-sk-mode">OFFLINE PACK (RyZoneSkin.zip)</div>' +
+            '<div class="rz-sk-seg">' +
+              '<button type="button" id="rz-sk-classic" class="active">CLASSIC (STEVE)</button>' +
+              '<button type="button" id="rz-sk-slim">SLIM (ALEX)</button>' +
+            '</div>' +
+            '<button type="button" class="rz-sk-btn rz-sk-apply" id="rz-sk-apply">APPLY SKIN</button>' +
+            '<div class="rz-sk-msg" id="rz-sk-msg"></div>' +
+          '</div>' +
+          '<div class="rz-sk-right">' +
+            '<div class="rz-sk-tabs" id="rz-sk-tabs"></div>' +
+            '<div class="rz-sk-grid" id="rz-sk-grid"></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(skinsModal);
+    document.getElementById('rz-sk-close').addEventListener('click', closeSkinsStudio);
+    document.getElementById('rz-sk-flip').addEventListener('click', function () {
+      skinFacing = skinFacing === 'front' ? 'back' : 'front';
+      renderSkinsModal();
+    });
+    document.getElementById('rz-sk-classic').addEventListener('click', function () { skinVariant = 'classic'; renderSkinsModal(); });
+    document.getElementById('rz-sk-slim').addEventListener('click', function () { skinVariant = 'slim'; renderSkinsModal(); });
+    document.getElementById('rz-sk-import').addEventListener('click', function () {
+      if (skinBusy) return;
+      skinBusy = true; skinStatus = 'Opening PNG picker...'; skinStatusErr = false; renderSkinsModal();
+      ipcRenderer.invoke('rz:pick-skin').then(function (r) {
+        skinBusy = false;
+        if (r && r.ok && r.skin) {
+          skinSelId = r.skin.id;
+          skinStatus = r.message || 'Custom skin imported!';
+          skinStatusErr = false;
+          loadSkinsData(true);
+        } else {
+          skinStatus = (r && r.message && r.message !== 'CANCELLED') ? r.message : '';
+          skinStatusErr = !!(r && r.message && r.message !== 'CANCELLED');
+          renderSkinsModal();
+        }
+      }).catch(function (e) { skinBusy = false; skinStatus = String(e.message || e); skinStatusErr = true; renderSkinsModal(); });
+    });
+    document.getElementById('rz-sk-reset').addEventListener('click', function () {
+      if (skinBusy) return;
+      skinBusy = true;
+      ipcRenderer.invoke('rz:reset-skin').then(function (r) {
+        skinBusy = false;
+        skinStatus = (r && r.message) || 'Reset to default skin.';
+        skinStatusErr = false;
+        loadSkinsData(true);
+      }).catch(function () { skinBusy = false; renderSkinsModal(); });
+    });
+    document.getElementById('rz-sk-apply').addEventListener('click', function () {
+      if (skinBusy) return;
+      var s = findSkin(skinSelId);
+      if (!s) return;
+      skinBusy = true; skinStatus = 'Applying ' + s.name + '...'; skinStatusErr = false; renderSkinsModal();
+      ipcRenderer.invoke('rz:apply-skin', { id: s.id, variant: skinVariant }).then(function (r) {
+        skinBusy = false;
+        if (r && r.ok) {
+          skinStatus = r.message || 'Skin applied!';
+          skinStatusErr = false;
+        } else {
+          skinStatus = (r && r.message) || 'Could not apply skin';
+          skinStatusErr = true;
+        }
+        loadSkinsData(true);
+      }).catch(function (e) { skinBusy = false; skinStatus = String(e.message || e); skinStatusErr = true; renderSkinsModal(); });
+    });
+  }
+
+  function renderSkinsModal() {
+    ensureSkinsModal();
+    if (!skinsData) return;
+    var all = allSkinsList();
+    var eqId = skinsData.active && skinsData.active.id;
+    var sel = findSkin(skinSelId) || findSkin(eqId);
+    if (sel) skinSelId = sel.id;
+    var cnt = document.getElementById('rz-sk-count');
+    if (cnt) cnt.textContent = (skinsData.builtins || []).length + ' BUILT-IN' + ((skinsData.customs || []).length ? ' + ' + skinsData.customs.length + ' CUSTOM' : '');
+    var nameEl = document.getElementById('rz-sk-name');
+    if (nameEl && sel) nameEl.textContent = sel.name;
+    var modeEl = document.getElementById('rz-sk-mode');
+    if (modeEl) {
+      if (skinsData.accountType === 'ms') modeEl.textContent = 'MICROSOFT UPLOAD (' + (skinsData.accountName || 'MSA') + ')';
+      else modeEl.textContent = 'OFFLINE PACK (RyZoneSkin.zip)';
+    }
+    var flipEl = document.getElementById('rz-sk-flip');
+    if (flipEl) flipEl.innerHTML = (skinFacing === 'front' ? 'FRONT' : 'BACK') + ' &#8635;';
+    var cl = document.getElementById('rz-sk-classic');
+    var sl = document.getElementById('rz-sk-slim');
+    if (cl) cl.className = skinVariant === 'classic' ? 'active' : '';
+    if (sl) sl.className = skinVariant === 'slim' ? 'active' : '';
+    var applyBtn = document.getElementById('rz-sk-apply');
+    if (applyBtn) { applyBtn.disabled = skinBusy; applyBtn.textContent = skinBusy ? 'APPLYING...' : (sel && sel.id === eqId ? 'RE-APPLY SKIN' : 'APPLY SKIN'); }
+    var msgEl = document.getElementById('rz-sk-msg');
+    if (msgEl) { msgEl.textContent = skinStatus; msgEl.className = 'rz-sk-msg' + (skinStatusErr ? ' err' : ''); }
+    var pv = document.getElementById('rz-sk-preview');
+    if (pv && sel && sel.dataUrl) {
+      loadSkinImg(sel.dataUrl, function (im) { renderSkinCharacter(pv, im, skinFacing, skinVariant, 7); });
+    }
+    // Category tabs
+    var tabsEl = document.getElementById('rz-sk-tabs');
+    if (tabsEl) {
+      var cats = ['ALL', 'PRO', 'HERO', 'CYBER', 'MAGIC', 'WILD'];
+      if ((skinsData.customs || []).length) cats.splice(1, 0, 'CUSTOM');
+      tabsEl.innerHTML = '';
+      cats.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rz-sk-tab' + (skinCat === c ? ' active' : '');
+        b.textContent = c === 'ALL' ? ('ALL (' + all.length + ')') : c;
+        b.addEventListener('click', function () { skinCat = c; renderSkinsModal(); });
+        tabsEl.appendChild(b);
+      });
+    }
+    // Grid
+    var grid = document.getElementById('rz-sk-grid');
+    if (grid) {
+      var filtered = all.filter(function (s) { return skinCat === 'ALL' || s.category === skinCat; });
+      grid.innerHTML = '';
+      filtered.forEach(function (s) {
+        var card = document.createElement('div');
+        card.className = 'rz-sk-card' + (s.id === skinSelId ? ' sel' : '') + (s.id === eqId ? ' eq' : '');
+        if (s.id === eqId) {
+          var badge = document.createElement('span');
+          badge.className = 'rz-sk-eq';
+          badge.textContent = 'ACTIVE';
+          card.appendChild(badge);
+        }
+        if (s.source === 'custom') {
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'rz-sk-del';
+          del.title = 'Delete custom skin';
+          del.innerHTML = '&times;';
+          del.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            ipcRenderer.invoke('rz:delete-skin', s.id).then(function () { loadSkinsData(true); });
+          });
+          card.appendChild(del);
+        }
+        var cv = document.createElement('canvas');
+        cv.width = 48; cv.height = 64;
+        card.appendChild(cv);
+        var nm = document.createElement('b');
+        nm.textContent = s.name;
+        card.appendChild(nm);
+        card.addEventListener('click', function () {
+          skinSelId = s.id;
+          skinVariant = s.variant === 'slim' ? 'slim' : 'classic';
+          skinStatus = '';
+          renderSkinsModal();
+        });
+        grid.appendChild(card);
+        loadSkinImg(s.dataUrl, function (im) { renderSkinCharacter(cv, im, 'front', s.variant || 'classic', 2); });
+      });
+    }
+  }
+
+  function openSkinsStudio() {
+    ensureSkinsModal();
+    skinStatus = ''; skinStatusErr = false;
+    skinsModal.classList.add('rz-sk-open');
+    loadSkinsData(true);
+  }
+  function closeSkinsStudio() {
+    if (skinsModal) skinsModal.classList.remove('rz-sk-open');
+  }
+
   // ---- state plumbing ------------------------------------------------------
   function onState(view) {
     lastView = view || null;
@@ -835,6 +1219,7 @@
     try { updatePhotoLayer(); } catch (e) { /* ignore photo errors */ }
     try { updatePanel(); } catch (e) { /* ignore panel errors */ }
     try { updateUpdateBanner(view); } catch (e) { /* ignore banner errors */ }
+    try { updateSkinsButton(view); } catch (e) { /* ignore skins btn errors */ }
     try {
       if (view.fxEvent && view.fxEvent.seq && view.fxEvent.seq !== lastFxSeq) {
         lastFxSeq = view.fxEvent.seq;
@@ -872,6 +1257,7 @@
         lastListRectKey = '';
         updateListOverlay(lastView);
         updatePhotoLayer();
+        updateSkinsButton(lastView);
         if (panelWrap && panelWrap.style.display !== 'none') updatePanel();
       }
     } catch (e) { /* ignore */ }
@@ -907,7 +1293,9 @@
       try { return JSON.parse(JSON.stringify(boot || {})); } catch (e) { return {}; }
     },
     getLastFx: function () { return lastFxPlayed; },
-    pickImage: function (kind) { pickImage(kind === 'icon' ? 'icon' : 'bg'); }
+    pickImage: function (kind) { pickImage(kind === 'icon' ? 'icon' : 'bg'); },
+    openSkins: function () { openSkinsStudio(); },
+    closeSkins: function () { closeSkinsStudio(); }
   });
 
   // Automation hook (only when the launcher was started with RYZONE_TEST_HOOKS=1).
@@ -915,6 +1303,11 @@
     contextBridge.exposeInMainWorld('RyZoneLauncherTest', {
       importImage: function (kind, filePath) {
         return ipcRenderer.invoke('rz:import-image', String(kind || ''), String(filePath || '')).catch(function (e) {
+          return { ok: false, message: String((e && e.message) || e) };
+        });
+      },
+      importSkin: function (filePath) {
+        return ipcRenderer.invoke('rz:import-skin', String(filePath || '')).catch(function (e) {
           return { ok: false, message: String((e && e.message) || e) };
         });
       }

@@ -313,7 +313,49 @@ function install(electron) {
       try { return await engine.importImage(kind, filePath); }
       catch (e) { return { ok: false, message: 'PICTURE IMPORT FAILED: ' + ((e && e.message) || e) }; }
     });
+    ipcMain.handle('rz:import-skin', async function (event, filePath) {
+      if (!engine) return { ok: false, message: 'ENGINE IS STILL STARTING' };
+      try { return await engine.importSkin(filePath); }
+      catch (e) { return { ok: false, message: 'SKIN IMPORT FAILED: ' + ((e && e.message) || e) }; }
+    });
   }
+
+  // ---- Skins Studio IPC ----
+  ipcMain.handle('rz:skins', function () {
+    if (!engine) return { builtins: [], customs: [], active: null, accountType: 'none', rev: 0 };
+    try { return engine.getSkinsPayload(); } catch (e) { return { builtins: [], customs: [], active: null, accountType: 'none', rev: 0, error: String(e.message || e) }; }
+  });
+  ipcMain.handle('rz:pick-skin', async function (event) {
+    if (!engine) return { ok: false, message: 'ENGINE IS STILL STARTING' };
+    let win = null;
+    try { win = BrowserWindow.fromWebContents(event.sender) || BrowserWindow.getAllWindows()[0] || null; } catch (e) { win = null; }
+    let res;
+    try {
+      res = await dialog.showOpenDialog(win, {
+        title: 'Choose a Minecraft skin PNG (64x64 or 64x32)',
+        properties: ['openFile'],
+        filters: [{ name: 'Minecraft Skin PNG', extensions: ['png'] }]
+      });
+    } catch (e) { return { ok: false, message: 'COULD NOT OPEN FILE PICKER' }; }
+    if (!res || res.canceled || !res.filePaths || !res.filePaths.length) return { ok: false, message: 'CANCELLED' };
+    try { return await engine.importSkin(res.filePaths[0]); }
+    catch (e) { return { ok: false, message: 'SKIN IMPORT FAILED: ' + ((e && e.message) || e) }; }
+  });
+  ipcMain.handle('rz:apply-skin', async function (event, payload) {
+    if (!engine) return { ok: false, message: 'ENGINE IS STILL STARTING' };
+    try { return await engine.applySkin(payload); }
+    catch (e) { return { ok: false, message: String(e.message || e) }; }
+  });
+  ipcMain.handle('rz:delete-skin', function (event, id) {
+    if (!engine) return { ok: false, message: 'ENGINE IS STILL STARTING' };
+    try { return engine.deleteCustomSkin(id); }
+    catch (e) { return { ok: false, message: String(e.message || e) }; }
+  });
+  ipcMain.handle('rz:reset-skin', function () {
+    if (!engine) return { ok: false, message: 'ENGINE IS STILL STARTING' };
+    try { return engine.resetSkin(); }
+    catch (e) { return { ok: false, message: String(e.message || e) }; }
+  });
 
   app.whenReady().then(function () {
     try {

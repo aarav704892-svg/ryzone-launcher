@@ -18,7 +18,10 @@ const FABRIC_META = 'https://meta.fabricmc.net/v2';
 const MODRINTH = 'https://api.modrinth.com/v2';
 const MODRINTH_HEADERS = { 'User-Agent': U.UA, 'Accept': 'application/json' };
 const ADOPTIUM = 'https://api.adoptium.net/v3';
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.0';
+const SKIN_PACK_FILE = 'RyZoneSkin.zip';
+const MS_SKIN_UPLOAD_URL = 'https://api.minecraftservices.com/minecraft/profile/skins';
+const DEFAULT_SKIN_NAMES = ['steve', 'alex', 'ari', 'efe', 'kai', 'makena', 'noor', 'sunny', 'zuri'];
 const UPDATE_CHECK_URL = 'https://api.github.com/repos/aarav704892-svg/ryzone-launcher/releases/latest';
 const UPDATE_FALLBACK_URL = 'https://github.com/aarav704892-svg/ryzone-launcher/releases/latest';
 const LIST_LIMIT = 25;
@@ -133,6 +136,9 @@ class Engine {
     this.appearanceDir = path.join(this.rootDir, 'appearance');
     this.appearanceMsg = '';
     this.appearanceRev = 0;
+    this.skinsDir = path.join(this.rootDir, 'skins');
+    this.skinRev = 0;
+    this.skinMsg = '';
     this.fxSeq = 0;
     this.lastFx = null;
     this.busyItemId = '';
@@ -159,7 +165,9 @@ class Engine {
       versionMeta: {},
       theme: 'red',
       bgStrength: 30,
-      customIconIco: ''
+      customIconIco: '',
+      skin: { id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', file: 'ryzone-pro.png', variant: 'classic' },
+      customSkins: []
     };
   }
 
@@ -184,6 +192,11 @@ class Engine {
     if (typeof out.bgStrength !== 'number' || !isFinite(out.bgStrength)) out.bgStrength = 30;
     out.bgStrength = Math.max(10, Math.min(60, Math.round(out.bgStrength / 5) * 5));
     if (typeof out.customIconIco !== 'string') out.customIconIco = '';
+    if (!Array.isArray(out.customSkins)) out.customSkins = [];
+    if (!out.skin || typeof out.skin !== 'object' || !out.skin.id) {
+      out.skin = { id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', file: 'ryzone-pro.png', variant: 'classic' };
+    }
+    if (out.skin.variant !== 'slim') out.skin.variant = 'classic';
     if (legacy) {
       // Config from before the Turbo FPS profile: remember which pack generation it had.
       out.fpsPackVersion = (Array.isArray(out.fpsPackDone) && out.fpsPackDone.length) ? 1 : 0;
@@ -451,6 +464,13 @@ class Engine {
     v.hasIcon = U.exists(this.iconPngFile()) ? '1' : '0';
     v.appearanceMsg = U.cleanAscii(this.appearanceMsg || '', 96).toUpperCase();
     v.appearanceRev = String(this.appearanceRev);
+    const sk = cfg.skin || {};
+    v.skinId = String(sk.id || 'ryzone-pro');
+    v.skinName = U.cleanAscii(sk.name || 'RyZone Pro', 32);
+    v.skinVariant = sk.variant === 'slim' ? 'slim' : 'classic';
+    v.skinSource = sk.source === 'custom' ? 'custom' : 'builtin';
+    v.skinRev = String(this.skinRev);
+    v.skinMsg = U.cleanAscii(this.skinMsg || '', 96);
     v.busy = this.busy ? '1' : '0';
     v.status = U.cleanAscii(this.statusText, 48).toUpperCase();
     v.progress = this.progress == null ? '0' : String(Math.round(this.progress));
@@ -1885,6 +1905,10 @@ class Engine {
       await this.syncMods(mcV);
       await this.learnVersion(mcV).catch(() => {});
       const auth = await this.buildAuth(acc);
+      // Keep offline skin pack synced before launching
+      if (acc.type === 'offline' && this.config.skin && this.config.skin.id) {
+        try { this.syncOfflineSkin(this.config.skin, acc.name); } catch (e) { this.log('Skin sync skipped: ' + e.message); }
+      }
 
       // Automatic Turbo FPS pack when the low-end preset is on:
       // - fresh version with no mods: install the whole pack
@@ -2556,6 +2580,267 @@ class Engine {
     }
   }
 
+  // ---------------------------------------------------------------- skins studio
+
+  builtinSkinsDir() {
+    const packaged = path.join(__dirname, '..', 'assets', 'skins');
+    if (U.exists(path.join(packaged, 'catalog.json'))) return packaged;
+    const dev = path.join(__dirname, '..', 'src', 'assets', 'skins');
+    if (U.exists(path.join(dev, 'catalog.json'))) return dev;
+    return packaged;
+  }
+
+  readBuiltinSkins() {
+    const dir = this.builtinSkinsDir();
+    try {
+      const arr = JSON.parse(fs.readFileSync(path.join(dir, 'catalog.json'), 'utf8'));
+      return Array.isArray(arr) ? arr.map(s => Object.assign({}, s, { source: 'builtin' })) : [];
+    } catch (e) { return []; }
+  }
+
+  resolveSkinEntry(id) {
+    if (!id) return null;
+    const custom = (this.config.customSkins || []).find(s => s && s.id === id);
+    if (custom) {
+      const fp = path.join(this.skinsDir, path.basename(custom.file || ''));
+      if (U.exists(fp)) return { entry: Object.assign({}, custom, { source: 'custom' }), filePath: fp };
+    }
+    const builtin = this.readBuiltinSkins().find(s => s && s.id === id);
+    if (builtin) {
+      const fp = path.join(this.builtinSkinsDir(), path.basename(builtin.file || ''));
+      if (U.exists(fp)) return { entry: builtin, filePath: fp };
+    }
+    return null;
+  }
+
+  getSkinsPayload() {
+    const builtins = this.readBuiltinSkins().map(s => {
+      let dataUrl = '';
+      try {
+        const fp = path.join(this.builtinSkinsDir(), path.basename(s.file));
+        dataUrl = 'data:image/png;base64,' + fs.readFileSync(fp).toString('base64');
+      } catch (e) { /* ignore */ }
+      return { id: s.id, name: s.name, category: s.category, variant: s.variant || 'classic', accent: s.accent || '#E11D48', source: 'builtin', dataUrl };
+    }).filter(s => !!s.dataUrl);
+
+    const customs = (this.config.customSkins || []).map(s => {
+      let dataUrl = '';
+      try {
+        const fp = path.join(this.skinsDir, path.basename(s.file));
+        if (U.exists(fp)) dataUrl = 'data:image/png;base64,' + fs.readFileSync(fp).toString('base64');
+      } catch (e) { /* ignore */ }
+      return { id: s.id, name: s.name, category: 'CUSTOM', variant: s.variant === 'slim' ? 'slim' : 'classic', accent: '#FF6B7A', source: 'custom', dataUrl };
+    }).filter(s => !!s.dataUrl);
+
+    const acc = this.currentAccount();
+    return {
+      rev: this.skinRev,
+      active: Object.assign({ id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', variant: 'classic' }, this.config.skin || {}),
+      accountType: acc ? acc.type : 'none',
+      accountName: acc ? acc.name : '',
+      builtins,
+      customs
+    };
+  }
+
+  async importSkin(filePath) {
+    const fail = (msg) => {
+      this.skinMsg = msg;
+      this.log('Skin import rejected: ' + msg);
+      this.emitFx('error', 'SKIN REJECTED', false);
+      this.emit();
+      return { ok: false, message: msg };
+    };
+    const rawPath = String(filePath || '').trim();
+    if (!rawPath || !U.exists(rawPath)) return fail('FILE NOT FOUND');
+    let stat;
+    try { stat = fs.statSync(rawPath); } catch (e) { return fail('COULD NOT READ FILE'); }
+    if (!stat.isFile()) return fail('SELECTED PATH IS NOT A FILE');
+    if (stat.size < 100) return fail('FILE IS TOO SMALL TO BE A VALID SKIN PNG');
+    if (stat.size > 5 * 1024 * 1024) return fail('SKIN PNG MUST BE UNDER 5 MB');
+    let buf;
+    try { buf = fs.readFileSync(rawPath); } catch (e) { return fail('COULD NOT READ FILE'); }
+    if (sniffImage(buf) !== 'png') return fail('ONLY PNG SKIN FILES ARE SUPPORTED');
+    // Check PNG IHDR dimensions directly (also works when imageTools is absent in unit tests)
+    let w = 0, h = 0;
+    if (buf.length >= 24 && buf.toString('ascii', 12, 16) === 'IHDR') {
+      w = buf.readUInt32BE(16);
+      h = buf.readUInt32BE(20);
+    }
+    let cleanBuf = buf;
+    if (this.imageTools && this.imageTools.decode) {
+      const dec = this.imageTools.decode(buf);
+      if (!dec) return fail('CORRUPTED OR UNREADABLE PNG FILE');
+      w = dec.width; h = dec.height;
+      // Re-encode through nativeImage to strip metadata safely
+      try {
+        if (w === 64 && h === 64) cleanBuf = dec.img.toPNG();
+        else if (w === 64 && h === 32) {
+          // Legacy 64x32 skin: keep valid clean PNG buffer (Minecraft supports both 64x32 and 64x64)
+          cleanBuf = dec.img.toPNG();
+        }
+      } catch (e) { /* keep verified buf */ }
+    }
+    if (!((w === 64 && h === 64) || (w === 64 && h === 32))) {
+      return fail('MINECRAFT SKINS MUST BE 64x64 (OR LEGACY 64x32) PNG — GOT ' + w + 'x' + h);
+    }
+    U.ensureDir(this.skinsDir);
+    const ts = Date.now();
+    const id = 'custom-' + ts;
+    const baseName = path.basename(rawPath, path.extname(rawPath)).replace(/[^a-zA-Z0-9 _-]/g, '').trim().slice(0, 22) || 'Custom Skin';
+    const fileName = id + '.png';
+    fs.writeFileSync(path.join(this.skinsDir, fileName), cleanBuf);
+    const skinEntry = { id, name: baseName, file: fileName, variant: 'classic', source: 'custom', addedAt: ts };
+    this.config.customSkins = [skinEntry].concat((this.config.customSkins || []).slice(0, 29));
+    this.saveConfig();
+    this.skinRev++;
+    this.skinMsg = 'Imported "' + baseName + '" (' + w + 'x' + h + ')';
+    this.log('Imported custom skin: ' + baseName + ' (' + w + 'x' + h + ')');
+    this.emitFx('skin-applied', 'IMPORTED: ' + baseName, true);
+    this.emit();
+    return {
+      ok: true,
+      message: this.skinMsg,
+      skin: { id, name: baseName, category: 'CUSTOM', variant: 'classic', accent: '#FF6B7A', source: 'custom', dataUrl: 'data:image/png;base64,' + cleanBuf.toString('base64') }
+    };
+  }
+
+  deleteCustomSkin(id) {
+    id = String(id || '').trim();
+    const idx = (this.config.customSkins || []).findIndex(s => s && s.id === id);
+    if (idx < 0) return { ok: false, message: 'Custom skin not found' };
+    const removed = this.config.customSkins.splice(idx, 1)[0];
+    try { U.rmrf(path.join(this.skinsDir, path.basename(removed.file || ''))); } catch (e) { /* ignore */ }
+    if (this.config.skin && this.config.skin.id === id) {
+      this.config.skin = { id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', file: 'ryzone-pro.png', variant: 'classic' };
+    }
+    this.saveConfig();
+    this.skinRev++;
+    this.skinMsg = 'Removed custom skin "' + removed.name + '"';
+    this.emitFx('removed', removed.name, true);
+    this.emit();
+    return { ok: true, message: this.skinMsg };
+  }
+
+  syncOfflineSkin(skinObj, username) {
+    const resolved = this.resolveSkinEntry(skinObj && skinObj.id);
+    if (!resolved) throw new Error('Skin file missing');
+    const pngBuf = fs.readFileSync(resolved.filePath);
+    const dir = this.packsDir();
+    U.ensureDir(dir);
+    const zip = new AdmZip();
+    const meta = {
+      pack: {
+        pack_format: 34,
+        supported_formats: [15, 99],
+        min_format: 15,
+        max_format: 99,
+        description: 'RyZone Skin: ' + (resolved.entry.name || 'Custom')
+      }
+    };
+    zip.addFile('pack.mcmeta', Buffer.from(JSON.stringify(meta, null, 2)));
+    zip.addFile('pack.png', pngBuf);
+    // Legacy & modern default player textures so the offline skin shows on ANY Minecraft version
+    zip.addFile('assets/minecraft/textures/entity/steve.png', pngBuf);
+    zip.addFile('assets/minecraft/textures/entity/alex.png', pngBuf);
+    for (const defName of DEFAULT_SKIN_NAMES) {
+      zip.addFile('assets/minecraft/textures/entity/player/wide/' + defName + '.png', pngBuf);
+      zip.addFile('assets/minecraft/textures/entity/player/slim/' + defName + '.png', pngBuf);
+    }
+    zip.writeZip(path.join(dir, SKIN_PACK_FILE));
+    this.setResourcePackOption(SKIN_PACK_FILE, true);
+    // Also place into CustomSkinLoader LocalSkin folder if users install OfflineSkins / CustomSkinLoader
+    if (username) {
+      const safeName = String(username).replace(/[^a-zA-Z0-9_]/g, '');
+      if (safeName) {
+        const cslDir = path.join(this.gameDir, 'CustomSkinLoader', 'LocalSkin', 'skins');
+        U.ensureDir(cslDir);
+        fs.writeFileSync(path.join(cslDir, safeName + '.png'), pngBuf);
+      }
+    }
+    this.log('Offline skin pack synced: ' + resolved.entry.name + ' (' + SKIN_PACK_FILE + ')');
+  }
+
+  async uploadMsSkin(acc, pngBuf, variant) {
+    if (!acc || acc.type !== 'ms') throw new Error('Not a Microsoft account');
+    if (!acc.accessToken || Date.now() >= (acc.expiresAt || 0) - 60000) {
+      await this.refreshMsAccount(acc);
+    }
+    const form = new FormData();
+    form.append('variant', variant === 'slim' ? 'slim' : 'classic');
+    form.append('file', new Blob([pngBuf], { type: 'image/png' }), 'skin.png');
+    const res = await fetch(MS_SKIN_UPLOAD_URL, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + acc.accessToken },
+      body: form
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new Error('Mojang skin upload failed (HTTP ' + res.status + '): ' + body.slice(0, 120));
+    }
+    this.log('Uploaded skin to Microsoft/Mojang profile for ' + acc.name + ' (' + variant + ')');
+  }
+
+  async applySkin(opts) {
+    let id = '', variant = '';
+    if (typeof opts === 'string') {
+      try { const p = JSON.parse(opts); id = p.id; variant = p.variant; } catch (e) { id = opts; }
+    } else if (opts && typeof opts === 'object') {
+      id = opts.id; variant = opts.variant;
+    }
+    const resolved = this.resolveSkinEntry(id || (this.config.skin && this.config.skin.id));
+    if (!resolved) {
+      this.emitFx('error', 'SKIN NOT FOUND', false);
+      return { ok: false, message: 'Skin not found' };
+    }
+    const useVariant = variant === 'slim' ? 'slim' : (variant === 'classic' ? 'classic' : (resolved.entry.variant === 'slim' ? 'slim' : 'classic'));
+    const saved = {
+      id: resolved.entry.id,
+      source: resolved.entry.source,
+      name: resolved.entry.name,
+      file: resolved.entry.file,
+      variant: useVariant
+    };
+    const pngBuf = fs.readFileSync(resolved.filePath);
+    const acc = this.currentAccount();
+    try {
+      if (acc && acc.type === 'ms') {
+        await this.uploadMsSkin(acc, pngBuf, useVariant);
+        this.skinMsg = 'Uploaded "' + saved.name + '" to your Microsoft account!';
+      } else {
+        this.syncOfflineSkin(saved, acc ? acc.name : '');
+        this.skinMsg = 'Applied "' + saved.name + '" for offline play (RyZoneSkin.zip enabled)!';
+      }
+      this.config.skin = saved;
+      this.saveConfig();
+      this.skinRev++;
+      this.emitFx('skin-applied', saved.name, true);
+      this.emit();
+      return { ok: true, message: this.skinMsg, skin: saved, mode: (acc && acc.type === 'ms') ? 'ms' : 'offline' };
+    } catch (e) {
+      this.skinMsg = 'Skin error: ' + e.message;
+      this.log('Apply skin failed: ' + e.message);
+      this.emitFx('error', 'SKIN FAILED', false);
+      this.emit();
+      return { ok: false, message: e.message };
+    }
+  }
+
+  resetSkin() {
+    try {
+      const p = path.join(this.packsDir(), SKIN_PACK_FILE);
+      if (U.exists(p)) U.rmrf(p);
+      this.setResourcePackOption(SKIN_PACK_FILE, false);
+    } catch (e) { /* ignore */ }
+    this.config.skin = { id: 'ryzone-pro', source: 'builtin', name: 'RyZone Pro', file: 'ryzone-pro.png', variant: 'classic' };
+    this.saveConfig();
+    this.skinRev++;
+    this.skinMsg = 'Offline skin pack removed — default Minecraft skin restored.';
+    this.emitFx('removed', 'Default Skin', true);
+    this.emit();
+    return { ok: true, message: this.skinMsg };
+  }
+
   openFolder(dir) {
     try { U.ensureDir(dir); } catch (e) { /* ignore */ }
     try { this.openFolderCb(dir); } catch (e) { this.log('Could not open folder: ' + e.message); }
@@ -2614,6 +2899,9 @@ class Engine {
       case 'clearBg': this.clearBg(); return;
       case 'clearIcon': this.clearIcon(); return;
       case 'importImage': return this.importImage(a, b);
+      case 'applySkin': return this.applySkin(a);
+      case 'deleteCustomSkin': return this.deleteCustomSkin(a);
+      case 'resetSkin': return this.resetSkin();
       case 'openConsole':
         this.currentScreen = 'console';
         this.emit();
